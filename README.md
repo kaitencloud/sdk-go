@@ -172,9 +172,9 @@ err = client.Instances.PatchMetadata(ctx, "sakura-tokyo-prod", map[string]any{
 Each key sent replaces the stored value whole, lists and objects included; a `nil`
 value removes the key; a nil or empty map changes nothing. The merged metadata is
 validated as on `Update`, so a declared metadata field can refuse it with a 422 whose
-`*sdk.Error` carries the code `MetadataValidation.Failed`. `PatchMetadata` needs a
-Kaiten recent enough to accept `metadata` on `PATCH /instances/{instanceSlug}`; an
-older one answers 422.
+`*sdk.Error` carries the code `MetadataValidation.Failed`. `PatchMetadata` needs
+Kaiten 26.11.4 or later; an older Kaiten does not accept `metadata` on
+`PATCH /instances/{instanceSlug}` and answers 422.
 
 Customers, deployment zones, entitlements, entitlement groups, licenses and service
 accounts are never renamed. Their `Update` sends `Slug` for the API to check: the
