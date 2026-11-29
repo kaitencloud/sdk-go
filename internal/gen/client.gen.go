@@ -23276,6 +23276,9 @@ type TargetingContextNode struct {
 	// KnownKeys Keys this map currently has, for completion. Not a closed set
 	KnownKeys *[]string `json:"knownKeys,omitempty"`
 
+	// KnownValues Values this string is usually compared with, for completion. Not a closed set
+	KnownValues *[]TargetingKnownValue `json:"knownValues,omitempty"`
+
 	// Name Name as it is written in a rule
 	Name string `json:"name"`
 
@@ -23289,6 +23292,18 @@ type TargetingContextNode struct {
 
 // TargetingContextNodeType Shape of this node's value
 type TargetingContextNodeType string
+
+// TargetingKnownValue defines model for TargetingKnownValue.
+type TargetingKnownValue struct {
+	// Description What the value is, when the label is not enough
+	Description *string `json:"description,omitempty"`
+
+	// Label Human-readable name of the value, e.g. a plan's display name
+	Label *string `json:"label,omitempty"`
+
+	// Value The literal as it is written in a rule, e.g. a plan's slug
+	Value string `json:"value"`
+}
 
 // TargetingRuleDraft defines model for TargetingRuleDraft.
 type TargetingRuleDraft struct {
@@ -32367,7 +32382,7 @@ type ClientInterface interface {
 
 	// ActivateConnector Activate connector
 	//
-	// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.LimitReached).
+	// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.EntitlementLimitReached).
 	//
 	// Corresponds with PUT /connectors/{connectorName}/activation (the `ActivateConnector` operationId).
 	ActivateConnector(ctx context.Context, connectorName string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -32388,7 +32403,7 @@ type ClientInterface interface {
 
 	// UpdateConnectorSettingsWithBody Upsert connector settings
 	//
-	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -32397,7 +32412,7 @@ type ClientInterface interface {
 
 	// UpdateConnectorSettings Upsert connector settings
 	//
-	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -32844,14 +32859,14 @@ type ClientInterface interface {
 
 	// GetTargetingContext Get the targeting context schema
 	//
-	// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
+	// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs, and the values a string fact is usually compared with: its plans, license versions and deployment zones, and the fixed sets of license types and instance statuses. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
 	//
 	// Corresponds with GET /feature-flags/targeting/context (the `GetTargetingContext` operationId).
 	GetTargetingContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// LintTargetingRuleWithBody Check a targeting rule
 	//
-	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -32860,7 +32875,7 @@ type ClientInterface interface {
 
 	// LintTargetingRule Check a targeting rule
 	//
-	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -35678,7 +35693,7 @@ func (c *Client) DeactivateConnector(ctx context.Context, connectorName string, 
 
 // ActivateConnector Activate connector
 //
-// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.LimitReached).
+// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.EntitlementLimitReached).
 //
 // Corresponds with PUT /connectors/{connectorName}/activation (the `ActivateConnector` operationId).
 func (c *Client) ActivateConnector(ctx context.Context, connectorName string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -35729,7 +35744,7 @@ func (c *Client) GetConnectorSettings(ctx context.Context, connectorName string,
 
 // UpdateConnectorSettingsWithBody Upsert connector settings
 //
-// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 //
 // Takes any type of body and a specified content type.
 //
@@ -35748,7 +35763,7 @@ func (c *Client) UpdateConnectorSettingsWithBody(ctx context.Context, connectorN
 
 // UpdateConnectorSettings Upsert connector settings
 //
-// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -36745,7 +36760,7 @@ func (c *Client) CreateFeatureFlag(ctx context.Context, body CreateFeatureFlagJS
 
 // GetTargetingContext Get the targeting context schema
 //
-// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
+// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs, and the values a string fact is usually compared with: its plans, license versions and deployment zones, and the fixed sets of license types and instance statuses. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
 //
 // Corresponds with GET /feature-flags/targeting/context (the `GetTargetingContext` operationId).
 func (c *Client) GetTargetingContext(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -36762,7 +36777,7 @@ func (c *Client) GetTargetingContext(ctx context.Context, reqEditors ...RequestE
 
 // LintTargetingRuleWithBody Check a targeting rule
 //
-// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 //
 // Takes any type of body and a specified content type.
 //
@@ -36781,7 +36796,7 @@ func (c *Client) LintTargetingRuleWithBody(ctx context.Context, contentType stri
 
 // LintTargetingRule Check a targeting rule
 //
-// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -53516,7 +53531,7 @@ type ClientWithResponsesInterface interface {
 
 	// ActivateConnectorWithResponse Activate connector
 	//
-	// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.LimitReached).
+	// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.EntitlementLimitReached).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -53543,7 +53558,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateConnectorSettingsWithBodyWithResponse Upsert connector settings
 	//
-	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53552,7 +53567,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateConnectorSettingsWithResponse Upsert connector settings
 	//
-	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+	// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54047,7 +54062,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetTargetingContextWithResponse Get the targeting context schema
 	//
-	// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
+	// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs, and the values a string fact is usually compared with: its plans, license versions and deployment zones, and the fixed sets of license types and instance statuses. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54056,7 +54071,7 @@ type ClientWithResponsesInterface interface {
 
 	// LintTargetingRuleWithBodyWithResponse Check a targeting rule
 	//
-	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54065,7 +54080,7 @@ type ClientWithResponsesInterface interface {
 
 	// LintTargetingRuleWithResponse Check a targeting rule
 	//
-	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+	// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -79140,7 +79155,7 @@ func (c *ClientWithResponses) DeactivateConnectorWithResponse(ctx context.Contex
 
 // ActivateConnectorWithResponse Activate connector
 //
-// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.LimitReached).
+// Activates a registered connector for the authenticated organization. Idempotent: activating an already-active connector succeeds without changing when it was first activated. Refused when the organization's license does not include the connector (403), or when it already has as many active connectors as its license allows (409 ActivateConnector.EntitlementLimitReached).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -79185,7 +79200,7 @@ func (c *ClientWithResponses) GetConnectorSettingsWithResponse(ctx context.Conte
 
 // UpdateConnectorSettingsWithBodyWithResponse Upsert connector settings
 //
-// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79200,7 +79215,7 @@ func (c *ClientWithResponses) UpdateConnectorSettingsWithBodyWithResponse(ctx co
 
 // UpdateConnectorSettingsWithResponse Upsert connector settings
 //
-// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.LimitReached when the organization already has as many active connectors as its license allows.
+// Create or update connector settings for the authenticated organization. Write-only fields (flagged `writeOnly` in the connector settings schema) may be omitted or sent as `***` to keep the stored value; they are returned redacted. Saving settings activates the connector, so it is refused as an activation is: 409 ActivateConnector.EntitlementLimitReached when the organization already has as many active connectors as its license allows.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -80025,7 +80040,7 @@ func (c *ClientWithResponses) CreateFeatureFlagWithResponse(ctx context.Context,
 
 // GetTargetingContextWithResponse Get the targeting context schema
 //
-// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
+// Returns the identifiers a targeting rule may read, with their types and descriptions, including the organization's own entitlement slugs, and the values a string fact is usually compared with: its plans, license versions and deployment zones, and the fixed sets of license types and instance statuses. Intended for an editor: it is what autocomplete and hover documentation are built from. The set is not closed — a rule may also target on attributes the caller supplies in its own evaluation context.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -80040,7 +80055,7 @@ func (c *ClientWithResponses) GetTargetingContextWithResponse(ctx context.Contex
 
 // LintTargetingRuleWithBodyWithResponse Check a targeting rule
 //
-// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -80055,7 +80070,7 @@ func (c *ClientWithResponses) LintTargetingRuleWithBodyWithResponse(ctx context.
 
 // LintTargetingRuleWithResponse Check a targeting rule
 //
-// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
+// Runs the same check create and update run before accepting a targeting rule, and reports what it found without writing anything. A rule that references a fact or an entitlement that does not exist, or compares a plan, license version, deployment zone, license type or instance status with a value that does not exist, does not fail loudly at evaluation — it simply never matches — so this is what lets an editor say so while the rule is being written. A rejected rule is a 200 carrying `valid: false`, not a client error.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //

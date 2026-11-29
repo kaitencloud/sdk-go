@@ -104,8 +104,8 @@ func (s *Instances) UpdateLifecycleStage(ctx context.Context, instanceSlug strin
 //
 // The merged result is validated as Update validates it: a declared metadata field that
 // refuses it is a 422 whose *Error carries the code MetadataValidation.Failed, and
-// nothing of the patch is written. It needs a Kaiten recent enough to accept metadata
-// on this operation; an older one refuses the key with a 422 of its own.
+// nothing of the patch is written. It needs Kaiten 26.11.4 or later; an older Kaiten
+// does not accept metadata on this operation and refuses the key with a 422 of its own.
 func (s *Instances) PatchMetadata(ctx context.Context, instanceSlug string, metadata map[string]any) error {
 	body, err := jsonBody(instancePatchPayload{Metadata: cloneMap(metadata)})
 	if err != nil {
