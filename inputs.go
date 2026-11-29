@@ -371,11 +371,16 @@ type MetadataFieldUpdateInput struct {
 }
 
 // ReleaseInput is the input for creating a release.
+//
+// A release is immutable, so ReleaseNote is written with it or never: the release's notes,
+// in Markdown, which the console shows on the release. A Kaiten older than the field (before
+// 26.11.4) answers 422 to a request that sets it, so leave it nil there.
 type ReleaseInput struct {
 	Version      string
 	Description  *string
 	ComponentIDs []string
 	Slug         *string
+	ReleaseNote  *string
 }
 
 // ServiceAccountInput is the input for creating or updating a service account.
@@ -923,6 +928,7 @@ type releasePayload struct {
 	Description  *string   `json:"description,omitempty"`
 	ComponentIDs *[]string `json:"componentIds,omitempty"`
 	Slug         *string   `json:"slug,omitempty"`
+	ReleaseNote  *string   `json:"releaseNote,omitempty"`
 }
 
 func (in ReleaseInput) payload() releasePayload {
@@ -931,6 +937,7 @@ func (in ReleaseInput) payload() releasePayload {
 		Description:  in.Description,
 		ComponentIDs: cloneStringSlice(in.ComponentIDs),
 		Slug:         in.Slug,
+		ReleaseNote:  in.ReleaseNote,
 	}
 }
 

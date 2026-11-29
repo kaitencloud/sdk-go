@@ -245,6 +245,15 @@ func TestRequestBodiesMatchTheirSpecBodies(t *testing.T) {
 			expected: []string{"description", "familyId", "isDefault", "name", "slug", "type", "version", "versionName"},
 		},
 		{
+			name: "create release",
+			call: func(ctx context.Context, c *Client) error {
+				note := "## Changes\n\nFaster start-up."
+				_, err := c.Releases.Create(ctx, ReleaseInput{Version: "1.0.0", Description: &name, ComponentIDs: []string{name}, Slug: &name, ReleaseNote: &note})
+				return err
+			},
+			expected: []string{"componentIds", "description", "releaseNote", "slug", "version"},
+		},
+		{
 			name: "create service account",
 			call: func(ctx context.Context, c *Client) error {
 				_, err := c.ServiceAccounts.Create(ctx, ServiceAccountInput{Name: name, Slug: &name})
