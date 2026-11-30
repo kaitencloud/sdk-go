@@ -96,11 +96,12 @@ func (s *Instances) UpdateLifecycleStage(ctx context.Context, instanceSlug strin
 
 // PatchMetadata changes individual metadata keys of the instance identified by
 // instanceSlug, without reading the instance first. Each key in metadata is set, its
-// value replacing the stored one whole (lists and objects included); a key whose value
-// is nil is removed; keys metadata does not name are kept. Update, by contrast, replaces
-// the whole metadata object, so changing one key through it means a Get first, and a
-// concurrent change to another key is lost. A nil or empty metadata sends no metadata
-// key and changes nothing.
+// value replacing the stored one whole (lists and objects included); keys metadata does
+// not name are kept. A key whose value encodes as JSON null is removed: nil, and also a
+// nil slice, map or pointer, so send []string{} to store an empty list. Update, by
+// contrast, replaces the whole metadata object, so changing one key through it means a
+// Get first, and a concurrent change to another key is lost. A nil or empty metadata
+// sends no metadata key and changes nothing.
 //
 // The merged result is validated as Update validates it: a declared metadata field that
 // refuses it is a 422 whose *Error carries the code MetadataValidation.Failed, and

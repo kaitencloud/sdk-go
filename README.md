@@ -169,8 +169,10 @@ err = client.Instances.PatchMetadata(ctx, "sakura-tokyo-prod", map[string]any{
 })
 ```
 
-Each key sent replaces the stored value whole, lists and objects included; a `nil`
-value removes the key; a nil or empty map changes nothing. The merged metadata is
+Each key sent replaces the stored value whole, lists and objects included. A value
+that encodes as JSON `null` removes the key: `nil`, and also a nil slice, map or
+pointer, so send `[]string{}` to store an empty list. A nil or empty map changes
+nothing. The merged metadata is
 validated as on `Update`, so a declared metadata field can refuse it with a 422 whose
 `*sdk.Error` carries the code `MetadataValidation.Failed`. `PatchMetadata` needs
 Kaiten 26.11.4 or later; an older Kaiten does not accept `metadata` on

@@ -157,6 +157,16 @@ func TestPatchMetadataSendsOnlyTheKeysItNames(t *testing.T) {
 			expected: `{"metadata":{"region":null}}`,
 		},
 		{
+			name:     "a nil slice is sent as null too, and removes the key",
+			metadata: map[string]any{"tags": []string(nil)},
+			expected: `{"metadata":{"tags":null}}`,
+		},
+		{
+			name:     "an empty list is sent as a list",
+			metadata: map[string]any{"tags": []string{}},
+			expected: `{"metadata":{"tags":[]}}`,
+		},
+		{
 			name:     "a key set and another removed",
 			metadata: map[string]any{"region": "eu", "legacy": nil},
 			expected: `{"metadata":{"legacy":null,"region":"eu"}}`,
