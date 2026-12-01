@@ -8,3 +8,29 @@ actions:
   - target: $.components.schemas.InvoiceHandoff.properties.status
     update:
       x-go-type-name: InvoiceHandoffState
+  # The Core API declares no stage schema: Feature.stage, FeatureDelivered.stage,
+  # FeatureTarget.stage, FeatureStageChange.stage, FeatureStageMove.from and .to
+  # and the listFeatures stage filter each inline the same six values, which would
+  # give seven Go types for one concept -- a caller could not put
+  # sdk.FeatureStageGA in a target, a filter or a comparison with a history
+  # entry without converting. Each one is pointed at FeatureStage, the type
+  # Feature.stage generates. FeatureStageMove.from is nullable, and stays a
+  # pointer.
+  - target: $.components.schemas.FeatureDelivered.properties.stage
+    update:
+      x-go-type: FeatureStage
+  - target: $.components.schemas.FeatureTarget.properties.stage
+    update:
+      x-go-type: FeatureStage
+  - target: $.components.schemas.FeatureStageChange.properties.stage
+    update:
+      x-go-type: FeatureStage
+  - target: $.components.schemas.FeatureStageMove.properties.from
+    update:
+      x-go-type: FeatureStage
+  - target: $.components.schemas.FeatureStageMove.properties.to
+    update:
+      x-go-type: FeatureStage
+  - target: $.paths["/features"].get.parameters[?(@.name == "stage")].schema.items
+    update:
+      x-go-type: FeatureStage

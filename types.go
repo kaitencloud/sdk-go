@@ -127,6 +127,103 @@ type FeatureFlag = gen.FeatureFlag
 // FeatureFlagType describes the value type of a feature flag.
 type FeatureFlagType = gen.FeatureFlagType
 
+// Feature is a capability of the vendor's product, declared once in the organization's
+// feature catalogue, with the stage it is at and since when. Its slug never changes.
+// Deletable says whether Features.Delete can remove it, or whether it has left PLANNED
+// and is retired by moving it to FeatureStageArchived instead.
+type Feature = gen.Feature
+
+// FeatureStage is how mature a Feature is. The six stages are fixed, and any of them can
+// follow any other. It is the one stage type of the catalogue: a Feature's stage, a
+// target's, a stage change's, both sides of a history entry and the List filter all
+// hold a FeatureStage.
+type FeatureStage = gen.FeatureStage
+
+// Stages a Feature can be at.
+const (
+	FeatureStagePlanned    FeatureStage = "PLANNED"
+	FeatureStageAlpha      FeatureStage = "ALPHA"
+	FeatureStageBeta       FeatureStage = "BETA"
+	FeatureStageGA         FeatureStage = "GA"
+	FeatureStageDeprecated FeatureStage = "DEPRECATED"
+	FeatureStageArchived   FeatureStage = "ARCHIVED"
+)
+
+// FeatureTarget is the stage a Feature aims at next, and the period it aims to reach it
+// in: a year ("2027"), a half ("2027-H1"), a quarter ("2027-Q1", the usual) or a month
+// ("2027-03"), never a day.
+type FeatureTarget = gen.FeatureTarget
+
+// FeatureStageChangeResult is what Features.ChangeStage answers: the Feature as the
+// change left it, and the warnings the change raised without refusing it.
+type FeatureStageChangeResult = gen.FeatureStageChangeResult
+
+// FeatureWarning is something a change of stage noticed without refusing it. Its Code
+// is an open set: compare it against the FeatureWarning constants and tolerate a code
+// this SDK does not know, since later Kaiten versions add codes and members. Message
+// says the same as an English sentence. Warnings are answered once and recorded
+// nowhere, not even in the Feature's history.
+type FeatureWarning = gen.FeatureWarning
+
+// Warning codes a change of stage can raise. Untyped, so that they compare with
+// FeatureWarning.Code as they are.
+const (
+	// FeatureWarningGAWithoutCarrier is a move to GA while nothing records where the
+	// Feature is carried: neither this change nor an earlier one named the Release it
+	// came with. Name it in FeatureStageChangeInput.ReleaseSlug.
+	FeatureWarningGAWithoutCarrier = "GA_WITHOUT_CARRIER"
+)
+
+// FeatureHistoryEntry is one dated fact of a Feature's history, with who made it and
+// when. It is flat: Kind says which of its optional members is set -- Stage for
+// FeatureHistoryKindStage, Target for FeatureHistoryKindTarget. The history is never
+// edited and never expires.
+type FeatureHistoryEntry = gen.FeatureHistoryEntry
+
+// FeatureHistoryEntryKind is what a FeatureHistoryEntry records.
+type FeatureHistoryEntryKind = gen.FeatureHistoryEntryKind
+
+// Kinds of FeatureHistoryEntry. Kaiten records only FeatureHistoryKindStage and
+// FeatureHistoryKindTarget today; the other three are in the contract for the later
+// steps of the feature catalogue, which will record them. Tolerate a kind this SDK does
+// not know.
+const (
+	FeatureHistoryKindStage           FeatureHistoryEntryKind = "STAGE"
+	FeatureHistoryKindTarget          FeatureHistoryEntryKind = "TARGET"
+	FeatureHistoryKindFlagLink        FeatureHistoryEntryKind = "FLAG_LINK"
+	FeatureHistoryKindEntitlementLink FeatureHistoryEntryKind = "ENTITLEMENT_LINK"
+	FeatureHistoryKindCarried         FeatureHistoryEntryKind = "CARRIED"
+)
+
+// FeatureStageMove is a STAGE entry's change: the stage the Feature left, nil on the
+// entry that created it, the stage it moved to, and the Release it came with when the
+// change named one.
+type FeatureStageMove = gen.FeatureStageMove
+
+// FeatureTargetMove is a TARGET entry's change: From nil is a target set, To nil a
+// target removed, and both set a target moved.
+type FeatureTargetMove = gen.FeatureTargetMove
+
+// FeatureRelease is the Release a change of stage named, as the history entry keeps it:
+// its slug and version are copies, so the Release can still be deleted, and its Id is
+// nil once it has been.
+type FeatureRelease = gen.FeatureRelease
+
+// ListFeaturesParams filters Features.List and pages Features.ListPage. Stage keeps the
+// Features at any of the stages given, Tag the Features carrying every tag given; with
+// neither, every Feature is listed, ARCHIVED ones included.
+type ListFeaturesParams = gen.ListFeaturesParams
+
+// PageFeature is one page of Features.ListPage.
+type PageFeature = gen.PageFeature
+
+// ListFeatureHistoryParams pages Features.ListHistoryPage and sets the page size of
+// Features.ListHistory.
+type ListFeatureHistoryParams = gen.ListFeatureHistoryParams
+
+// PageFeatureHistoryEntry is one page of Features.ListHistoryPage.
+type PageFeatureHistoryEntry = gen.PageFeatureHistoryEntry
+
 // DashboardRange is the period a DashboardSummary's rates and lists cover.
 type DashboardRange = gen.GetDashboardSummaryParamsRange
 

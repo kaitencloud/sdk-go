@@ -7,8 +7,8 @@
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
 Typed Go clients for the [Kaiten](https://kaiten.sh) API: customers, instances,
-licenses, entitlements, usage metering, feature flags, and the Platform API that
-provisions organizations and their credentials.
+licenses, entitlements, usage metering, feature flags, the feature catalogue, and the
+Platform API that provisions organizations and their credentials.
 
 - [Installation](#installation)
 - [Quick start](#quick-start)
@@ -120,9 +120,10 @@ client, err := sdk.NewClient("https://kaiten.example.com/api",
 ## Core API
 
 `Client` groups the Core API by resource: `Customers`, `Instances`, `Licenses`,
-`LicenseFamilies`, `Entitlements`, `EntitlementGroups`, `FeatureFlags`,
+`LicenseFamilies`, `Entitlements`, `EntitlementGroups`, `FeatureFlags`, `Features`,
 `MetadataFields`, `Components`, `DeploymentZones`, `Releases`, `ServiceAccounts` and
 `Dashboard`, whose `Summary` needs a Kaiten recent enough to serve it (26.11.1).
+`Features`, the feature catalogue, needs a Kaiten recent enough to serve `/features`.
 Every namespace exposes the CRUD operations its resource supports, plus the
 operations below.
 
@@ -504,6 +505,73 @@ Model and conversion-rule webhook payload aliases are also exported, together wi
 with their authorization/warning outcome; accepted usage hooks still carry numeric
 credit values rather than the write-only `ai_usage` payload.
 
+### Features
+
+The feature catalogue declares each capability of your product once, as a `Feature`,
+with the stage it is at -- `PLANNED`, `ALPHA`, `BETA`, `GA`, `DEPRECATED` or
+`ARCHIVED` -- and since when. A Feature is not a feature flag: a flag decides who gets
+a capability, a Feature says what the capability is and how mature it is.
+
+```go
+// A capability declared before any code exists starts PLANNED.
+feature, err := client.Features.Create(ctx, sdk.FeatureInput{
+	Slug:   "omakase-booking",
+	Name:   "Omakase booking",
+	Target: &sdk.FeatureTarget{Stage: sdk.FeatureStageBeta, Period: "2027-Q1"},
+	Tags:   []string{"reservations"},
+})
+if err != nil {
+	return err
+}
+
+// Any stage can follow any other: Kaiten warns rather than refuses.
+release := "v2-4-0"
+changed, err := client.Features.ChangeStage(ctx, feature.Slug, sdk.FeatureStageChangeInput{
+	Stage:       sdk.FeatureStageGA,
+	ReleaseSlug: &release,
+})
+if err != nil {
+	return err
+}
+for _, warning := range changed.Warnings {
+	fmt.Println(warning.Code, warning.Message)
+}
+
+// Every dated fact, newest first: each change of stage and of target.
+history, err := client.Features.ListHistory(ctx, feature.Slug, nil)
+```
+
+- The stage is chosen on create (`PLANNED` when `FeatureInput.Stage` is nil) and moves
+  only through `ChangeStage`, which records each move in the history and dates
+  `StageSince`. `Update` sends a stage only when one is set, and the API accepts the
+  stored one and refuses any other with a 422 whose `*sdk.Error` carries the code
+  `UpdateFeature.StageNotSettable`. Moving to the stage the Feature is at is a 409,
+  `ChangeFeatureStage.AlreadyInStage`.
+- `ChangeStage` answers the Feature and its `Warnings`, an open set of codes: compare
+  `Code` against the `sdk.FeatureWarning...` constants (`FeatureWarningGAWithoutCarrier`
+  today: a move to GA while no change names the Release the Feature came with) and
+  tolerate a code you do not know. Warnings are not recorded anywhere.
+- A slug is required on create and never changes. `Update` sends `FeatureInput.Slug`,
+  or the path's slug when it is empty, for the API to check: any other is a 422,
+  `UpdateFeature.ImmutableSlug`.
+- `Update` replaces the Feature: a `Description`, `Target` or `Tags` left nil is
+  removed, and a removed or moved target is recorded in the history. Read the Feature
+  first and carry back what should stay; its `Stage`, `Target` and `*Tags` have the
+  types `FeatureInput` takes.
+- `Delete` removes only a Feature that never left `PLANNED`, which its `Deletable`
+  says. Any other is history: `Delete` is refused with a 409,
+  `DeleteFeature.LeftPlanned`, and `ChangeStage` to `sdk.FeatureStageArchived` retires
+  it instead.
+- `ListFeaturesParams` filters `List`: `Stage` keeps the Features at any of the stages
+  given, `Tag` those carrying every tag given. Without either, ARCHIVED Features are
+  listed too.
+- Every stage in the catalogue -- a Feature's, a target's, a history entry's `From`
+  and `To`, the `List` filter -- is an `sdk.FeatureStage`, and every history entry's
+  `Kind` an `sdk.FeatureHistoryEntryKind` (`FeatureHistoryKindStage`,
+  `FeatureHistoryKindTarget`).
+
+The reads need `read:features` and the writes `write:features`.
+
 ### Feature flags
 
 ```go
@@ -644,7 +712,10 @@ connector, err := platform.Connectors.Register(ctx, sdk.RegisterConnectorInput{
 ## Pagination
 
 Every list method returns the whole collection: the SDK walks the API's cursor pages
-itself, and a caller never sees a cursor.
+itself, and a caller never needs a cursor. The newer lists -- `Features.List`,
+`Features.ListHistory` and the billing lists -- also have a `...Page` variant
+(`Features.ListPage`, `Features.ListHistoryPage`) that returns one page and the cursor
+of the next, for a caller that pages through a collection itself.
 
 `Instances.ListAuditTrails` is the one list that takes a ceiling, because its
 collection grows without bound. `AuditTrailsOptions.Limit` caps how many entries are

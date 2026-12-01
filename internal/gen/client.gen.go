@@ -2476,6 +2476,72 @@ func (e ExpiredEventDeliveredVia) Valid() bool {
 	}
 }
 
+// Defines values for FeatureStage.
+const (
+	FeatureStageALPHA      FeatureStage = "ALPHA"
+	FeatureStageARCHIVED   FeatureStage = "ARCHIVED"
+	FeatureStageBETA       FeatureStage = "BETA"
+	FeatureStageDEPRECATED FeatureStage = "DEPRECATED"
+	FeatureStageGA         FeatureStage = "GA"
+	FeatureStagePLANNED    FeatureStage = "PLANNED"
+)
+
+// Valid indicates whether the value is a known member of the FeatureStage enum.
+func (e FeatureStage) Valid() bool {
+	switch e {
+	case FeatureStageALPHA:
+		return true
+	case FeatureStageARCHIVED:
+		return true
+	case FeatureStageBETA:
+		return true
+	case FeatureStageDEPRECATED:
+		return true
+	case FeatureStageGA:
+		return true
+	case FeatureStagePLANNED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeatureChangedDeliveredVia.
+const (
+	FeatureChangedDeliveredViaCheckoutSession FeatureChangedDeliveredVia = "checkout_session"
+	FeatureChangedDeliveredViaCustomerSession FeatureChangedDeliveredVia = "customer_session"
+)
+
+// Valid indicates whether the value is a known member of the FeatureChangedDeliveredVia enum.
+func (e FeatureChangedDeliveredVia) Valid() bool {
+	switch e {
+	case FeatureChangedDeliveredViaCheckoutSession:
+		return true
+	case FeatureChangedDeliveredViaCustomerSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeatureDeliveredVia.
+const (
+	FeatureDeliveredViaCheckoutSession FeatureDeliveredVia = "checkout_session"
+	FeatureDeliveredViaCustomerSession FeatureDeliveredVia = "customer_session"
+)
+
+// Valid indicates whether the value is a known member of the FeatureDeliveredVia enum.
+func (e FeatureDeliveredVia) Valid() bool {
+	switch e {
+	case FeatureDeliveredViaCheckoutSession:
+		return true
+	case FeatureDeliveredViaCustomerSession:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for FeatureFlagType.
 const (
 	FeatureFlagTypeBoolean FeatureFlagType = "boolean"
@@ -2554,6 +2620,51 @@ func (e FeatureFlagEvaluatedDeliveredVia) Valid() bool {
 	case FeatureFlagEvaluatedDeliveredViaCheckoutSession:
 		return true
 	case FeatureFlagEvaluatedDeliveredViaCustomerSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeatureHistoryEntryKind.
+const (
+	CARRIED         FeatureHistoryEntryKind = "CARRIED"
+	ENTITLEMENTLINK FeatureHistoryEntryKind = "ENTITLEMENT_LINK"
+	FLAGLINK        FeatureHistoryEntryKind = "FLAG_LINK"
+	STAGE           FeatureHistoryEntryKind = "STAGE"
+	TARGET          FeatureHistoryEntryKind = "TARGET"
+)
+
+// Valid indicates whether the value is a known member of the FeatureHistoryEntryKind enum.
+func (e FeatureHistoryEntryKind) Valid() bool {
+	switch e {
+	case CARRIED:
+		return true
+	case ENTITLEMENTLINK:
+		return true
+	case FLAGLINK:
+		return true
+	case STAGE:
+		return true
+	case TARGET:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for FeatureUpdatedDeliveredVia.
+const (
+	FeatureUpdatedDeliveredViaCheckoutSession FeatureUpdatedDeliveredVia = "checkout_session"
+	FeatureUpdatedDeliveredViaCustomerSession FeatureUpdatedDeliveredVia = "customer_session"
+)
+
+// Valid indicates whether the value is a known member of the FeatureUpdatedDeliveredVia enum.
+func (e FeatureUpdatedDeliveredVia) Valid() bool {
+	switch e {
+	case FeatureUpdatedDeliveredViaCheckoutSession:
+		return true
+	case FeatureUpdatedDeliveredViaCustomerSession:
 		return true
 	default:
 		return false
@@ -10789,6 +10900,156 @@ func (e OnEntitlementGroupUpdatedJSONBodyType) Valid() bool {
 	}
 }
 
+// Defines values for OnFeatureCreatedJSONBodyName.
+const (
+	FEATURECREATED OnFeatureCreatedJSONBodyName = "FEATURE_CREATED"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureCreatedJSONBodyName enum.
+func (e OnFeatureCreatedJSONBodyName) Valid() bool {
+	switch e {
+	case FEATURECREATED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureCreatedJSONBodyType.
+const (
+	ComKaitenFeatureV1Created OnFeatureCreatedJSONBodyType = "com.kaiten.feature.v1.created"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureCreatedJSONBodyType enum.
+func (e OnFeatureCreatedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenFeatureV1Created:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureDeletedJSONBodyName.
+const (
+	FEATUREDELETED OnFeatureDeletedJSONBodyName = "FEATURE_DELETED"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureDeletedJSONBodyName enum.
+func (e OnFeatureDeletedJSONBodyName) Valid() bool {
+	switch e {
+	case FEATUREDELETED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureDeletedJSONBodyType.
+const (
+	ComKaitenFeatureV1Deleted OnFeatureDeletedJSONBodyType = "com.kaiten.feature.v1.deleted"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureDeletedJSONBodyType enum.
+func (e OnFeatureDeletedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenFeatureV1Deleted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureStageChangedJSONBodyName.
+const (
+	FEATURESTAGECHANGED OnFeatureStageChangedJSONBodyName = "FEATURE_STAGE_CHANGED"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureStageChangedJSONBodyName enum.
+func (e OnFeatureStageChangedJSONBodyName) Valid() bool {
+	switch e {
+	case FEATURESTAGECHANGED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureStageChangedJSONBodyType.
+const (
+	ComKaitenFeatureV1StageChanged OnFeatureStageChangedJSONBodyType = "com.kaiten.feature.v1.stage_changed"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureStageChangedJSONBodyType enum.
+func (e OnFeatureStageChangedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenFeatureV1StageChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureTargetChangedJSONBodyName.
+const (
+	FEATURETARGETCHANGED OnFeatureTargetChangedJSONBodyName = "FEATURE_TARGET_CHANGED"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureTargetChangedJSONBodyName enum.
+func (e OnFeatureTargetChangedJSONBodyName) Valid() bool {
+	switch e {
+	case FEATURETARGETCHANGED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureTargetChangedJSONBodyType.
+const (
+	ComKaitenFeatureV1TargetChanged OnFeatureTargetChangedJSONBodyType = "com.kaiten.feature.v1.target_changed"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureTargetChangedJSONBodyType enum.
+func (e OnFeatureTargetChangedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenFeatureV1TargetChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureUpdatedJSONBodyName.
+const (
+	FEATUREUPDATED OnFeatureUpdatedJSONBodyName = "FEATURE_UPDATED"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureUpdatedJSONBodyName enum.
+func (e OnFeatureUpdatedJSONBodyName) Valid() bool {
+	switch e {
+	case FEATUREUPDATED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnFeatureUpdatedJSONBodyType.
+const (
+	ComKaitenFeatureV1Updated OnFeatureUpdatedJSONBodyType = "com.kaiten.feature.v1.updated"
+)
+
+// Valid indicates whether the value is a known member of the OnFeatureUpdatedJSONBodyType enum.
+func (e OnFeatureUpdatedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenFeatureV1Updated:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnFeatureFlagCreatedJSONBodyName.
 const (
 	FEATUREFLAGCREATED OnFeatureFlagCreatedJSONBodyName = "FEATURE_FLAG_CREATED"
@@ -16839,6 +17100,117 @@ type ExtraDiscount struct {
 	ExternalLineId string `json:"externalLineId"`
 }
 
+// Feature defines model for Feature.
+type Feature struct {
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
+
+	// Deletable Whether the Feature can be deleted: true while it has never left PLANNED. Once it has, it is archived instead, by changing its stage to ARCHIVED.
+	Deletable *bool `json:"deletable,omitempty"`
+
+	// Description What the Feature does. An update without it removes it.
+	//
+	// Examples: Export any list of the console as a CSV file.
+	Description *string `json:"description,omitempty"`
+	Id          *string `json:"id,omitempty"`
+
+	// Name The name a person recognises the Feature by
+	//
+	// Examples: CSV export
+	Name string `json:"name"`
+
+	// Slug Immutable identifier, unique in the organization. An update must send it unchanged (UpdateFeature.ImmutableSlug).
+	//
+	// Examples: csv-export
+	Slug string `json:"slug"`
+
+	// Stage Where the Feature stands in its lifecycle. Always present in responses. Optional on create, where any of the six stages is accepted and PLANNED applies when it is omitted. After that it changes only through changeFeatureStage, which records each move in the Feature's history; update accepts the stored stage and refuses any other (UpdateFeature.StageNotSettable).
+	//
+	// Examples: BETA
+	Stage *FeatureStage `json:"stage,omitempty"`
+
+	// StageSince When the Feature entered its stage: the date of the STAGE entry of its history that moved it there
+	StageSince *time.Time `json:"stageSince,omitempty"`
+
+	// Tags Flat labels: at most 20 as sent, duplicates included, each 1 to 50 lowercase letters and digits in words joined by single hyphens. The server then removes duplicates and sorts them. Always present in responses; an update without it empties the list.
+	//
+	// Examples: ["reporting"]
+	Tags      *[]string      `json:"tags,omitempty"`
+	Target    *FeatureTarget `json:"target,omitempty"`
+	UpdatedAt *time.Time     `json:"updatedAt,omitempty"`
+}
+
+// FeatureStage Where the Feature stands in its lifecycle. Always present in responses. Optional on create, where any of the six stages is accepted and PLANNED applies when it is omitted. After that it changes only through changeFeatureStage, which records each move in the Feature's history; update accepts the stored stage and refuses any other (UpdateFeature.StageNotSettable).
+//
+// Examples: BETA
+type FeatureStage string
+
+// FeatureChangedDelivered defines model for FeatureChangedDelivered.
+type FeatureChangedDelivered struct {
+	// CheckoutSessionId With via checkout_session: the session
+	CheckoutSessionId *openapi_types.UUID `json:"checkoutSessionId,omitempty"`
+
+	// CustomerSessionId With via customer_session: the session
+	CustomerSessionId *openapi_types.UUID `json:"customerSessionId,omitempty"`
+	Entry             FeatureHistoryEntry `json:"entry"`
+	Feature           Feature             `json:"feature"`
+
+	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+	Via *FeatureChangedDeliveredVia `json:"via,omitempty"`
+}
+
+// FeatureChangedDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+type FeatureChangedDeliveredVia string
+
+// FeatureDelivered defines model for FeatureDelivered.
+type FeatureDelivered struct {
+	// CheckoutSessionId With via checkout_session: the session
+	CheckoutSessionId *openapi_types.UUID `json:"checkoutSessionId,omitempty"`
+	CreatedAt         *time.Time          `json:"createdAt,omitempty"`
+
+	// CustomerSessionId With via customer_session: the session
+	CustomerSessionId *openapi_types.UUID `json:"customerSessionId,omitempty"`
+
+	// Deletable Whether the Feature can be deleted: true while it has never left PLANNED. Once it has, it is archived instead, by changing its stage to ARCHIVED.
+	Deletable *bool `json:"deletable,omitempty"`
+
+	// Description What the Feature does. An update without it removes it.
+	//
+	// Examples: Export any list of the console as a CSV file.
+	Description *string `json:"description,omitempty"`
+	Id          *string `json:"id,omitempty"`
+
+	// Name The name a person recognises the Feature by
+	//
+	// Examples: CSV export
+	Name string `json:"name"`
+
+	// Slug Immutable identifier, unique in the organization. An update must send it unchanged (UpdateFeature.ImmutableSlug).
+	//
+	// Examples: csv-export
+	Slug string `json:"slug"`
+
+	// Stage Where the Feature stands in its lifecycle. Always present in responses. Optional on create, where any of the six stages is accepted and PLANNED applies when it is omitted. After that it changes only through changeFeatureStage, which records each move in the Feature's history; update accepts the stored stage and refuses any other (UpdateFeature.StageNotSettable).
+	//
+	// Examples: BETA
+	Stage *FeatureStage `json:"stage,omitempty"`
+
+	// StageSince When the Feature entered its stage: the date of the STAGE entry of its history that moved it there
+	StageSince *time.Time `json:"stageSince,omitempty"`
+
+	// Tags Flat labels: at most 20 as sent, duplicates included, each 1 to 50 lowercase letters and digits in words joined by single hyphens. The server then removes duplicates and sorts them. Always present in responses; an update without it empties the list.
+	//
+	// Examples: ["reporting"]
+	Tags      *[]string      `json:"tags,omitempty"`
+	Target    *FeatureTarget `json:"target,omitempty"`
+	UpdatedAt *time.Time     `json:"updatedAt,omitempty"`
+
+	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+	Via *FeatureDeliveredVia `json:"via,omitempty"`
+}
+
+// FeatureDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+type FeatureDeliveredVia string
+
 // FeatureFlag defines model for FeatureFlag.
 type FeatureFlag struct {
 	DefaultVariant DefaultVariant `json:"default_variant"`
@@ -16953,6 +17325,131 @@ type FeatureFlagEvaluatedDelivered struct {
 
 // FeatureFlagEvaluatedDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 type FeatureFlagEvaluatedDeliveredVia string
+
+// FeatureHistoryEntry defines model for FeatureHistoryEntry.
+type FeatureHistoryEntry struct {
+	By User   `json:"by"`
+	Id string `json:"id"`
+
+	// Kind What the entry records: STAGE a change of stage, with stage; TARGET a change of target, with target. FLAG_LINK, ENTITLEMENT_LINK and CARRIED arrive with later steps of the feature catalogue and are not recorded yet.
+	Kind FeatureHistoryEntryKind `json:"kind"`
+
+	// Note The note given with a change of stage, when one was
+	Note *string `json:"note,omitempty"`
+
+	// OccurredAt When the change was made
+	OccurredAt time.Time          `json:"occurredAt"`
+	Stage      *FeatureStageMove  `json:"stage,omitempty"`
+	Target     *FeatureTargetMove `json:"target,omitempty"`
+}
+
+// FeatureHistoryEntryKind What the entry records: STAGE a change of stage, with stage; TARGET a change of target, with target. FLAG_LINK, ENTITLEMENT_LINK and CARRIED arrive with later steps of the feature catalogue and are not recorded yet.
+type FeatureHistoryEntryKind string
+
+// FeatureRelease defines model for FeatureRelease.
+type FeatureRelease struct {
+	// Id The Release; null once it is deleted
+	Id *string `json:"id"`
+
+	// Slug The Release's slug when the change was made
+	//
+	// Examples: v2-4-0
+	Slug string `json:"slug"`
+
+	// Version The Release's version
+	//
+	// Examples: 2.4.0
+	Version string `json:"version"`
+}
+
+// FeatureStageChange defines model for FeatureStageChange.
+type FeatureStageChange struct {
+	// Note Why, in 1 to 500 characters, not blank (ChangeFeatureStage.InvalidNote)
+	//
+	// Examples: Opened to every customer after the beta.
+	Note *string `json:"note,omitempty"`
+
+	// ReleaseSlug The Release the Feature came with, a Release of the organization (ChangeFeatureStage.ReleaseNotFound). The history entry keeps its slug and version, and the Release can still be deleted.
+	//
+	// Examples: v2-4-0
+	ReleaseSlug *string `json:"releaseSlug,omitempty"`
+
+	// Stage The stage to move the Feature to: any stage but the one it is at (ChangeFeatureStage.AlreadyInStage)
+	//
+	// Examples: GA
+	Stage FeatureStage `json:"stage"`
+}
+
+// FeatureStageChangeResult defines model for FeatureStageChangeResult.
+type FeatureStageChangeResult struct {
+	Feature Feature `json:"feature"`
+
+	// Warnings What the move noticed without refusing it; empty when nothing. Warnings are answered once and recorded nowhere.
+	Warnings []FeatureWarning `json:"warnings"`
+}
+
+// FeatureStageMove defines model for FeatureStageMove.
+type FeatureStageMove struct {
+	// From The stage the Feature left; null on the entry that created it
+	From    *FeatureStage   `json:"from"`
+	Release *FeatureRelease `json:"release,omitempty"`
+
+	// To The stage the Feature moved to
+	To FeatureStage `json:"to"`
+}
+
+// FeatureTarget defines model for FeatureTarget.
+type FeatureTarget struct {
+	// Period The period aimed at: a year (2027), a half (2027-H1), a quarter (2027-Q1, the usual) or a month (2027-03)
+	//
+	// Examples: 2027-Q1
+	Period string `json:"period"`
+
+	// Stage The stage aimed at
+	//
+	// Examples: GA
+	Stage FeatureStage `json:"stage"`
+}
+
+// FeatureTargetMove defines model for FeatureTargetMove.
+type FeatureTargetMove struct {
+	// From The target before; null when none was set
+	From *FeatureTarget `json:"from"`
+
+	// To The target after; null when it was removed
+	To *FeatureTarget `json:"to"`
+}
+
+// FeatureUpdatedDelivered defines model for FeatureUpdatedDelivered.
+type FeatureUpdatedDelivered struct {
+	After  Feature `json:"after"`
+	Before Feature `json:"before"`
+
+	// CheckoutSessionId With via checkout_session: the session
+	CheckoutSessionId *openapi_types.UUID `json:"checkoutSessionId,omitempty"`
+
+	// CustomerSessionId With via customer_session: the session
+	CustomerSessionId *openapi_types.UUID `json:"customerSessionId,omitempty"`
+
+	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+	Via *FeatureUpdatedDeliveredVia `json:"via,omitempty"`
+}
+
+// FeatureUpdatedDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+type FeatureUpdatedDeliveredVia string
+
+// FeatureWarning defines model for FeatureWarning.
+type FeatureWarning struct {
+	// Code What was noticed. An open set: clients must tolerate a code they do not know. GA_WITHOUT_CARRIER: the Feature moved to GA and nothing records where it is carried; name the Release it came with when changing its stage.
+	//
+	// Examples: GA_WITHOUT_CARRIER
+	Code string `json:"code"`
+
+	// Message The same, as an English sentence
+	//
+	// Examples: Nothing records where this Feature is carried. Name the Release it came with when you change its stage.
+	Message string `json:"message"`
+}
 
 // FlagGrant defines model for FlagGrant.
 type FlagGrant struct {
@@ -20251,11 +20748,31 @@ type PageEntitlementGroup struct {
 	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
+// PageFeature defines model for PageFeature.
+type PageFeature struct {
+	// HasMore Whether more rows exist beyond this page.
+	HasMore bool      `json:"hasMore"`
+	Items   []Feature `json:"items"`
+
+	// NextCursor Opaque cursor for the next page. Absent when hasMore is false.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 // PageFeatureFlag defines model for PageFeatureFlag.
 type PageFeatureFlag struct {
 	// HasMore Whether more rows exist beyond this page.
 	HasMore bool          `json:"hasMore"`
 	Items   []FeatureFlag `json:"items"`
+
+	// NextCursor Opaque cursor for the next page. Absent when hasMore is false.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+// PageFeatureHistoryEntry defines model for PageFeatureHistoryEntry.
+type PageFeatureHistoryEntry struct {
+	// HasMore Whether more rows exist beyond this page.
+	HasMore bool                  `json:"hasMore"`
+	Items   []FeatureHistoryEntry `json:"items"`
 
 	// NextCursor Opaque cursor for the next page. Absent when hasMore is false.
 	NextCursor *string `json:"nextCursor,omitempty"`
@@ -24312,6 +24829,30 @@ type GetFeatureFlagsParams struct {
 	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// ListFeaturesParams defines parameters for ListFeatures.
+type ListFeaturesParams struct {
+	// Stage Only the Features at one of these stages; repeat the parameter for several (default: every stage, ARCHIVED included)
+	Stage *[]FeatureStage `form:"stage,omitempty" json:"stage,omitempty"`
+
+	// Tag Only the Features carrying every one of these tags; repeat the parameter for several (at most 20). Each value has the form of a Feature's tag.
+	Tag *[]string `form:"tag,omitempty" json:"tag,omitempty"`
+
+	// Cursor Opaque pagination cursor from a previous response's nextCursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum number of entries to return (default 50, max 200)
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ListFeatureHistoryParams defines parameters for ListFeatureHistory.
+type ListFeatureHistoryParams struct {
+	// Cursor Opaque pagination cursor from a previous response's nextCursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum number of entries to return (default 50, max 200)
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
 // GetInstancesParams defines parameters for GetInstances.
 type GetInstancesParams struct {
 	// Cursor Opaque pagination cursor from a previous response's nextCursor
@@ -25732,6 +26273,116 @@ type OnEntitlementGroupUpdatedJSONBodyName string
 
 // OnEntitlementGroupUpdatedJSONBodyType defines parameters for OnEntitlementGroupUpdated.
 type OnEntitlementGroupUpdatedJSONBodyType string
+
+// OnFeatureCreatedJSONBody defines parameters for OnFeatureCreated.
+type OnFeatureCreatedJSONBody struct {
+	Data    FeatureDelivered `json:"data"`
+	Headers *EventHeaders    `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: FEATURE_CREATED
+	Name OnFeatureCreatedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.feature.v1.created
+	Type OnFeatureCreatedJSONBodyType `json:"type"`
+}
+
+// OnFeatureCreatedJSONBodyName defines parameters for OnFeatureCreated.
+type OnFeatureCreatedJSONBodyName string
+
+// OnFeatureCreatedJSONBodyType defines parameters for OnFeatureCreated.
+type OnFeatureCreatedJSONBodyType string
+
+// OnFeatureDeletedJSONBody defines parameters for OnFeatureDeleted.
+type OnFeatureDeletedJSONBody struct {
+	Data    FeatureDelivered `json:"data"`
+	Headers *EventHeaders    `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: FEATURE_DELETED
+	Name OnFeatureDeletedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.feature.v1.deleted
+	Type OnFeatureDeletedJSONBodyType `json:"type"`
+}
+
+// OnFeatureDeletedJSONBodyName defines parameters for OnFeatureDeleted.
+type OnFeatureDeletedJSONBodyName string
+
+// OnFeatureDeletedJSONBodyType defines parameters for OnFeatureDeleted.
+type OnFeatureDeletedJSONBodyType string
+
+// OnFeatureStageChangedJSONBody defines parameters for OnFeatureStageChanged.
+type OnFeatureStageChangedJSONBody struct {
+	Data    FeatureChangedDelivered `json:"data"`
+	Headers *EventHeaders           `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: FEATURE_STAGE_CHANGED
+	Name OnFeatureStageChangedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.feature.v1.stage_changed
+	Type OnFeatureStageChangedJSONBodyType `json:"type"`
+}
+
+// OnFeatureStageChangedJSONBodyName defines parameters for OnFeatureStageChanged.
+type OnFeatureStageChangedJSONBodyName string
+
+// OnFeatureStageChangedJSONBodyType defines parameters for OnFeatureStageChanged.
+type OnFeatureStageChangedJSONBodyType string
+
+// OnFeatureTargetChangedJSONBody defines parameters for OnFeatureTargetChanged.
+type OnFeatureTargetChangedJSONBody struct {
+	Data    FeatureChangedDelivered `json:"data"`
+	Headers *EventHeaders           `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: FEATURE_TARGET_CHANGED
+	Name OnFeatureTargetChangedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.feature.v1.target_changed
+	Type OnFeatureTargetChangedJSONBodyType `json:"type"`
+}
+
+// OnFeatureTargetChangedJSONBodyName defines parameters for OnFeatureTargetChanged.
+type OnFeatureTargetChangedJSONBodyName string
+
+// OnFeatureTargetChangedJSONBodyType defines parameters for OnFeatureTargetChanged.
+type OnFeatureTargetChangedJSONBodyType string
+
+// OnFeatureUpdatedJSONBody defines parameters for OnFeatureUpdated.
+type OnFeatureUpdatedJSONBody struct {
+	Data    FeatureUpdatedDelivered `json:"data"`
+	Headers *EventHeaders           `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: FEATURE_UPDATED
+	Name OnFeatureUpdatedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.feature.v1.updated
+	Type OnFeatureUpdatedJSONBodyType `json:"type"`
+}
+
+// OnFeatureUpdatedJSONBodyName defines parameters for OnFeatureUpdated.
+type OnFeatureUpdatedJSONBodyName string
+
+// OnFeatureUpdatedJSONBodyType defines parameters for OnFeatureUpdated.
+type OnFeatureUpdatedJSONBodyType string
 
 // OnFeatureFlagCreatedJSONBody defines parameters for OnFeatureFlagCreated.
 type OnFeatureFlagCreatedJSONBody struct {
@@ -27762,6 +28413,15 @@ type TestTargetingRuleJSONRequestBody = TargetingRuleTrial
 // UpdateFeatureFlagJSONRequestBody defines body for UpdateFeatureFlag for application/json ContentType.
 type UpdateFeatureFlagJSONRequestBody = FeatureFlag
 
+// CreateFeatureJSONRequestBody defines body for CreateFeature for application/json ContentType.
+type CreateFeatureJSONRequestBody = Feature
+
+// UpdateFeatureJSONRequestBody defines body for UpdateFeature for application/json ContentType.
+type UpdateFeatureJSONRequestBody = Feature
+
+// ChangeFeatureStageJSONRequestBody defines body for ChangeFeatureStage for application/json ContentType.
+type ChangeFeatureStageJSONRequestBody = FeatureStageChange
+
 // CreateInstanceJSONRequestBody defines body for CreateInstance for application/json ContentType.
 type CreateInstanceJSONRequestBody = Instance
 
@@ -28070,6 +28730,21 @@ type OnEntitlementGroupDeletedJSONRequestBody OnEntitlementGroupDeletedJSONBody
 
 // OnEntitlementGroupUpdatedJSONRequestBody defines body for OnEntitlementGroupUpdated for application/json ContentType.
 type OnEntitlementGroupUpdatedJSONRequestBody OnEntitlementGroupUpdatedJSONBody
+
+// OnFeatureCreatedJSONRequestBody defines body for OnFeatureCreated for application/json ContentType.
+type OnFeatureCreatedJSONRequestBody OnFeatureCreatedJSONBody
+
+// OnFeatureDeletedJSONRequestBody defines body for OnFeatureDeleted for application/json ContentType.
+type OnFeatureDeletedJSONRequestBody OnFeatureDeletedJSONBody
+
+// OnFeatureStageChangedJSONRequestBody defines body for OnFeatureStageChanged for application/json ContentType.
+type OnFeatureStageChangedJSONRequestBody OnFeatureStageChangedJSONBody
+
+// OnFeatureTargetChangedJSONRequestBody defines body for OnFeatureTargetChanged for application/json ContentType.
+type OnFeatureTargetChangedJSONRequestBody OnFeatureTargetChangedJSONBody
+
+// OnFeatureUpdatedJSONRequestBody defines body for OnFeatureUpdated for application/json ContentType.
+type OnFeatureUpdatedJSONRequestBody OnFeatureUpdatedJSONBody
 
 // OnFeatureFlagCreatedJSONRequestBody defines body for OnFeatureFlagCreated for application/json ContentType.
 type OnFeatureFlagCreatedJSONRequestBody OnFeatureFlagCreatedJSONBody
@@ -32932,6 +33607,88 @@ type ClientInterface interface {
 	// Corresponds with PUT /feature-flags/{featureFlagSlug} (the `UpdateFeatureFlag` operationId).
 	UpdateFeatureFlag(ctx context.Context, featureFlagSlug string, body UpdateFeatureFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListFeatures List Features
+	//
+	// The organization's Features, newest first. Every stage is listed, ARCHIVED included, unless stage narrows the list; tag keeps the Features carrying every tag given. A cursor is refused (400 ListFeatures.InvalidCursor) when it does not decode to a position in this list: a creation date and a Feature id, both set.
+	//
+	// Corresponds with GET /features (the `ListFeatures` operationId).
+	ListFeatures(ctx context.Context, params *ListFeaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFeatureWithBody Create a Feature
+	//
+	// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /features (the `CreateFeature` operationId).
+	CreateFeatureWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateFeature Create a Feature
+	//
+	// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /features (the `CreateFeature` operationId).
+	CreateFeature(ctx context.Context, body CreateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteFeature Delete a Feature
+	//
+	// Deletes a Feature that never left PLANNED, with its history, and frees its slug. One that has is history (409 DeleteFeature.LeftPlanned): archive it instead, by changing its stage to ARCHIVED. The Feature's deletable says which applies. Emits FEATURE_DELETED.
+	//
+	// Corresponds with DELETE /features/{featureSlug} (the `DeleteFeature` operationId).
+	DeleteFeature(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetFeature Get a Feature
+	//
+	// A Feature by its slug (404 GetFeature.NotFound).
+	//
+	// Corresponds with GET /features/{featureSlug} (the `GetFeature` operationId).
+	GetFeature(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateFeatureWithBody Update a Feature
+	//
+	// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+	UpdateFeatureWithBody(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateFeature Update a Feature
+	//
+	// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+	UpdateFeature(ctx context.Context, featureSlug string, body UpdateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChangeFeatureStageWithBody Change a Feature's stage
+	//
+	// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+	ChangeFeatureStageWithBody(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ChangeFeatureStage Change a Feature's stage
+	//
+	// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+	ChangeFeatureStage(ctx context.Context, featureSlug string, body ChangeFeatureStageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListFeatureHistory List a Feature's history
+	//
+	// Every dated fact about a Feature, newest first in the order they were recorded: each change of stage (STAGE) and of target (TARGET), with who made it and when, from the entries that opened it at its creation. The history is never edited and has no retention. An unknown Feature is 404 ListFeatureHistory.NotFound. A cursor is refused (400 ListFeatureHistory.InvalidCursor) when it does not decode, names no entry, or names an entry that is not in this Feature's history, as another Feature's cursor does.
+	//
+	// Corresponds with GET /features/{featureSlug}/history (the `ListFeatureHistory` operationId).
+	ListFeatureHistory(ctx context.Context, featureSlug string, params *ListFeatureHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetInstances List all instances
 	//
 	// Returns a cursor-paginated page of instances for the current organization.
@@ -36913,6 +37670,188 @@ func (c *Client) UpdateFeatureFlagWithBody(ctx context.Context, featureFlagSlug 
 // Corresponds with PUT /feature-flags/{featureFlagSlug} (the `UpdateFeatureFlag` operationId).
 func (c *Client) UpdateFeatureFlag(ctx context.Context, featureFlagSlug string, body UpdateFeatureFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateFeatureFlagRequest(c.Server, featureFlagSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListFeatures List Features
+//
+// The organization's Features, newest first. Every stage is listed, ARCHIVED included, unless stage narrows the list; tag keeps the Features carrying every tag given. A cursor is refused (400 ListFeatures.InvalidCursor) when it does not decode to a position in this list: a creation date and a Feature id, both set.
+//
+// Corresponds with GET /features (the `ListFeatures` operationId).
+func (c *Client) ListFeatures(ctx context.Context, params *ListFeaturesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFeaturesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateFeatureWithBody Create a Feature
+//
+// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /features (the `CreateFeature` operationId).
+func (c *Client) CreateFeatureWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFeatureRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateFeature Create a Feature
+//
+// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /features (the `CreateFeature` operationId).
+func (c *Client) CreateFeature(ctx context.Context, body CreateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateFeatureRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteFeature Delete a Feature
+//
+// Deletes a Feature that never left PLANNED, with its history, and frees its slug. One that has is history (409 DeleteFeature.LeftPlanned): archive it instead, by changing its stage to ARCHIVED. The Feature's deletable says which applies. Emits FEATURE_DELETED.
+//
+// Corresponds with DELETE /features/{featureSlug} (the `DeleteFeature` operationId).
+func (c *Client) DeleteFeature(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteFeatureRequest(c.Server, featureSlug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetFeature Get a Feature
+//
+// A Feature by its slug (404 GetFeature.NotFound).
+//
+// Corresponds with GET /features/{featureSlug} (the `GetFeature` operationId).
+func (c *Client) GetFeature(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetFeatureRequest(c.Server, featureSlug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateFeatureWithBody Update a Feature
+//
+// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+func (c *Client) UpdateFeatureWithBody(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFeatureRequestWithBody(c.Server, featureSlug, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateFeature Update a Feature
+//
+// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+func (c *Client) UpdateFeature(ctx context.Context, featureSlug string, body UpdateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateFeatureRequest(c.Server, featureSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChangeFeatureStageWithBody Change a Feature's stage
+//
+// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+func (c *Client) ChangeFeatureStageWithBody(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChangeFeatureStageRequestWithBody(c.Server, featureSlug, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ChangeFeatureStage Change a Feature's stage
+//
+// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+func (c *Client) ChangeFeatureStage(ctx context.Context, featureSlug string, body ChangeFeatureStageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChangeFeatureStageRequest(c.Server, featureSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListFeatureHistory List a Feature's history
+//
+// Every dated fact about a Feature, newest first in the order they were recorded: each change of stage (STAGE) and of target (TARGET), with who made it and when, from the entries that opened it at its creation. The history is never edited and has no retention. An unknown Feature is 404 ListFeatureHistory.NotFound. A cursor is refused (400 ListFeatureHistory.InvalidCursor) when it does not decode, names no entry, or names an entry that is not in this Feature's history, as another Feature's cursor does.
+//
+// Corresponds with GET /features/{featureSlug}/history (the `ListFeatureHistory` operationId).
+func (c *Client) ListFeatureHistory(ctx context.Context, featureSlug string, params *ListFeatureHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListFeatureHistoryRequest(c.Server, featureSlug, params)
 	if err != nil {
 		return nil, err
 	}
@@ -44775,6 +45714,371 @@ func NewUpdateFeatureFlagRequestWithBody(server string, featureFlagSlug string, 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListFeaturesRequest constructs an http.Request for the ListFeatures method
+func NewListFeaturesRequest(server string, params *ListFeaturesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Stage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "stage", *params.Stage, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Tag != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tag", *params.Tag, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateFeatureRequest calls the generic CreateFeature builder with application/json body
+func NewCreateFeatureRequest(server string, body CreateFeatureJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateFeatureRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateFeatureRequestWithBody constructs an http.Request for the CreateFeature method, with any body, and a specified content type
+func NewCreateFeatureRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteFeatureRequest constructs an http.Request for the DeleteFeature method
+func NewDeleteFeatureRequest(server string, featureSlug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureSlug", featureSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetFeatureRequest constructs an http.Request for the GetFeature method
+func NewGetFeatureRequest(server string, featureSlug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureSlug", featureSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateFeatureRequest calls the generic UpdateFeature builder with application/json body
+func NewUpdateFeatureRequest(server string, featureSlug string, body UpdateFeatureJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateFeatureRequestWithBody(server, featureSlug, "application/json", bodyReader)
+}
+
+// NewUpdateFeatureRequestWithBody constructs an http.Request for the UpdateFeature method, with any body, and a specified content type
+func NewUpdateFeatureRequestWithBody(server string, featureSlug string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureSlug", featureSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewChangeFeatureStageRequest calls the generic ChangeFeatureStage builder with application/json body
+func NewChangeFeatureStageRequest(server string, featureSlug string, body ChangeFeatureStageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewChangeFeatureStageRequestWithBody(server, featureSlug, "application/json", bodyReader)
+}
+
+// NewChangeFeatureStageRequestWithBody constructs an http.Request for the ChangeFeatureStage method, with any body, and a specified content type
+func NewChangeFeatureStageRequestWithBody(server string, featureSlug string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureSlug", featureSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features/%s/change-stage", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListFeatureHistoryRequest constructs an http.Request for the ListFeatureHistory method
+func NewListFeatureHistoryRequest(server string, featureSlug string, params *ListFeatureHistoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureSlug", featureSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/features/%s/history", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -54140,6 +55444,96 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /feature-flags/{featureFlagSlug} (the `UpdateFeatureFlag` operationId).
 	UpdateFeatureFlagWithResponse(ctx context.Context, featureFlagSlug string, body UpdateFeatureFlagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFeatureFlagResponse, error)
+
+	// ListFeaturesWithResponse List Features
+	//
+	// The organization's Features, newest first. Every stage is listed, ARCHIVED included, unless stage narrows the list; tag keeps the Features carrying every tag given. A cursor is refused (400 ListFeatures.InvalidCursor) when it does not decode to a position in this list: a creation date and a Feature id, both set.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /features (the `ListFeatures` operationId).
+	ListFeaturesWithResponse(ctx context.Context, params *ListFeaturesParams, reqEditors ...RequestEditorFn) (*ListFeaturesResponse, error)
+
+	// CreateFeatureWithBodyWithResponse Create a Feature
+	//
+	// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /features (the `CreateFeature` operationId).
+	CreateFeatureWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFeatureResponse, error)
+
+	// CreateFeatureWithResponse Create a Feature
+	//
+	// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /features (the `CreateFeature` operationId).
+	CreateFeatureWithResponse(ctx context.Context, body CreateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFeatureResponse, error)
+
+	// DeleteFeatureWithResponse Delete a Feature
+	//
+	// Deletes a Feature that never left PLANNED, with its history, and frees its slug. One that has is history (409 DeleteFeature.LeftPlanned): archive it instead, by changing its stage to ARCHIVED. The Feature's deletable says which applies. Emits FEATURE_DELETED.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /features/{featureSlug} (the `DeleteFeature` operationId).
+	DeleteFeatureWithResponse(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*DeleteFeatureResponse, error)
+
+	// GetFeatureWithResponse Get a Feature
+	//
+	// A Feature by its slug (404 GetFeature.NotFound).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /features/{featureSlug} (the `GetFeature` operationId).
+	GetFeatureWithResponse(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*GetFeatureResponse, error)
+
+	// UpdateFeatureWithBodyWithResponse Update a Feature
+	//
+	// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+	UpdateFeatureWithBodyWithResponse(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFeatureResponse, error)
+
+	// UpdateFeatureWithResponse Update a Feature
+	//
+	// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+	UpdateFeatureWithResponse(ctx context.Context, featureSlug string, body UpdateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFeatureResponse, error)
+
+	// ChangeFeatureStageWithBodyWithResponse Change a Feature's stage
+	//
+	// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+	ChangeFeatureStageWithBodyWithResponse(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChangeFeatureStageResponse, error)
+
+	// ChangeFeatureStageWithResponse Change a Feature's stage
+	//
+	// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+	ChangeFeatureStageWithResponse(ctx context.Context, featureSlug string, body ChangeFeatureStageJSONRequestBody, reqEditors ...RequestEditorFn) (*ChangeFeatureStageResponse, error)
+
+	// ListFeatureHistoryWithResponse List a Feature's history
+	//
+	// Every dated fact about a Feature, newest first in the order they were recorded: each change of stage (STAGE) and of target (TARGET), with who made it and when, from the entries that opened it at its creation. The history is never edited and has no retention. An unknown Feature is 404 ListFeatureHistory.NotFound. A cursor is refused (400 ListFeatureHistory.InvalidCursor) when it does not decode, names no entry, or names an entry that is not in this Feature's history, as another Feature's cursor does.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /features/{featureSlug}/history (the `ListFeatureHistory` operationId).
+	ListFeatureHistoryWithResponse(ctx context.Context, featureSlug string, params *ListFeatureHistoryParams, reqEditors ...RequestEditorFn) (*ListFeatureHistoryResponse, error)
 
 	// GetInstancesWithResponse List all instances
 	//
@@ -64190,6 +65584,552 @@ func (r UpdateFeatureFlagResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateFeatureFlagResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFeaturesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PageFeature
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFeaturesResponse) GetJSON200() *PageFeature {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListFeaturesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListFeaturesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListFeaturesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ListFeaturesResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ListFeaturesResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFeaturesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFeaturesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFeaturesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFeaturesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateFeatureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *Feature
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateFeatureResponse) GetJSON201() *Feature {
+	return r.JSON201
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r CreateFeatureResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r CreateFeatureResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r CreateFeatureResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r CreateFeatureResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r CreateFeatureResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateFeatureResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateFeatureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateFeatureResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateFeatureResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteFeatureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r DeleteFeatureResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteFeatureResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteFeatureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteFeatureResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteFeatureResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetFeatureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Feature
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetFeatureResponse) GetJSON200() *Feature {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetFeatureResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetFeatureResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetFeatureResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetFeatureResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetFeatureResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetFeatureResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetFeatureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetFeatureResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetFeatureResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateFeatureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *Feature
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateFeatureResponse) GetJSON200() *Feature {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateFeatureResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateFeatureResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateFeatureResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r UpdateFeatureResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r UpdateFeatureResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateFeatureResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateFeatureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateFeatureResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateFeatureResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ChangeFeatureStageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *FeatureStageChangeResult
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ChangeFeatureStageResponse) GetJSON200() *FeatureStageChangeResult {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ChangeFeatureStageResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ChangeFeatureStageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ChangeFeatureStageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ChangeFeatureStageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ChangeFeatureStageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListFeatureHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PageFeatureHistoryEntry
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListFeatureHistoryResponse) GetJSON200() *PageFeatureHistoryEntry {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ListFeatureHistoryResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListFeatureHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListFeatureHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListFeatureHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListFeatureHistoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -80173,6 +82113,156 @@ func (c *ClientWithResponses) UpdateFeatureFlagWithResponse(ctx context.Context,
 	return ParseUpdateFeatureFlagResponse(rsp)
 }
 
+// ListFeaturesWithResponse List Features
+//
+// The organization's Features, newest first. Every stage is listed, ARCHIVED included, unless stage narrows the list; tag keeps the Features carrying every tag given. A cursor is refused (400 ListFeatures.InvalidCursor) when it does not decode to a position in this list: a creation date and a Feature id, both set.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /features (the `ListFeatures` operationId).
+func (c *ClientWithResponses) ListFeaturesWithResponse(ctx context.Context, params *ListFeaturesParams, reqEditors ...RequestEditorFn) (*ListFeaturesResponse, error) {
+	rsp, err := c.ListFeatures(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFeaturesResponse(rsp)
+}
+
+// CreateFeatureWithBodyWithResponse Create a Feature
+//
+// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /features (the `CreateFeature` operationId).
+func (c *ClientWithResponses) CreateFeatureWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateFeatureResponse, error) {
+	rsp, err := c.CreateFeatureWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFeatureResponse(rsp)
+}
+
+// CreateFeatureWithResponse Create a Feature
+//
+// Declares a Feature, at PLANNED unless the body names another stage. Its history opens with a STAGE entry from no stage to that one and, when the body sets a target, a TARGET entry. The slug is unique in the organization (409 CreateFeature.SlugConflict). Emits FEATURE_CREATED.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /features (the `CreateFeature` operationId).
+func (c *ClientWithResponses) CreateFeatureWithResponse(ctx context.Context, body CreateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateFeatureResponse, error) {
+	rsp, err := c.CreateFeature(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateFeatureResponse(rsp)
+}
+
+// DeleteFeatureWithResponse Delete a Feature
+//
+// Deletes a Feature that never left PLANNED, with its history, and frees its slug. One that has is history (409 DeleteFeature.LeftPlanned): archive it instead, by changing its stage to ARCHIVED. The Feature's deletable says which applies. Emits FEATURE_DELETED.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /features/{featureSlug} (the `DeleteFeature` operationId).
+func (c *ClientWithResponses) DeleteFeatureWithResponse(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*DeleteFeatureResponse, error) {
+	rsp, err := c.DeleteFeature(ctx, featureSlug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteFeatureResponse(rsp)
+}
+
+// GetFeatureWithResponse Get a Feature
+//
+// A Feature by its slug (404 GetFeature.NotFound).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /features/{featureSlug} (the `GetFeature` operationId).
+func (c *ClientWithResponses) GetFeatureWithResponse(ctx context.Context, featureSlug string, reqEditors ...RequestEditorFn) (*GetFeatureResponse, error) {
+	rsp, err := c.GetFeature(ctx, featureSlug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetFeatureResponse(rsp)
+}
+
+// UpdateFeatureWithBodyWithResponse Update a Feature
+//
+// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+func (c *ClientWithResponses) UpdateFeatureWithBodyWithResponse(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateFeatureResponse, error) {
+	rsp, err := c.UpdateFeatureWithBody(ctx, featureSlug, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFeatureResponse(rsp)
+}
+
+// UpdateFeatureWithResponse Update a Feature
+//
+// Replaces a Feature's name, description, tags and target with the body's: a member the body omits is cleared. The slug cannot change (422 UpdateFeature.ImmutableSlug), nor the stage, which only changeFeatureStage moves: the body may omit it or repeat the stored one (422 UpdateFeature.StageNotSettable). A change of name, description or tags emits FEATURE_UPDATED; a change of target is recorded in the Feature's history (a TARGET entry) and emits FEATURE_TARGET_CHANGED. A body that changes nothing writes nothing.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /features/{featureSlug} (the `UpdateFeature` operationId).
+func (c *ClientWithResponses) UpdateFeatureWithResponse(ctx context.Context, featureSlug string, body UpdateFeatureJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateFeatureResponse, error) {
+	rsp, err := c.UpdateFeature(ctx, featureSlug, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateFeatureResponse(rsp)
+}
+
+// ChangeFeatureStageWithBodyWithResponse Change a Feature's stage
+//
+// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+func (c *ClientWithResponses) ChangeFeatureStageWithBodyWithResponse(ctx context.Context, featureSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChangeFeatureStageResponse, error) {
+	rsp, err := c.ChangeFeatureStageWithBody(ctx, featureSlug, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChangeFeatureStageResponse(rsp)
+}
+
+// ChangeFeatureStageWithResponse Change a Feature's stage
+//
+// Moves a Feature to another stage, ARCHIVED included. No move is refused for a business reason, but a move to the stage the Feature is at is (409 ChangeFeatureStage.AlreadyInStage). The body may name the Release the Feature came with, a Release of the organization (404 ChangeFeatureStage.ReleaseNotFound), and a note. Records a STAGE entry in the Feature's history, dates stageSince with it, and emits FEATURE_STAGE_CHANGED; the target is left as it is. Answers the Feature and warnings: what the move noticed without refusing it.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /features/{featureSlug}/change-stage (the `ChangeFeatureStage` operationId).
+func (c *ClientWithResponses) ChangeFeatureStageWithResponse(ctx context.Context, featureSlug string, body ChangeFeatureStageJSONRequestBody, reqEditors ...RequestEditorFn) (*ChangeFeatureStageResponse, error) {
+	rsp, err := c.ChangeFeatureStage(ctx, featureSlug, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChangeFeatureStageResponse(rsp)
+}
+
+// ListFeatureHistoryWithResponse List a Feature's history
+//
+// Every dated fact about a Feature, newest first in the order they were recorded: each change of stage (STAGE) and of target (TARGET), with who made it and when, from the entries that opened it at its creation. The history is never edited and has no retention. An unknown Feature is 404 ListFeatureHistory.NotFound. A cursor is refused (400 ListFeatureHistory.InvalidCursor) when it does not decode, names no entry, or names an entry that is not in this Feature's history, as another Feature's cursor does.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /features/{featureSlug}/history (the `ListFeatureHistory` operationId).
+func (c *ClientWithResponses) ListFeatureHistoryWithResponse(ctx context.Context, featureSlug string, params *ListFeatureHistoryParams, reqEditors ...RequestEditorFn) (*ListFeatureHistoryResponse, error) {
+	rsp, err := c.ListFeatureHistory(ctx, featureSlug, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListFeatureHistoryResponse(rsp)
+}
+
 // GetInstancesWithResponse List all instances
 //
 // Returns a cursor-paginated page of instances for the current organization.
@@ -90488,6 +92578,450 @@ func ParseUpdateFeatureFlagResponse(rsp *http.Response) (*UpdateFeatureFlagRespo
 	switch {
 	case rsp.StatusCode == 204:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFeaturesResponse parses an HTTP response from a ListFeaturesWithResponse call
+func ParseListFeaturesResponse(rsp *http.Response) (*ListFeaturesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFeaturesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PageFeature
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateFeatureResponse parses an HTTP response from a CreateFeatureWithResponse call
+func ParseCreateFeatureResponse(rsp *http.Response) (*CreateFeatureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateFeatureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest Feature
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteFeatureResponse parses an HTTP response from a DeleteFeatureWithResponse call
+func ParseDeleteFeatureResponse(rsp *http.Response) (*DeleteFeatureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteFeatureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetFeatureResponse parses an HTTP response from a GetFeatureWithResponse call
+func ParseGetFeatureResponse(rsp *http.Response) (*GetFeatureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetFeatureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Feature
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateFeatureResponse parses an HTTP response from a UpdateFeatureWithResponse call
+func ParseUpdateFeatureResponse(rsp *http.Response) (*UpdateFeatureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateFeatureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Feature
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseChangeFeatureStageResponse parses an HTTP response from a ChangeFeatureStageWithResponse call
+func ParseChangeFeatureStageResponse(rsp *http.Response) (*ChangeFeatureStageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ChangeFeatureStageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest FeatureStageChangeResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListFeatureHistoryResponse parses an HTTP response from a ListFeatureHistoryWithResponse call
+func ParseListFeatureHistoryResponse(rsp *http.Response) (*ListFeatureHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListFeatureHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PageFeatureHistoryEntry
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
 		var dest Problem
@@ -103323,6 +105857,31 @@ type WebhookInitiatorInterface interface {
 
 	OnEntitlementGroupUpdated(ctx context.Context, targetURL string, body OnEntitlementGroupUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OnFeatureCreatedWithBody fires the com.kaiten.feature.v1.created webhook with any body
+	OnFeatureCreatedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnFeatureCreated(ctx context.Context, targetURL string, body OnFeatureCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OnFeatureDeletedWithBody fires the com.kaiten.feature.v1.deleted webhook with any body
+	OnFeatureDeletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnFeatureDeleted(ctx context.Context, targetURL string, body OnFeatureDeletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OnFeatureStageChangedWithBody fires the com.kaiten.feature.v1.stage_changed webhook with any body
+	OnFeatureStageChangedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnFeatureStageChanged(ctx context.Context, targetURL string, body OnFeatureStageChangedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OnFeatureTargetChangedWithBody fires the com.kaiten.feature.v1.target_changed webhook with any body
+	OnFeatureTargetChangedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnFeatureTargetChanged(ctx context.Context, targetURL string, body OnFeatureTargetChangedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OnFeatureUpdatedWithBody fires the com.kaiten.feature.v1.updated webhook with any body
+	OnFeatureUpdatedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnFeatureUpdated(ctx context.Context, targetURL string, body OnFeatureUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OnFeatureFlagCreatedWithBody fires the com.kaiten.feature_flag.v1.created webhook with any body
 	OnFeatureFlagCreatedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -104642,6 +107201,126 @@ func (p *WebhookInitiator) OnEntitlementGroupUpdatedWithBody(ctx context.Context
 
 func (p *WebhookInitiator) OnEntitlementGroupUpdated(ctx context.Context, targetURL string, body OnEntitlementGroupUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOnEntitlementGroupUpdatedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureCreatedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureCreatedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureCreated(ctx context.Context, targetURL string, body OnFeatureCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureCreatedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureDeletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureDeletedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureDeleted(ctx context.Context, targetURL string, body OnFeatureDeletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureDeletedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureStageChangedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureStageChangedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureStageChanged(ctx context.Context, targetURL string, body OnFeatureStageChangedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureStageChangedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureTargetChangedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureTargetChangedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureTargetChanged(ctx context.Context, targetURL string, body OnFeatureTargetChangedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureTargetChangedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureUpdatedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureUpdatedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnFeatureUpdated(ctx context.Context, targetURL string, body OnFeatureUpdatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnFeatureUpdatedWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -107893,6 +110572,161 @@ func NewOnEntitlementGroupUpdatedWebhookRequest(targetURL string, body OnEntitle
 
 // NewOnEntitlementGroupUpdatedWebhookRequestWithBody builds a POST request for the com.kaiten.entitlement_group.v1.updated webhook with any body
 func NewOnEntitlementGroupUpdatedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnFeatureCreatedWebhookRequest builds a application/json POST request for the com.kaiten.feature.v1.created webhook
+func NewOnFeatureCreatedWebhookRequest(targetURL string, body OnFeatureCreatedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnFeatureCreatedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnFeatureCreatedWebhookRequestWithBody builds a POST request for the com.kaiten.feature.v1.created webhook with any body
+func NewOnFeatureCreatedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnFeatureDeletedWebhookRequest builds a application/json POST request for the com.kaiten.feature.v1.deleted webhook
+func NewOnFeatureDeletedWebhookRequest(targetURL string, body OnFeatureDeletedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnFeatureDeletedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnFeatureDeletedWebhookRequestWithBody builds a POST request for the com.kaiten.feature.v1.deleted webhook with any body
+func NewOnFeatureDeletedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnFeatureStageChangedWebhookRequest builds a application/json POST request for the com.kaiten.feature.v1.stage_changed webhook
+func NewOnFeatureStageChangedWebhookRequest(targetURL string, body OnFeatureStageChangedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnFeatureStageChangedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnFeatureStageChangedWebhookRequestWithBody builds a POST request for the com.kaiten.feature.v1.stage_changed webhook with any body
+func NewOnFeatureStageChangedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnFeatureTargetChangedWebhookRequest builds a application/json POST request for the com.kaiten.feature.v1.target_changed webhook
+func NewOnFeatureTargetChangedWebhookRequest(targetURL string, body OnFeatureTargetChangedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnFeatureTargetChangedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnFeatureTargetChangedWebhookRequestWithBody builds a POST request for the com.kaiten.feature.v1.target_changed webhook with any body
+func NewOnFeatureTargetChangedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnFeatureUpdatedWebhookRequest builds a application/json POST request for the com.kaiten.feature.v1.updated webhook
+func NewOnFeatureUpdatedWebhookRequest(targetURL string, body OnFeatureUpdatedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnFeatureUpdatedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnFeatureUpdatedWebhookRequestWithBody builds a POST request for the com.kaiten.feature.v1.updated webhook with any body
+func NewOnFeatureUpdatedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

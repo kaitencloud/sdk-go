@@ -26,6 +26,15 @@ type Entitlements struct{ client *Client }
 // FeatureFlags provides access to the feature flags API.
 type FeatureFlags struct{ client *Client }
 
+// Features provides access to the feature catalogue: the capabilities of the vendor's
+// product, the stage each one is at, and the history of both. A Feature is not a feature
+// flag: a flag decides who gets a capability, a Feature says what the capability is and
+// how mature it is.
+//
+// Its methods need a Kaiten recent enough to serve /features. The reads need
+// read:features and the writes write:features.
+type Features struct{ client *Client }
+
 // Instances provides access to the instances API.
 type Instances struct{ client *Client }
 
