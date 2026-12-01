@@ -122,7 +122,7 @@ func TestClientExposesOnlyTheReviewedPublicSurface(t *testing.T) {
 		},
 		"Instances": {
 			service: client.Instances,
-			methods: []string{"List", "Get", "Create", "Update", "UpdateStatus", "UpdateLifecycleStage", "Delete", "ListAuditTrails", "ListEntitlementUsageMetrics", "GetEntitlementUsageMetric", "ReportEntitlementUsage", "ReportEntitlementUsageMetric", "ReportUsage", "ListUsageReports", "ExportUsageReports", "ExportOrganizationUsageReports"},
+			methods: []string{"List", "Get", "Create", "Update", "UpdateStatus", "UpdateLifecycleStage", "PatchMetadata", "Delete", "ListAuditTrails", "ListEntitlementUsageMetrics", "GetEntitlementUsageMetric", "ReportEntitlementUsage", "ReportEntitlementUsageMetric", "ReportUsage", "ListUsageReports", "ExportUsageReports", "ExportOrganizationUsageReports"},
 		},
 		"LicenseFamilies": {
 			service: client.LicenseFamilies,
@@ -142,7 +142,7 @@ func TestClientExposesOnlyTheReviewedPublicSurface(t *testing.T) {
 		},
 		"ServiceAccounts": {
 			service: client.ServiceAccounts,
-			methods: []string{"List", "Get", "Create", "Update", "ListTokens", "CreateToken", "DeleteToken"},
+			methods: []string{"List", "Get", "Create", "Update", "Delete", "ListTokens", "CreateToken", "DeleteToken"},
 		},
 	}
 	maps.Copy(services, billingServiceCoverage(client))
@@ -397,6 +397,12 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 				return c.Instances.UpdateLifecycleStage(ctx, "acme-prod", "production")
 			},
 		},
+		"Instances.PatchMetadata": {
+			response: gen.PatchInstanceResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				return c.Instances.PatchMetadata(ctx, "acme-prod", map[string]any{"region": "eu"})
+			},
+		},
 		"Instances.Delete": {
 			response: gen.DeleteInstanceResponse{},
 			call:     func(ctx context.Context, c *Client) error { return c.Instances.Delete(ctx, "acme-prod") },
@@ -568,6 +574,10 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 			call: func(ctx context.Context, c *Client) error {
 				return c.ServiceAccounts.Update(ctx, "ci", ServiceAccountInput{Name: "CI"})
 			},
+		},
+		"ServiceAccounts.Delete": {
+			response: gen.DeleteServiceAccountResponse{},
+			call:     func(ctx context.Context, c *Client) error { return c.ServiceAccounts.Delete(ctx, "ci") },
 		},
 		"ServiceAccounts.CreateToken": {
 			response: gen.CreateServiceAccountTokenResponse{},

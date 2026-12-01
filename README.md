@@ -157,6 +157,27 @@ err = client.Instances.UpdateStatus(ctx, *instance.Slug, sdk.InstanceStatusHealt
 `InstanceInput.Slug` is generated when nil on create and renames the instance on
 update; a slug another instance holds is a 409.
 
+`Instances.Update` replaces the whole instance, metadata included. To change some
+metadata keys without reading the instance first, and without overwriting a key
+someone else changed in the meantime, patch them:
+
+```go
+// Set "region", remove "legacy-plan", keep every other key as it is.
+err = client.Instances.PatchMetadata(ctx, "sakura-tokyo-prod", map[string]any{
+	"region":      "eu-west",
+	"legacy-plan": nil,
+})
+```
+
+Each key sent replaces the stored value whole, lists and objects included. A value
+that encodes as JSON `null` removes the key: `nil`, and also a nil slice, map or
+pointer, so send `[]string{}` to store an empty list. A nil or empty map changes
+nothing. The merged metadata is
+validated as on `Update`, so a declared metadata field can refuse it with a 422 whose
+`*sdk.Error` carries the code `MetadataValidation.Failed`. `PatchMetadata` needs
+Kaiten 26.11.4 or later; an older Kaiten does not accept `metadata` on
+`PATCH /instances/{instanceSlug}` and answers 422.
+
 Customers, deployment zones, entitlements, entitlement groups, licenses and service
 accounts are never renamed. Their `Update` sends `Slug` for the API to check: the
 current slug is accepted, and any other is a 422 whose `*sdk.Error` carries the code
@@ -494,6 +515,23 @@ for _, flag := range flags {
 
 `sdk.BasicDefaultVariant` and `sdk.BasicVariantTargeting` build the default variant
 and the targeting rules a `FeatureFlag` carries on create and update.
+
+### Service accounts
+
+```go
+// Revokes every token the account still holds.
+err = client.ServiceAccounts.Delete(ctx, "ci-deploy")
+```
+
+What a deleted account wrote keeps it as its author, and its slug can be given to a
+new account. `Delete` needs Kaiten 26.11.4 or later, the first release to serve
+`DELETE /service-accounts/{serviceAccountSlug}`; an unknown slug is a 404 whose
+`*sdk.Error` carries the code `ServiceAccount.NotFound`.
+
+On Kaiten Cloud, `ServiceAccounts.Create` is refused with a 409 whose `*sdk.Error`
+carries the code `CreateServiceAccount.EntitlementLimitReached` when the organization
+already holds as many service accounts as its license allows, and a deleted account no
+longer counts against that allowance.
 
 ### Billing
 
