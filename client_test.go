@@ -40,6 +40,7 @@ func TestNewClientInitializesEveryResourceNamespace(t *testing.T) {
 		"EntitlementGroups": client.EntitlementGroups,
 		"Entitlements":      client.Entitlements,
 		"FeatureFlags":      client.FeatureFlags,
+		"Features":          client.Features,
 		"Instances":         client.Instances,
 		"LicenseFamilies":   client.LicenseFamilies,
 		"Licenses":          client.Licenses,
@@ -119,6 +120,10 @@ func TestClientExposesOnlyTheReviewedPublicSurface(t *testing.T) {
 		"FeatureFlags": {
 			service: client.FeatureFlags,
 			methods: []string{"List", "Get", "Create", "Update", "Delete"},
+		},
+		"Features": {
+			service: client.Features,
+			methods: []string{"ListPage", "List", "Get", "Create", "Update", "Delete", "ChangeStage", "ListHistoryPage", "ListHistory"},
 		},
 		"Instances": {
 			service: client.Instances,
@@ -372,6 +377,53 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 		"FeatureFlags.Delete": {
 			response: gen.DeleteFeatureFlagResponse{},
 			call:     func(ctx context.Context, c *Client) error { return c.FeatureFlags.Delete(ctx, "dark-mode") },
+		},
+		// List and ListHistory walk ListPage and ListHistoryPage, which convert.
+		"Features.ListPage": {
+			response: gen.ListFeaturesResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.ListPage(ctx, nil)
+				return err
+			},
+		},
+		"Features.Get": {
+			response: gen.GetFeatureResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Get(ctx, "omakase-booking")
+				return err
+			},
+		},
+		"Features.Create": {
+			response: gen.CreateFeatureResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Create(ctx, FeatureInput{Slug: "omakase-booking", Name: "Omakase booking"})
+				return err
+			},
+		},
+		"Features.Update": {
+			response: gen.UpdateFeatureResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Update(ctx, "omakase-booking", FeatureInput{Name: "Omakase booking"})
+				return err
+			},
+		},
+		"Features.Delete": {
+			response: gen.DeleteFeatureResponse{},
+			call:     func(ctx context.Context, c *Client) error { return c.Features.Delete(ctx, "omakase-booking") },
+		},
+		"Features.ChangeStage": {
+			response: gen.ChangeFeatureStageResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.ChangeStage(ctx, "omakase-booking", FeatureStageChangeInput{Stage: FeatureStageGA})
+				return err
+			},
+		},
+		"Features.ListHistoryPage": {
+			response: gen.ListFeatureHistoryResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.ListHistoryPage(ctx, "omakase-booking", nil)
+				return err
+			},
 		},
 		"Instances.Get": {
 			response: gen.GetInstanceResponse{},

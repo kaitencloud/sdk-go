@@ -43,6 +43,7 @@ func TestRequestBodiesMatchTheirSpecBodies(t *testing.T) {
 	scopes := []string{"read:instances"}
 	draft := LicenseLifecycleDraft
 	periodic := periodicEntitlementInput(name)
+	feature := completeFeatureInput(name)
 
 	grantValue, err := NumberLicenseValue(1000)
 	if err != nil {
@@ -147,6 +148,43 @@ func TestRequestBodiesMatchTheirSpecBodies(t *testing.T) {
 			// The window renders on update too: once set, the API refuses an update
 			// that does not carry it back.
 			expected: []string{"aggregationMethod", "description", "name", "resetAnchor", "resetPeriod", "saleUnitFactor", "saleUnitPlural", "saleUnitSingular", "slug", "type", "unitPlural", "unitSingular", "warningThresholdPercent"},
+		},
+		{
+			name: "create feature",
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Create(ctx, feature)
+				return err
+			},
+			expected: []string{"description", "name", "slug", "stage", "tags", "target"},
+		},
+		{
+			name: "create feature with only what it requires",
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Create(ctx, FeatureInput{Slug: name, Name: name})
+				return err
+			},
+			// No stage is PLANNED and no description or target is none, so all three are
+			// left out; tags renders as [] all the same (TestFeatureWritesRenderTagsAsAList).
+			expected: []string{"name", "slug", "tags"},
+		},
+		{
+			name: "update feature",
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Update(ctx, name, feature)
+				return err
+			},
+			// The stage renders because it is set, for the API to check against the
+			// stored one; see featurePayload.
+			expected: []string{"description", "name", "slug", "stage", "tags", "target"},
+		},
+		{
+			name: "update feature with only what it requires",
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Update(ctx, name, FeatureInput{Name: name})
+				return err
+			},
+			// slug is required here too, and renders as the path's.
+			expected: []string{"name", "slug", "tags"},
 		},
 		{
 			name: "associate license entitlement",
@@ -344,8 +382,10 @@ func TestWritesReachEveryWritableKey(t *testing.T) {
 	// license's version is readOnly too, but update sends it back as an echo of the
 	// stored number, so it is listed as unsent on create instead.
 	entitlementReadOnly := []string{"createdAt", "entitlementGroups", "id", "updatedAt"}
+	featureReadOnly := []string{"createdAt", "createdBy", "deletable", "id", "stageSince", "updatedAt", "updatedBy"}
 	grantReadOnly := []string{"createdAt", "createdBy", "entitlementGroups", "entitlementName", "entitlementType", "licenseId", "licenseSlug", "updatedAt", "updatedBy"}
 	licenseReadOnly := []string{"createdAt", "id", "updatedAt"}
+	feature := completeFeatureInput(name)
 
 	tests := []struct {
 		name     string
@@ -371,6 +411,26 @@ func TestWritesReachEveryWritableKey(t *testing.T) {
 			readOnly: entitlementReadOnly,
 			call: func(ctx context.Context, c *Client) error {
 				return c.Entitlements.Update(ctx, name, complete)
+			},
+		},
+		// changeFeatureStage answers 200 to a POST, which respondToWrite answers with
+		// 201, so its body is checked in features_test.go instead.
+		{
+			name:     "create feature",
+			body:     gen.CreateFeatureJSONRequestBody{},
+			readOnly: featureReadOnly,
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Create(ctx, feature)
+				return err
+			},
+		},
+		{
+			name:     "update feature",
+			body:     gen.UpdateFeatureJSONRequestBody{},
+			readOnly: featureReadOnly,
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Features.Update(ctx, name, feature)
+				return err
 			},
 		},
 		{
@@ -484,6 +544,21 @@ func completeEntitlementInput(name string) EntitlementInput {
 	return input
 }
 
+// completeFeatureInput sets every field of FeatureInput.
+func completeFeatureInput(slug string) FeatureInput {
+	description := "Book the chef's tasting counter ahead."
+	beta := FeatureStageBeta
+
+	return FeatureInput{
+		Slug:        slug,
+		Name:        "Omakase booking",
+		Description: &description,
+		Stage:       &beta,
+		Target:      &FeatureTarget{Stage: FeatureStageGA, Period: "2027-Q1"},
+		Tags:        []string{"reservations"},
+	}
+}
+
 // jsonKeys returns the JSON names of a generated struct's fields, sorted.
 func jsonKeys(t *testing.T, structType reflect.Type) []string {
 	t.Helper()
@@ -506,20 +581,25 @@ func jsonKeys(t *testing.T, structType reflect.Type) []string {
 	return keys
 }
 
-// TestUpdateLetsTheAPIRefuseARename pins the six updates that never rename.
+// TestUpdateLetsTheAPIRefuseARename pins the seven updates that never rename.
 //
 // Their PUTs check a slug in the body against the path: the current one is accepted and
-// any other is a 422, <Operation>.SlugNotRenameable. The update payloads used to drop
-// Slug, so a caller asking for a rename got a success and kept the old slug without being
-// told. The responder applies the API's rule, so this test fails on a payload that drops
-// the slug again. The omitted half matters too: an input with no slug renders none.
+// any other is a 422, <Operation>.SlugNotRenameable -- UpdateFeature.ImmutableSlug for a
+// Feature. The update payloads used to drop Slug, so a caller asking for a rename got a
+// success and kept the old slug without being told. The responder applies the API's
+// rule, so this test fails on a payload that drops the slug again. The omitted half
+// matters too: an input with no slug renders none, except where the body requires one,
+// and then it renders the path's.
 func TestUpdateLetsTheAPIRefuseARename(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name   string
-		code   string
-		update func(ctx context.Context, c *Client, slug *string) error
+		name string
+		code string
+		// slugRequired is a body that cannot leave the slug out, so an input without
+		// one renders the path's rather than none.
+		slugRequired bool
+		update       func(ctx context.Context, c *Client, slug *string) error
 	}{
 		{
 			name: "customer",
@@ -547,6 +627,15 @@ func TestUpdateLetsTheAPIRefuseARename(t *testing.T) {
 			code: "UpdateEntitlement.SlugNotRenameable",
 			update: func(ctx context.Context, c *Client, slug *string) error {
 				return c.Entitlements.Update(ctx, "current", EntitlementInput{Name: "n", Slug: slug})
+			},
+		},
+		{
+			name:         "feature",
+			code:         "UpdateFeature.ImmutableSlug",
+			slugRequired: true,
+			update: func(ctx context.Context, c *Client, slug *string) error {
+				_, err := c.Features.Update(ctx, "current", FeatureInput{Name: "n", Slug: stringValue(slug)})
+				return err
 			},
 		},
 		{
@@ -595,7 +684,12 @@ func TestUpdateLetsTheAPIRefuseARename(t *testing.T) {
 			}
 		})
 
-		t.Run(test.name+" renders no slug when none is set", func(t *testing.T) {
+		unset := " renders no slug when none is set"
+		if test.slugRequired {
+			unset = " renders the path's slug when none is set"
+		}
+
+		t.Run(test.name+unset, func(t *testing.T) {
 			t.Parallel()
 
 			client, sent := givenClient(t, refuseRenames(test.code))
@@ -604,7 +698,11 @@ func TestUpdateLetsTheAPIRefuseARename(t *testing.T) {
 				t.Fatalf("Update() error = %v", err)
 			}
 
-			if _, ok := sent.only(t).decodeBody(t)["slug"]; ok {
+			slug, ok := sent.only(t).decodeBody(t)["slug"]
+			switch {
+			case test.slugRequired && slug != current:
+				t.Errorf("request body = %s, want the path's slug %q", sent.only(t).body, current)
+			case !test.slugRequired && ok:
 				t.Errorf("request body = %s, want no slug key", sent.only(t).body)
 			}
 		})
@@ -612,7 +710,9 @@ func TestUpdateLetsTheAPIRefuseARename(t *testing.T) {
 }
 
 // refuseRenames answers an update the way the PUTs that never rename do: a slug in the
-// body other than the path's last segment is a 422 carrying code, anything else a 204.
+// body other than the path's last segment is a 422 carrying code, anything else a 200
+// with the resource under that slug. The updates that answer no content take any 2xx,
+// and the ones that answer the resource decode it.
 func refuseRenames(code string) responder {
 	return func(req *http.Request) (*http.Response, error) {
 		var body struct {
@@ -627,7 +727,7 @@ func refuseRenames(code string) responder {
 				fmt.Sprintf(`{"title":"Unprocessable Entity","status":422,"code":%q,"detail":"slug cannot be changed through this endpoint; omit it or send the current slug"}`, code)), nil
 		}
 
-		return jsonResponse(req, http.StatusNoContent, ""), nil
+		return jsonResponse(req, http.StatusOK, fmt.Sprintf(`{"name":"n","slug":%q}`, path.Base(req.URL.Path))), nil
 	}
 }
 

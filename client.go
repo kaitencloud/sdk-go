@@ -7,7 +7,8 @@
 // rather than hiding it:
 //
 //   - Client covers the Core API -- customers, instances, entitlements, licenses,
-//     feature flags -- authenticated by an organization-scoped token (`ksh_...`).
+//     feature flags, the feature catalogue -- authenticated by an organization-scoped
+//     token (`ksh_...`).
 //   - PlatformClient covers the Platform API -- organizations, users, and the
 //     credentials themselves -- authenticated by a platform credential (`ksm_...`).
 //
@@ -66,6 +67,7 @@ type Client struct {
 	EntitlementGroups *EntitlementGroups
 	Entitlements      *Entitlements
 	FeatureFlags      *FeatureFlags
+	Features          *Features
 	Instances         *Instances
 	LicenseFamilies   *LicenseFamilies
 	Licenses          *Licenses
@@ -106,6 +108,7 @@ func newClient(raw *gen.ClientWithResponses, list listTransport) *Client {
 	client.EntitlementGroups = &EntitlementGroups{client: client}
 	client.Entitlements = &Entitlements{client: client}
 	client.FeatureFlags = &FeatureFlags{client: client}
+	client.Features = &Features{client: client}
 	client.Instances = &Instances{client: client}
 	client.LicenseFamilies = &LicenseFamilies{client: client}
 	client.Licenses = &Licenses{client: client}

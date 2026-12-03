@@ -202,6 +202,63 @@ type EntitlementInput struct {
 	WarningThresholdPercent *int32
 }
 
+// FeatureInput is the input for creating or updating a Feature.
+//
+// Update replaces the Feature rather than patching it: a Description, Target or Tags
+// left nil is removed, not kept, and the API records a removed target in the Feature's
+// history. Read the Feature with Features.Get and carry back what should stay: a
+// Feature's Target and Stage have the types these do, and its Tags are a *[]string.
+type FeatureInput struct {
+	// Slug identifies the Feature: unique in the organization, chosen on create and
+	// never changed. Create requires it -- the API generates none. Update sends it for
+	// the API to check against the path, and sends the path's slug when it is empty:
+	// the current slug is accepted, and any other is refused with a 422,
+	// UpdateFeature.ImmutableSlug.
+	Slug string
+
+	// Name is what a person recognises the Feature by, 1 to 100 characters.
+	Name string
+
+	// Description says what the Feature does, at most 2000 characters. Nil sets none
+	// on create and removes it on update.
+	Description *string
+
+	// Stage is the stage a Feature is created at; nil is FeatureStagePlanned, and any
+	// of the six is accepted. It is create-only: afterwards the stage moves through
+	// Features.ChangeStage, which records each move. Update sends it only when it is
+	// set, for the API to check: the stored stage is accepted, so a Feature read back
+	// can be written back, and any other is refused with a 422,
+	// UpdateFeature.StageNotSettable.
+	Stage *FeatureStage
+
+	// Target is the stage the Feature aims at next and when. Nil sets none on create
+	// and removes the target on update. Reaching the stage does not clear it.
+	Target *FeatureTarget
+
+	// Tags are flat labels: at most 20, each 1 to 50 lowercase letters and digits in
+	// words joined by single hyphens. The API removes duplicates and sorts them. Nil
+	// sends an empty list, never a null, which on update removes them all.
+	Tags []string
+}
+
+// FeatureStageChangeInput is the input for Features.ChangeStage.
+type FeatureStageChangeInput struct {
+	// Stage is the stage the Feature moves to: any stage but the one it is at, which
+	// is a 409, ChangeFeatureStage.AlreadyInStage. No move is refused for a business
+	// reason; the answer's warnings say what the move noticed.
+	Stage FeatureStage
+
+	// ReleaseSlug names the Release of the organization the Feature came with, or
+	// none when nil. An unknown one is a 404, ChangeFeatureStage.ReleaseNotFound. The
+	// history entry keeps the Release's slug and version, so the Release can still be
+	// deleted.
+	ReleaseSlug *string
+
+	// Note says why, in 1 to 500 characters and not blank, in the Feature's history;
+	// nil records none.
+	Note *string
+}
+
 // InstanceInput is the input for creating or updating an instance.
 type InstanceInput struct {
 	Name             string
@@ -701,6 +758,59 @@ func (in EntitlementInput) updatePayload() entitlementUpdatePayload {
 		ResetAnchor:             in.ResetAnchor,
 		WarningThresholdPercent: in.WarningThresholdPercent,
 	}
+}
+
+// featurePayload is the Feature schema both createFeature and updateFeature take, less
+// its read-only members.
+//
+// slug and name always render: both are required. description, stage and target are
+// omitempty because none of the three is nullable -- a null is a 422 -- and absence is
+// how the body spells "none", which on update removes a description or a target. tags
+// is not nullable either, and absence would mean the same as an empty list, but it
+// renders as [] rather than being left out, so a body never depends on that equivalence
+// and never carries a null.
+type featurePayload struct {
+	Slug        string         `json:"slug"`
+	Name        string         `json:"name"`
+	Description *string        `json:"description,omitempty"`
+	Stage       *FeatureStage  `json:"stage,omitempty"`
+	Target      *FeatureTarget `json:"target,omitempty"`
+	Tags        []string       `json:"tags"`
+}
+
+func (in FeatureInput) createPayload() featurePayload {
+	return featurePayload{
+		Slug:        in.Slug,
+		Name:        in.Name,
+		Description: in.Description,
+		Stage:       in.Stage,
+		Target:      in.Target,
+		Tags:        append([]string{}, in.Tags...),
+	}
+}
+
+// updatePayload renders the slug the API checks: the input's, or the path's when the
+// input has none, because the body requires one and the path's is the only value it
+// accepts. Stage renders only when set, like on create: the API accepts the stored stage
+// and refuses another with UpdateFeature.StageNotSettable rather than ignore it, so a
+// caller asking Update for a move is told to use ChangeStage instead of losing it.
+func (in FeatureInput) updatePayload(featureSlug string) featurePayload {
+	payload := in.createPayload()
+	if payload.Slug == "" {
+		payload.Slug = featureSlug
+	}
+
+	return payload
+}
+
+type featureStageChangePayload struct {
+	Stage       FeatureStage `json:"stage"`
+	ReleaseSlug *string      `json:"releaseSlug,omitempty"`
+	Note        *string      `json:"note,omitempty"`
+}
+
+func (in FeatureStageChangeInput) payload() featureStageChangePayload {
+	return featureStageChangePayload(in)
 }
 
 type instancePayload struct {
