@@ -17103,6 +17103,7 @@ type ExtraDiscount struct {
 // Feature defines model for Feature.
 type Feature struct {
 	CreatedAt *time.Time `json:"createdAt,omitempty"`
+	CreatedBy User       `json:"createdBy"`
 
 	// Deletable Whether the Feature can be deleted: true while it has never left PLANNED. Once it has, it is archived instead, by changing its stage to ARCHIVED.
 	Deletable *bool `json:"deletable,omitempty"`
@@ -17137,6 +17138,7 @@ type Feature struct {
 	Tags      *[]string      `json:"tags,omitempty"`
 	Target    *FeatureTarget `json:"target,omitempty"`
 	UpdatedAt *time.Time     `json:"updatedAt,omitempty"`
+	UpdatedBy User           `json:"updatedBy"`
 }
 
 // FeatureStage Where the Feature stands in its lifecycle. Always present in responses. Optional on create, where any of the six stages is accepted and PLANNED applies when it is omitted. After that it changes only through changeFeatureStage, which records each move in the Feature's history; update accepts the stored stage and refuses any other (UpdateFeature.StageNotSettable).
@@ -17166,6 +17168,7 @@ type FeatureDelivered struct {
 	// CheckoutSessionId With via checkout_session: the session
 	CheckoutSessionId *openapi_types.UUID `json:"checkoutSessionId,omitempty"`
 	CreatedAt         *time.Time          `json:"createdAt,omitempty"`
+	CreatedBy         User                `json:"createdBy"`
 
 	// CustomerSessionId With via customer_session: the session
 	CustomerSessionId *openapi_types.UUID `json:"customerSessionId,omitempty"`
@@ -17203,6 +17206,7 @@ type FeatureDelivered struct {
 	Tags      *[]string      `json:"tags,omitempty"`
 	Target    *FeatureTarget `json:"target,omitempty"`
 	UpdatedAt *time.Time     `json:"updatedAt,omitempty"`
+	UpdatedBy User           `json:"updatedBy"`
 
 	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 	Via *FeatureDeliveredVia `json:"via,omitempty"`
@@ -17440,14 +17444,14 @@ type FeatureUpdatedDeliveredVia string
 
 // FeatureWarning defines model for FeatureWarning.
 type FeatureWarning struct {
-	// Code What was noticed. An open set: clients must tolerate a code they do not know. GA_WITHOUT_CARRIER: the Feature moved to GA and nothing records where it is carried; name the Release it came with when changing its stage.
+	// Code What was noticed. An open set: clients must tolerate a code they do not know. GA_WITHOUT_CARRIER: the Feature moved to GA, and no change of its stage, this one or an earlier one, names the Release it came with (releaseSlug), so nothing records where it is carried. It is avoided by naming the Release with the move to GA; recording where a Feature is carried after the move arrives with a later step of the feature catalogue.
 	//
 	// Examples: GA_WITHOUT_CARRIER
 	Code string `json:"code"`
 
 	// Message The same, as an English sentence
 	//
-	// Examples: Nothing records where this Feature is carried. Name the Release it came with when you change its stage.
+	// Examples: Nothing records where this Feature is carried: no change of its stage names the Release it came with.
 	Message string `json:"message"`
 }
 

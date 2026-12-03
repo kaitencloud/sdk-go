@@ -382,7 +382,7 @@ func TestWritesReachEveryWritableKey(t *testing.T) {
 	// license's version is readOnly too, but update sends it back as an echo of the
 	// stored number, so it is listed as unsent on create instead.
 	entitlementReadOnly := []string{"createdAt", "entitlementGroups", "id", "updatedAt"}
-	featureReadOnly := []string{"createdAt", "deletable", "id", "stageSince", "updatedAt"}
+	featureReadOnly := []string{"createdAt", "createdBy", "deletable", "id", "stageSince", "updatedAt", "updatedBy"}
 	grantReadOnly := []string{"createdAt", "createdBy", "entitlementGroups", "entitlementName", "entitlementType", "licenseId", "licenseSlug", "updatedAt", "updatedBy"}
 	licenseReadOnly := []string{"createdAt", "id", "updatedAt"}
 	feature := completeFeatureInput(name)

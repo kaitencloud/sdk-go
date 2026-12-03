@@ -170,7 +170,9 @@ type FeatureWarning = gen.FeatureWarning
 const (
 	// FeatureWarningGAWithoutCarrier is a move to GA while nothing records where the
 	// Feature is carried: neither this change nor an earlier one named the Release it
-	// came with. Name it in FeatureStageChangeInput.ReleaseSlug.
+	// came with. It is avoided by naming the Release in
+	// FeatureStageChangeInput.ReleaseSlug with the move to GA; the API cannot yet name
+	// it once the move is made.
 	FeatureWarningGAWithoutCarrier = "GA_WITHOUT_CARRIER"
 )
 
