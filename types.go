@@ -96,7 +96,81 @@ const (
 // EntitlementType describes the value type of an entitlement.
 type EntitlementType = gen.EntitlementType
 
+// UsageSource is where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes
+// from, Entitlement.UsageSource. Absent on a BOOLEAN or CONFIG entitlement, and
+// immutable once created.
+//
+// It is not the type of EntitlementUsage.Source, which says what grants an instance
+// the entitlement: its License, an add-on or an exception.
+type UsageSource = gen.UsageSource
+
+// Where an entitlement's usage comes from.
+const (
+	// UsageSourceCalculated, the default: the vendor's code reports the usage, and
+	// Kaiten folds each report with the aggregation method.
+	UsageSourceCalculated UsageSource = gen.UsageSourceCALCULATEDUSAGE
+	// UsageSourceCombined, NUMBER only: the usage is the weighted sum of the usage of
+	// other entitlements, its Sources, computed when it is read. It is for display: a
+	// usage report on it is refused, and nothing is enforced on the sum.
+	UsageSourceCombined UsageSource = gen.UsageSourceCOMBINEDUSAGE
+)
+
+// EntitlementSource is one source of a combined entitlement: the entitlement it sums,
+// and the weight one unit of that entitlement is worth in the sum. Weight is an exact
+// decimal string, strictly positive, up to 8 integer digits and 10 decimals ("0.4");
+// nil in a request is 1, and a response always carries it. The weights of a combined
+// entitlement need not add up to 1.
+type EntitlementSource = gen.EntitlementSource
+
+// EntitlementLimitScope is what the limit of a NUMBER entitlement applies to. Absent
+// on the other types, and immutable once created.
+type EntitlementLimitScope = gen.EntitlementLimitScope
+
+// What an entitlement's limit applies to.
+const (
+	// EntitlementLimitScopeInstance, the default: one counter per instance.
+	EntitlementLimitScopeInstance EntitlementLimitScope = gen.EntitlementLimitScopeINSTANCE
+	// EntitlementLimitScopeResource: one counter per resource of an instance (a
+	// workspace, a project, a repository), each measured against the entitlement's
+	// limit. Its usage is reported with UsageReportInput.ResourceKey.
+	EntitlementLimitScopeResource EntitlementLimitScope = gen.EntitlementLimitScopeRESOURCE
+)
+
+// CombinedSourceUsage is one source of a combined entitlement as an instance's usage
+// reads it: the source's own usage in the current window and its own limit, both
+// before its weight, and the weight. EntitlementUsage.Sources lists them, and the
+// combined entitlement's value is the sum of Weight × Usage over them.
+type CombinedSourceUsage = gen.CombinedSourceUsage
+
+// UsageResources is the resources behind the usage of an entitlement that counts per
+// resource, on EntitlementUsage.Resources: how many resources of the instance hold a
+// counter, and how many of them have reached the limit in their current window. The
+// usage's value is then the highest of those counters, its event count included.
+type UsageResources = gen.UsageResources
+
+// EntitlementResource is one resource of an entitlement that counts per resource,
+// with its counter in the current usage window: zero when its last report was in a
+// window that has since closed.
+type EntitlementResource = gen.EntitlementResource
+
+// PageEntitlementResource is one page of Instances.ListEntitlementResourcesPage.
+type PageEntitlementResource = gen.PageEntitlementResource
+
+// ListEntitlementResourcesParams pages Instances.ListEntitlementResourcesPage: Cursor
+// is the previous page's NextCursor, and Limit is from 1 to 200, 50 when nil.
+type ListEntitlementResourcesParams = gen.ListEntitlementResourcesParams
+
+// OnInstanceEntitlementResourceDeletedJSONBody is the webhook payload of the
+// INSTANCE_ENTITLEMENT_RESOURCE_DELETED event, which Instances.DeleteEntitlementResource
+// publishes when the resource held a counter: the resource, and its counter as it was
+// stored.
+type OnInstanceEntitlementResourceDeletedJSONBody = gen.OnInstanceEntitlementResourceDeletedJSONBody
+
 // EntitlementUsage reports current usage for an entitlement.
+//
+// On a combined entitlement, Sources details the sum. On an entitlement that counts
+// per resource, Resources summarizes its resources and the value is the highest of
+// their counters; a resource's own usage carries the ResourceKey that names it.
 type EntitlementUsage = gen.EntitlementUsage
 
 // EntitlementUsageBehavior describes how a reported usage value is applied.
@@ -186,6 +260,13 @@ type LicenseEntitlementEntitlementType = gen.LicenseEntitlementEntitlementType
 
 // LicenseEntitlementValue is the value granted by a license entitlement.
 type LicenseEntitlementValue = gen.LicenseEntitlement_Value
+
+// LicenseEntitlementNote is a working note on one cell of a License version, as
+// Licenses.GetEntitlementNotes reads it: the entitlement it is about, its text (at most
+// 500 characters, empty when the cell is only marked), whether the cell is still to
+// decide, and who wrote and last changed it, and when. ToDecide is only set on a DRAFT,
+// never beside a grant, and a version with one cannot be published.
+type LicenseEntitlementNote = gen.LicenseEntitlementNote
 
 // LicenseType describes the type of a license.
 type LicenseType = gen.LicenseType

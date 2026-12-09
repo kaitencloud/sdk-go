@@ -49,6 +49,12 @@ func (s *PlatformTokens) Revoke(ctx context.Context, organizationID, tokenSlug s
 	if err != nil {
 		return fmt.Errorf("parse organization id: %w", err)
 	}
+	// The Platform client is not generated with oapi-codegen.client.tmpl, and this
+	// is its one path parameter that is not a UUID: the token ".." would resolve to
+	// DELETE /platform/organizations/{orgId}, deleting the organization.
+	if tokenSlug == "." || tokenSlug == ".." {
+		return fmt.Errorf("revoke organization token: %w: tokenSlug is %q", ErrDotSegment, tokenSlug)
+	}
 
 	resp, err := s.client.raw.RevokeOrganizationTokenWithResponse(ctx, openapi_types.UUID(parsedOrgID), tokenSlug)
 	if err != nil {

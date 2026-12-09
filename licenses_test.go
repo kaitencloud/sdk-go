@@ -571,3 +571,67 @@ func TestGrantWritesRenderTheOveragePercentOnlyWhenSet(t *testing.T) {
 		})
 	}
 }
+
+// TestPublishNamesAVersionWithCellsToDecide: a draft with a grant still marked to decide
+// is refused with a 409, matched by ErrCellsToDecide and still carrying the *Error.
+func TestPublishNamesAVersionWithCellsToDecide(t *testing.T) {
+	t.Parallel()
+
+	code := "PublishLicense.CellsToDecide"
+	client, _ := givenClient(t, respondJSON(http.StatusConflict, fmt.Sprintf(`{"title":"Conflict","status":409,"code":%q}`, code)))
+	_, err := client.Licenses.Publish(t.Context(), "premium-v2")
+
+	var apiErr *Error
+	if !errors.Is(err, ErrCellsToDecide) || !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusConflict {
+		t.Errorf("error = %v, want ErrCellsToDecide on the 409", err)
+	}
+	if errors.Is(err, ErrNotPerResource) {
+		t.Error("a sentinel matched another sentinel's code")
+	}
+}
+
+// TestGetEntitlementNotesReadsTheCellsToDecide reads a version's notes as the contract
+// orders them, so a caller can find the cells that keep a draft from being published.
+func TestGetEntitlementNotesReadsTheCellsToDecide(t *testing.T) {
+	t.Parallel()
+
+	user := `{"id":"u1","name":"Ops Team","email":"ops@example.com"}`
+	client, sent := givenClient(t, respondJSON(http.StatusOK, `[`+
+		`{"entitlementSlug":"premium-support","note":"Ask sales whether this tier keeps it","toDecide":true,"createdBy":`+user+`,"createdAt":"2026-12-01T12:00:00Z","updatedBy":`+user+`,"updatedAt":"2026-12-02T12:00:00Z"},`+
+		`{"entitlementSlug":"seats","note":"Raised from 10","toDecide":false,"createdBy":`+user+`,"createdAt":"2026-12-01T12:00:00Z","updatedBy":`+user+`,"updatedAt":"2026-12-01T12:00:00Z"}]`))
+
+	notes, err := client.Licenses.GetEntitlementNotes(t.Context(), "premium-v3")
+	if err != nil {
+		t.Fatalf("GetEntitlementNotes() error = %v", err)
+	}
+	if req := sent.only(t); req.method != http.MethodGet || req.path != "/api/licenses/premium-v3/entitlement-notes" {
+		t.Errorf("request = %s %s", req.method, req.path)
+	}
+
+	var toDecide []string
+	for _, note := range notes {
+		if note.ToDecide {
+			toDecide = append(toDecide, note.EntitlementSlug)
+		}
+	}
+	if len(notes) != 2 || len(toDecide) != 1 || toDecide[0] != "premium-support" {
+		t.Errorf("notes = %+v, want two, premium-support to decide", notes)
+	}
+	if notes[1].Note != "Raised from 10" || notes[0].UpdatedAt.Day() != 2 {
+		t.Errorf("notes = %+v", notes)
+	}
+
+	empty, _ := givenClient(t, respondJSON(http.StatusOK, `[]`))
+	notes, err = empty.Licenses.GetEntitlementNotes(t.Context(), "premium-v3")
+	if err != nil || notes == nil || len(notes) != 0 {
+		t.Errorf("no notes: notes = %v, error = %v, want an empty slice", notes, err)
+	}
+
+	code := "GetLicenseEntitlementNotes.LicenseNotFound"
+	missing, _ := givenClient(t, respondJSON(http.StatusNotFound, fmt.Sprintf(`{"title":"Not Found","status":404,"code":%q}`, code)))
+	_, err = missing.Licenses.GetEntitlementNotes(t.Context(), "nope")
+	var apiErr *Error
+	if !errors.As(err, &apiErr) || apiErr.Code != code {
+		t.Errorf("unknown version: error = %v, want the *Error with %s", err, code)
+	}
+}

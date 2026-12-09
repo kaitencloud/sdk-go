@@ -88,7 +88,11 @@ func (s *Licenses) Update(ctx context.Context, licenseSlug string, input License
 //
 // Only a draft can be published. Any other state is a 409,
 // PublishLicense.NotADraft: an archived version goes back on sale through
-// Unarchive. An unknown slug is a 404, PublishLicense.NotFound.
+// Unarchive. An unknown slug is a 404, PublishLicense.NotFound. A draft with a
+// grant still marked to decide in the console's License matrix is a 409,
+// PublishLicense.CellsToDecide, which errors.Is matches with ErrCellsToDecide:
+// GetEntitlementNotes says which cells are marked, and granting the entitlement
+// with AssociateEntitlement clears its mark.
 func (s *Licenses) Publish(ctx context.Context, licenseSlug string) (License, error) {
 	resp, err := s.client.raw.PublishLicenseWithResponse(ctx, licenseSlug)
 	if err != nil {
@@ -149,6 +153,30 @@ func (s *Licenses) Delete(ctx context.Context, licenseSlug string) error {
 // ListEntitlements returns the entitlements granted by the license identified by licenseSlug.
 func (s *Licenses) ListEntitlements(ctx context.Context, licenseSlug string) ([]LicenseEntitlement, error) {
 	return listAll[LicenseEntitlement](ctx, s.client.list, listPath("licenses", licenseSlug, "entitlements"), nil)
+}
+
+// GetEntitlementNotes returns the entitlement notes of the license version identified by
+// licenseSlug: one per entitlement that has one, ordered by entitlement slug.
+//
+// The notes are working notes on the cells of a License version, written in the
+// console's License matrix: a text, and whether the cell is still to decide. A note
+// grants nothing and no instance reads it. ToDecide is only ever set on a DRAFT, and
+// never beside a grant; a version with a cell to decide cannot be published, Publish
+// answering ErrCellsToDecide. To publish one, read its notes, keep those with ToDecide,
+// and grant each with AssociateEntitlement, which clears its mark -- or leave the
+// version a draft. Notes on AI credit entitlements are left out while AI is off for the
+// organization, as their grants are.
+//
+// Writing a note or a mark is left to the console: the SDK does not map it, and a
+// caller decides a cell by granting it. An unknown slug is a 404,
+// GetLicenseEntitlementNotes.LicenseNotFound.
+func (s *Licenses) GetEntitlementNotes(ctx context.Context, licenseSlug string) ([]LicenseEntitlementNote, error) {
+	resp, err := s.client.raw.GetLicenseEntitlementNotesWithResponse(ctx, licenseSlug)
+	if err != nil {
+		return nil, fmt.Errorf("get license entitlement notes: %w", err)
+	}
+
+	return expectSlice(newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500), resp.JSON200)
 }
 
 // AssociateEntitlement grants the entitlement identified by entitlementSlug to the license identified by licenseSlug with the given value.

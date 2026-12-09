@@ -131,7 +131,16 @@ type listTransport struct {
 // generated requests do: a trailing slash on the server, the path made
 // relative, and the two resolved against each other. Anything else would
 // drop the "/api" prefix every base URL carries.
+//
+// A "." or ".." segment is refused first, as the generated requests refuse
+// one: the resolution would remove it and read another collection.
 func (t listTransport) resolve(path string, query url.Values) (string, error) {
+	for segment := range strings.SplitSeq(path, "/") {
+		if segment == "." || segment == ".." {
+			return "", fmt.Errorf("%w: %q in %s", ErrDotSegment, segment, path)
+		}
+	}
+
 	server := t.baseURL
 	if !strings.HasSuffix(server, "/") {
 		server += "/"

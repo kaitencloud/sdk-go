@@ -218,6 +218,25 @@ spelled `SelfServeCtaUrl`. A term left nil takes the server's default on create 
 CUSTOM, no trial, no payment method, no URL -- and keeps its value on update, where
 `TrialPeriodDays` 0 removes the trial and an empty `SelfServeCtaURL` the URL.
 
+A draft can carry working notes on its cells, written in the console's License matrix
+(Kaiten 26.12.0 or later), and a cell marked to decide keeps the draft from being
+published: `Licenses.Publish` answers a 409 that `errors.Is(err, sdk.ErrCellsToDecide)`
+matches. `Licenses.GetEntitlementNotes` says which cells are still open; granting the
+entitlement clears its mark. The notes themselves are written in the console only.
+
+```go
+notes, err := client.Licenses.GetEntitlementNotes(ctx, "premium-v3")
+if err != nil {
+	return err
+}
+for _, note := range notes {
+	if note.ToDecide {
+		fmt.Printf("%s is still to decide: %s\n", note.EntitlementSlug, note.Note)
+		// Grant it with Licenses.AssociateEntitlement, or leave the version a draft.
+	}
+}
+```
+
 An entitlement says how usage is measured, and a grant how much of it a license allows
 and how strictly. A periodic entitlement counts per window, and a grant may tolerate
 usage past its value:
@@ -252,6 +271,33 @@ limit -- and a periodic entitlement's reset period and anchor have to be sent ba
 they are, or the update is refused. Read the resource first and carry back what should
 stay.
 
+A combined entitlement (Kaiten 26.12.0 or later) is the weighted sum of the usage of
+other entitlements, its sources. It is for display: each source is still reported and
+limited on its own, a report on the sum is refused, and nothing is enforced on it.
+
+```go
+// Research credits: one scrape is worth 0.4 credit, one crawl a whole one.
+slug, number, sum := "research-credits", sdk.EntitlementType("NUMBER"), sdk.EntitlementAggregationMethod("SUM")
+combined, scrape := sdk.UsageSourceCombined, "0.4"
+_, err = client.Entitlements.Create(ctx, sdk.EntitlementInput{
+	Name:              "Research credits",
+	Slug:              &slug,
+	Type:              &number,
+	AggregationMethod: &sum,
+	UsageSource:       &combined,
+	Sources: []sdk.EntitlementSource{
+		{EntitlementSlug: "scrape-credits", Weight: &scrape},
+		{EntitlementSlug: "crawl-credits"}, // weight 1
+	},
+})
+```
+
+Its usage reads carry `Sources`, each source's own usage and limit before its weight.
+`UsageSource` and `LimitScope` are immutable; an update replaces the sources as a
+whole, and one without them is refused. Granting, pricing, boosting or making an
+exception for a combined entitlement is refused with a code that
+`errors.Is(err, sdk.ErrEntitlementIsCombined)` matches: do it on its sources.
+
 ### Usage metering
 
 ```go
@@ -269,6 +315,34 @@ usage, err := client.Instances.ReportEntitlementUsageMetric(ctx, "sakura-tokyo-p
 
 `Instances.ListEntitlementUsageMetrics` and `EntitlementGroups.GetUsage` read the
 current position of an instance against its limits.
+
+#### Usage per resource
+
+An entitlement whose `LimitScope` is `sdk.EntitlementLimitScopeResource` (Kaiten
+26.12.0 or later) keeps one counter per resource of an instance -- a workspace, a
+project, a repository -- each measured against the entitlement's limit. Name the
+resource with `ResourceKey`, your own identifier for it: the first accepted report
+creates its counter.
+
+```go
+// One more seat in workspace 42, refused past the limit of each workspace.
+result, err := client.Instances.ReportEntitlementUsage(ctx, "acme-production", "seats-per-workspace",
+	sdk.UsageReportInput{Value: 1, ResourceKey: "workspace:42", TransactionID: "member-added:7f31"},
+)
+// result.Usage is workspace 42's counter.
+
+usage, err := client.Instances.GetEntitlementResourceUsage(ctx, "acme-production", "seats-per-workspace", "workspace:42")
+resources, err := client.Instances.ListEntitlementResources(ctx, "acme-production", "seats-per-workspace")
+
+// When the workspace is deleted in your product, forget its counter.
+err = client.Instances.DeleteEntitlementResource(ctx, "acme-production", "seats-per-workspace", "workspace:42")
+```
+
+A resource key is 1 to 128 characters of `[A-Za-z0-9._:-]`, case-sensitive, and
+neither `.` nor `..`; it must hold no personal data. The entitlement's own usage
+reads as its highest counter, with `Resources` saying how many resources hold one
+and how many are at the limit. `ListEntitlementResourcesPage` returns one page, and
+`UsageReportsOptions.ResourceKey` narrows the usage history to one resource.
 
 #### Safe retries with a transaction ID
 
@@ -708,6 +782,25 @@ The usage report methods also return sentinels for `errors.Is`, alongside the
 | `ErrThresholdExceeded`        | The report would cross the entitlement's limit.                         |
 | `ErrTransactionIDReused`      | The key was already used for a different report. Do not retry it.       |
 | `ErrInvalidTransactionID`     | The key is not 1 to 128 characters of `[A-Za-z0-9._:-]`; nothing was sent. |
+| `ErrInvalidResourceKey`       | The resource key is malformed, or `.` or `..`; nothing was sent.        |
+
+Some refusals are matched by `errors.Is` on the `*sdk.Error` itself, whichever
+operation answered them:
+
+| Sentinel                      | Code                                                                    |
+| ----------------------------- | ----------------------------------------------------------------------- |
+| `ErrEntitlementIsCombined`    | `<Operation>.EntitlementIsCombined`: a combined entitlement where one with a counter is needed. |
+| `ErrNotPerResource`           | `<Operation>.NotPerResource`: a resource operation on an entitlement that counts per instance. |
+| `ErrInvalidResourceKey`       | `<Operation>.InvalidResourceKey`.                                       |
+| `ErrResourceKeyRequired`      | `ReportEntitlementUsageMetric.ResourceKeyRequired`: the entitlement counts per resource. |
+| `ErrResourceKeyNotAllowed`    | `ReportEntitlementUsageMetric.ResourceKeyNotAllowed`: it counts per instance. |
+| `ErrResourceLimitReached`     | `ReportEntitlementUsageMetric.ResourceLimitReached`: too many resources on the instance. |
+| `ErrCellsToDecide`            | `PublishLicense.CellsToDecide`: a grant of the draft is still marked to decide. |
+
+Every method refuses a slug, key or other path parameter that is `.` or `..`
+with `ErrDotSegment`, before sending anything: the request URL is resolved, so
+such a segment would send the request to another operation (detaching the
+add-on `..` from an instance would delete the instance).
 
 The `AI` reports return the typed errors listed under [AI credits](#ai-credits),
 each wrapping the `*sdk.Error` as well.

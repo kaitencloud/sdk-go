@@ -100,7 +100,10 @@ type CheckoutPayment = gen.CheckoutPayment
 // CheckoutPaymentStatus is the Core API's CheckoutPaymentStatus.
 type CheckoutPaymentStatus = gen.CheckoutPaymentStatus
 
-// CheckoutSession is the Core API's CheckoutSession.
+// CheckoutSession is the Core API's CheckoutSession. PaymentMethodSaved is true
+// once the buyer's payment method is saved with the provider: a session still
+// OPEN with it true is being completed by Kaiten, and the page must not start
+// another checkout.
 type CheckoutSession = gen.CheckoutSession
 
 // CheckoutSessionAdmin is the Core API's CheckoutSessionAdmin.
@@ -726,7 +729,9 @@ type PublicCatalog = gen.PublicCatalog
 // PublicCatalogCapabilities is the Core API's PublicCatalogCapabilities.
 type PublicCatalogCapabilities = gen.PublicCatalogCapabilities
 
-// PublicMeter is the Core API's PublicMeter.
+// PublicMeter is the Core API's PublicMeter. EntitlementSlug is nil when the
+// metered entitlement is not user facing: the sale unit and the price's label
+// still say what is sold.
 type PublicMeter = gen.PublicMeter
 
 // PublicPlan is the Core API's PublicPlan.
