@@ -9,5 +9,9 @@ output: internal/gen/client.gen.go
 # and the generated package does not compile.
 output-options:
   skip-prune: true
+  # Refuses a path parameter of "." or ".." in every request builder, before
+  # the URL is resolved: see the header of the template.
+  user-templates:
+    client.tmpl: oapi-codegen.client.tmpl
   overlay:
     path: oapi-codegen.overlay.yaml

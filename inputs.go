@@ -202,11 +202,11 @@ type EntitlementInput struct {
 	WarningThresholdPercent *int32
 
 	// UsageSource says where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes
-	// from: nil is EntitlementUsageSourceCalculated. EntitlementUsageSourceCombined, on a
-	// NUMBER entitlement aggregated by SUM, makes it the weighted sum of its Sources. It
-	// is immutable: Update may leave it nil or send it back unchanged, and a different
-	// value is a 400, UpdateEntitlement.ImmutableUsageSource.
-	UsageSource *EntitlementUsageSource
+	// from: nil is UsageSourceCalculated. UsageSourceCombined, on a NUMBER entitlement
+	// aggregated by SUM, makes it the weighted sum of its Sources. It is immutable:
+	// Update may leave it nil or send it back unchanged, and a different value is a
+	// 400, UpdateEntitlement.ImmutableUsageSource.
+	UsageSource *UsageSource
 
 	// Sources are what a combined entitlement sums: at least two NUMBER or
 	// NUMBER_AI_CREDIT entitlements that are not combined themselves, count per
@@ -680,7 +680,7 @@ type entitlementPayload struct {
 	ResetPeriod             *EntitlementResetPeriod       `json:"resetPeriod,omitempty"`
 	ResetAnchor             *EntitlementResetAnchor       `json:"resetAnchor,omitempty"`
 	WarningThresholdPercent *int32                        `json:"warningThresholdPercent,omitempty"`
-	UsageSource             *EntitlementUsageSource       `json:"usageSource,omitempty"`
+	UsageSource             *UsageSource                  `json:"usageSource,omitempty"`
 	Sources                 *[]EntitlementSource          `json:"sources,omitempty"`
 	LimitScope              *EntitlementLimitScope        `json:"limitScope,omitempty"`
 }
@@ -734,7 +734,7 @@ type entitlementUpdatePayload struct {
 	ResetPeriod             *EntitlementResetPeriod       `json:"resetPeriod,omitempty"`
 	ResetAnchor             *EntitlementResetAnchor       `json:"resetAnchor,omitempty"`
 	WarningThresholdPercent *int32                        `json:"warningThresholdPercent,omitempty"`
-	UsageSource             *EntitlementUsageSource       `json:"usageSource,omitempty"`
+	UsageSource             *UsageSource                  `json:"usageSource,omitempty"`
 	Sources                 *[]EntitlementSource          `json:"sources,omitempty"`
 	LimitScope              *EntitlementLimitScope        `json:"limitScope,omitempty"`
 }

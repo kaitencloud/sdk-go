@@ -175,15 +175,8 @@ func (s *Instances) postUsageReport(ctx context.Context, instanceSlug, entitleme
 		return usageReportAnswer{}, err
 	}
 
-	answer := usageReportAnswer{
-		api:      newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503),
-		accepted: resp.JSON200,
-	}
-	if headers := resp.Headers200; headers != nil {
-		answer.replayed = stringValue(headers.IdempotentReplayed) == "true"
-		answer.metadataDropped = stringValue(headers.KaitenMetadataDropped) != ""
-	}
-	return answer, nil
+	api := newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503)
+	return newUsageReportAnswer(api, resp.JSON200, resp.Headers200), nil
 }
 
 // postResourceUsageReport sends one attempt of a report on one resource's counter.
@@ -194,21 +187,29 @@ func (s *Instances) postResourceUsageReport(ctx context.Context, instanceSlug, e
 		return usageReportAnswer{}, err
 	}
 
-	answer := usageReportAnswer{
-		api:      newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503),
-		accepted: resp.JSON200,
-	}
-	if headers := resp.Headers200; headers != nil {
+	api := newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503)
+	// The two routes declare the same 200 headers under two type names.
+	return newUsageReportAnswer(api, resp.JSON200, (*gen.ReportEntitlementUsageMetricResponse200Headers)(resp.Headers200)), nil
+}
+
+// newUsageReportAnswer reads one attempt's answer, whichever route it came from.
+// The problem statuses stay with each wrapper above, where the declared-problem
+// coverage test drives every status the route declares.
+func newUsageReportAnswer(api apiResponse, accepted *gen.ReportedEntitlementUsage, headers *gen.ReportEntitlementUsageMetricResponse200Headers) usageReportAnswer {
+	answer := usageReportAnswer{api: api, accepted: accepted}
+	if headers != nil {
 		answer.replayed = stringValue(headers.IdempotentReplayed) == "true"
 		answer.metadataDropped = stringValue(headers.KaitenMetadataDropped) != ""
 	}
-	return answer, nil
+	return answer
 }
 
 // checkResourceKey refuses, before any request, a resource key Kaiten would
 // refuse. "." and ".." match the pattern but never reach the API as a key: the
 // request URL is resolved, and a dot segment would land the request on another
-// path -- a report for ".." on the entitlement's own counter.
+// path -- a report for ".." on the entitlement's own counter. The generated
+// client refuses them in any path parameter with ErrDotSegment; they are
+// refused here first so that every malformed key is ErrInvalidResourceKey.
 func checkResourceKey(resourceKey string) error {
 	if !transactionIDPattern.MatchString(resourceKey) || resourceKey == "." || resourceKey == ".." {
 		return fmt.Errorf("%w: %q is not 1 to 128 characters of letters, digits, '.', '_', ':' and '-', or is '.' or '..'", ErrInvalidResourceKey, resourceKey)

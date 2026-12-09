@@ -518,7 +518,7 @@ func completeEntitlementInput(name string) EntitlementInput {
 
 	// Not a valid combination for the API -- a combined entitlement counts per
 	// instance -- but every key has to reach the wire.
-	combined, perResource := EntitlementUsageSourceCombined, EntitlementLimitScopeResource
+	combined, perResource := UsageSourceCombined, EntitlementLimitScopeResource
 	input.UsageSource = &combined
 	input.Sources = combinedSources()
 	input.LimitScope = &perResource
@@ -541,7 +541,7 @@ func combinedSources() []EntitlementSource {
 func combinedEntitlementInput(name string) EntitlementInput {
 	number := EntitlementType("NUMBER")
 	sum := EntitlementAggregationMethod("SUM")
-	combined := EntitlementUsageSourceCombined
+	combined := UsageSourceCombined
 
 	return EntitlementInput{
 		Name:              name,

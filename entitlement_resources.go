@@ -58,30 +58,7 @@ func (s *Instances) ListEntitlementResourcesPage(ctx context.Context, instanceSl
 // reached it. The entitlement need not be granted to the instance any more: resources
 // outlive a License change.
 func (s *Instances) ListEntitlementResources(ctx context.Context, instanceSlug, entitlementSlug string) ([]EntitlementResource, error) {
-	limit := int32(maxPageLimit)
-	params := ListEntitlementResourcesParams{Limit: &limit}
-
-	resources := []EntitlementResource{}
-	for {
-		page, err := s.ListEntitlementResourcesPage(ctx, instanceSlug, entitlementSlug, &params)
-		if err != nil {
-			return nil, err
-		}
-		resources = append(resources, page.Items...)
-		if !page.HasMore {
-			return resources, nil
-		}
-
-		var current string
-		if params.Cursor != nil {
-			current = *params.Cursor
-		}
-		next, err := advanceCursor(page.NextCursor, current, listPath("instances", instanceSlug, "entitlements", entitlementSlug, "resources"))
-		if err != nil {
-			return nil, err
-		}
-		params.Cursor = &next
-	}
+	return listAll[EntitlementResource](ctx, s.client.list, listPath("instances", instanceSlug, "entitlements", entitlementSlug, "resources"), nil)
 }
 
 // DeleteEntitlementResource forgets the counter of one resource of the entitlement

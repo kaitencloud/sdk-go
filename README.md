@@ -278,7 +278,7 @@ limited on its own, a report on the sum is refused, and nothing is enforced on i
 ```go
 // Research credits: one scrape is worth 0.4 credit, one crawl a whole one.
 slug, number, sum := "research-credits", sdk.EntitlementType("NUMBER"), sdk.EntitlementAggregationMethod("SUM")
-combined, scrape := sdk.EntitlementUsageSourceCombined, "0.4"
+combined, scrape := sdk.UsageSourceCombined, "0.4"
 _, err = client.Entitlements.Create(ctx, sdk.EntitlementInput{
 	Name:              "Research credits",
 	Slug:              &slug,
@@ -796,6 +796,11 @@ operation answered them:
 | `ErrResourceKeyNotAllowed`    | `ReportEntitlementUsageMetric.ResourceKeyNotAllowed`: it counts per instance. |
 | `ErrResourceLimitReached`     | `ReportEntitlementUsageMetric.ResourceLimitReached`: too many resources on the instance. |
 | `ErrCellsToDecide`            | `PublishLicense.CellsToDecide`: a grant of the draft is still marked to decide. |
+
+Every method refuses a slug, key or other path parameter that is `.` or `..`
+with `ErrDotSegment`, before sending anything: the request URL is resolved, so
+such a segment would send the request to another operation (detaching the
+add-on `..` from an instance would delete the instance).
 
 The `AI` reports return the typed errors listed under [AI credits](#ai-credits),
 each wrapping the `*sdk.Error` as well.

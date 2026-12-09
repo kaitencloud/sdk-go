@@ -10,7 +10,8 @@ actions:
       x-go-type-name: InvoiceHandoffState
   # Entitlement.usageSource and EntitlementUsage.source both default to
   # EntitlementUsageSource. The usage's source (license, addon, exception) keeps
-  # the name it had before usageSource existed.
+  # the name it had before usageSource existed, the name PortalEntitlement.source
+  # has too; usageSource takes UsageSource, the Python SDK's name for it.
   - target: $.components.schemas.Entitlement.properties.usageSource
     update:
-      x-go-type-name: EntitlementUsageSourceKind
+      x-go-type-name: UsageSource

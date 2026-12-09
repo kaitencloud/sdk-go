@@ -2152,18 +2152,18 @@ func (e EntitlementType) Valid() bool {
 	}
 }
 
-// Defines values for EntitlementUsageSourceKind.
+// Defines values for UsageSource.
 const (
-	EntitlementUsageSourceKindCALCULATEDUSAGE EntitlementUsageSourceKind = "CALCULATED_USAGE"
-	EntitlementUsageSourceKindCOMBINEDUSAGE   EntitlementUsageSourceKind = "COMBINED_USAGE"
+	UsageSourceCALCULATEDUSAGE UsageSource = "CALCULATED_USAGE"
+	UsageSourceCOMBINEDUSAGE   UsageSource = "COMBINED_USAGE"
 )
 
-// Valid indicates whether the value is a known member of the EntitlementUsageSourceKind enum.
-func (e EntitlementUsageSourceKind) Valid() bool {
+// Valid indicates whether the value is a known member of the UsageSource enum.
+func (e UsageSource) Valid() bool {
 	switch e {
-	case EntitlementUsageSourceKindCALCULATEDUSAGE:
+	case UsageSourceCALCULATEDUSAGE:
 		return true
-	case EntitlementUsageSourceKindCOMBINEDUSAGE:
+	case UsageSourceCOMBINEDUSAGE:
 		return true
 	default:
 		return false
@@ -16375,7 +16375,7 @@ type Entitlement struct {
 	// UsageSource Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
 	//
 	// Examples: CALCULATED_USAGE
-	UsageSource *EntitlementUsageSourceKind `json:"usageSource,omitempty"`
+	UsageSource *UsageSource `json:"usageSource,omitempty"`
 
 	// UserFacing Whether this entitlement is displayed in customer-facing components: the public catalogue (plan and pricing pages) and the customer portal, which lists only the user-facing entitlements of an instance. Defaults to false.
 	//
@@ -16413,10 +16413,10 @@ type EntitlementResetPeriod string
 // Examples: NUMBER
 type EntitlementType string
 
-// EntitlementUsageSourceKind Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
+// UsageSource Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
 //
 // Examples: CALCULATED_USAGE
-type EntitlementUsageSourceKind string
+type UsageSource string
 
 // EntitlementDelivered defines model for EntitlementDelivered.
 type EntitlementDelivered struct {
@@ -32316,6 +32316,13 @@ type HttpRequestDoer interface {
 	Do(req *http.Request) (*http.Response, error)
 }
 
+// ErrDotSegment is returned, before any request, for a path parameter that is
+// "." or "..". The request URL is resolved against the server URL, and the
+// resolution removes such a segment -- ".." with the segment before it -- so
+// the request would reach another operation: a DELETE of an instance's add-on
+// would delete the instance.
+var ErrDotSegment = errors.New("path parameter is a dot segment")
+
 // Client which conforms to the OpenAPI3 specification for this service.
 type Client struct {
 	// The endpoint of the server conforming to this interface, with scheme,
@@ -41567,6 +41574,10 @@ func NewGetAddonFamilyRequest(server string, familySlug string) (*http.Request, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -41610,6 +41621,10 @@ func NewUpdateAddonFamilyRequestWithBody(server string, familySlug string, conte
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "familySlug", familySlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -41778,6 +41793,10 @@ func NewDeleteAddonRequest(server string, addonSlug string) (*http.Request, erro
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -41810,6 +41829,10 @@ func NewGetAddonRequest(server string, addonSlug string) (*http.Request, error) 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -41857,6 +41880,10 @@ func NewUpdateAddonRequestWithBody(server string, addonSlug string, contentType 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -41893,6 +41920,10 @@ func NewArchiveAddonRequest(server string, addonSlug string) (*http.Request, err
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -41925,6 +41956,10 @@ func NewListAddonCompatibilityRequest(server string, addonSlug string) (*http.Re
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -41961,11 +41996,19 @@ func NewRemoveAddonCompatibilityRequest(server string, addonSlug string, familyS
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "familySlug", familySlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42002,11 +42045,19 @@ func NewSetAddonCompatibilityRequest(server string, addonSlug string, familySlug
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "familySlug", familySlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42041,6 +42092,10 @@ func NewListAddonEntitlementsRequest(server string, addonSlug string) (*http.Req
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42088,6 +42143,10 @@ func NewAssignAddonEntitlementRequestWithBody(server string, addonSlug string, c
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -42124,11 +42183,19 @@ func NewUnassignAddonEntitlementRequest(server string, addonSlug string, entitle
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42165,11 +42232,19 @@ func NewGetAddonEntitlementRequest(server string, addonSlug string, entitlementS
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42217,11 +42292,19 @@ func NewUpdateAddonEntitlementRequestWithBody(server string, addonSlug string, e
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42258,6 +42341,10 @@ func NewListAddonPricesRequest(server string, addonSlug string, params *ListAddo
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42332,6 +42419,10 @@ func NewCreateAddonPriceRequestWithBody(server string, addonSlug string, content
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -42368,11 +42459,19 @@ func NewDeprecateAddonPriceRequest(server string, addonSlug string, priceId stri
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "priceId", priceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: priceId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42409,6 +42508,10 @@ func NewPublishAddonRequest(server string, addonSlug string) (*http.Request, err
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -42441,6 +42544,10 @@ func NewUnarchiveAddonRequest(server string, addonSlug string) (*http.Request, e
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -42727,6 +42834,10 @@ func NewAckHandoffRequestWithBody(server string, invoiceId string, contentType s
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -42986,6 +43097,10 @@ func NewGetCheckoutSessionAdminRequest(server string, sessionId string) (*http.R
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43126,6 +43241,10 @@ func NewDeleteComponentRequest(server string, componentSlug string) (*http.Reque
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: componentSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43158,6 +43277,10 @@ func NewGetComponentRequest(server string, componentSlug string) (*http.Request,
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "componentSlug", componentSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: componentSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43203,6 +43326,10 @@ func NewUpdateComponentRequestWithBody(server string, componentSlug string, cont
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "componentSlug", componentSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: componentSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43268,6 +43395,10 @@ func NewGetConnectorRequest(server string, connectorName string) (*http.Request,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43300,6 +43431,10 @@ func NewDeactivateConnectorRequest(server string, connectorName string) (*http.R
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connectorName", connectorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43336,6 +43471,10 @@ func NewActivateConnectorRequest(server string, connectorName string) (*http.Req
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43370,6 +43509,10 @@ func NewDeleteConnectorSettingsRequest(server string, connectorName string) (*ht
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43402,6 +43545,10 @@ func NewGetConnectorSettingsRequest(server string, connectorName string) (*http.
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connectorName", connectorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43449,6 +43596,10 @@ func NewUpdateConnectorSettingsRequestWithBody(server string, connectorName stri
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43485,6 +43636,10 @@ func NewGetConnectorSettingsSchemaRequest(server string, connectorName string) (
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43517,6 +43672,10 @@ func NewGetConnectorStateRequest(server string, connectorName string) (*http.Req
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "connectorName", connectorName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: connectorName is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43591,6 +43750,10 @@ func NewRevokeCustomerSessionRequest(server string, sessionId string) (*http.Req
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43733,6 +43896,10 @@ func NewDeleteCustomerRequest(server string, customerSlug string) (*http.Request
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43765,6 +43932,10 @@ func NewGetCustomerRequest(server string, customerSlug string) (*http.Request, e
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "customerSlug", customerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43812,6 +43983,10 @@ func NewUpdateCustomerRequestWithBody(server string, customerSlug string, conten
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43848,6 +44023,10 @@ func NewGetCustomerBillingRequest(server string, customerSlug string) (*http.Req
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43880,6 +44059,10 @@ func NewDetachPaymentMethodRequest(server string, customerSlug string) (*http.Re
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "customerSlug", customerSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -43927,6 +44110,10 @@ func NewCreatePaymentMethodSessionRequestWithBody(server string, customerSlug st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -43963,11 +44150,19 @@ func NewCompletePaymentMethodSessionRequest(server string, customerSlug string, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44015,6 +44210,10 @@ func NewCreatePortalSessionRequestWithBody(server string, customerSlug string, c
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -44051,11 +44250,19 @@ func NewDeleteCustomerIntegrationRequest(server string, customerSlug string, int
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44092,11 +44299,19 @@ func NewGetCustomerIntegrationRequest(server string, customerSlug string, integr
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44144,11 +44359,19 @@ func NewCreateCustomerIntegrationRequestWithBody(server string, customerSlug str
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44198,11 +44421,19 @@ func NewUpdateCustomerIntegrationRequestWithBody(server string, customerSlug str
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: customerSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44401,6 +44632,10 @@ func NewDeleteDeploymentZoneRequest(server string, deploymentZoneSlug string) (*
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: deploymentZoneSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -44433,6 +44668,10 @@ func NewGetDeploymentZoneBySlugRequest(server string, deploymentZoneSlug string)
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "deploymentZoneSlug", deploymentZoneSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: deploymentZoneSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44478,6 +44717,10 @@ func NewUpdateDeploymentZoneRequestWithBody(server string, deploymentZoneSlug st
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "deploymentZoneSlug", deploymentZoneSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: deploymentZoneSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44622,6 +44865,10 @@ func NewDeleteEntitlementGroupRequest(server string, entitlementGroupSlug string
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -44654,6 +44901,10 @@ func NewGetEntitlementGroupRequest(server string, entitlementGroupSlug string) (
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entitlementGroupSlug", entitlementGroupSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44699,6 +44950,10 @@ func NewUpdateEntitlementGroupRequestWithBody(server string, entitlementGroupSlu
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entitlementGroupSlug", entitlementGroupSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44748,6 +45003,10 @@ func NewAddEntitlementToGroupRequestWithBody(server string, entitlementGroupSlug
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -44784,11 +45043,19 @@ func NewRemoveEntitlementFromGroupRequest(server string, entitlementGroupSlug st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44823,6 +45090,10 @@ func NewGetEntitlementGroupUsageRequest(server string, entitlementGroupSlug stri
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entitlementGroupSlug", entitlementGroupSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementGroupSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -44988,6 +45259,10 @@ func NewDeleteEntitlementRequest(server string, entitlementSlug string) (*http.R
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -45020,6 +45295,10 @@ func NewGetEntitlementRequest(server string, entitlementSlug string) (*http.Requ
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45065,6 +45344,10 @@ func NewUpdateEntitlementRequestWithBody(server string, entitlementSlug string, 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45316,6 +45599,10 @@ func NewDeleteFeatureFlagRequest(server string, featureFlagSlug string) (*http.R
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: featureFlagSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -45348,6 +45635,10 @@ func NewGetFeatureFlagRequest(server string, featureFlagSlug string) (*http.Requ
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureFlagSlug", featureFlagSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: featureFlagSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45393,6 +45684,10 @@ func NewUpdateFeatureFlagRequestWithBody(server string, featureFlagSlug string, 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "featureFlagSlug", featureFlagSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: featureFlagSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45537,6 +45832,10 @@ func NewDeleteInstanceRequest(server string, instanceSlug string) (*http.Request
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -45569,6 +45868,10 @@ func NewGetInstanceRequest(server string, instanceSlug string) (*http.Request, e
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45614,6 +45917,10 @@ func NewPatchInstanceRequestWithBody(server string, instanceSlug string, content
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45663,6 +45970,10 @@ func NewUpdateInstanceRequestWithBody(server string, instanceSlug string, conten
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -45697,6 +46008,10 @@ func NewListInstanceAddonsRequest(server string, instanceSlug string, params *Li
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45771,6 +46086,10 @@ func NewAttachInstanceAddonRequestWithBody(server string, instanceSlug string, c
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -45807,11 +46126,19 @@ func NewDetachInstanceAddonRequest(server string, instanceSlug string, addonSlug
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45859,11 +46186,19 @@ func NewSetInstanceAddonQuantityRequestWithBody(server string, instanceSlug stri
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -45900,6 +46235,10 @@ func NewGetAuditTrailsRequest(server string, instanceSlug string, params *GetAud
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46011,6 +46350,10 @@ func NewGetInstanceBillingRequest(server string, instanceSlug string) (*http.Req
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46054,6 +46397,10 @@ func NewUpdateInstanceBillingRequestWithBody(server string, instanceSlug string,
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46103,6 +46450,10 @@ func NewSubscribeInstanceRequestWithBody(server string, instanceSlug string, con
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46150,6 +46501,10 @@ func NewCancelSubscriptionRequestWithBody(server string, instanceSlug string, co
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46186,6 +46541,10 @@ func NewReactivateSubscriptionRequest(server string, instanceSlug string) (*http
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46218,6 +46577,10 @@ func NewCancelPlanChangeRequest(server string, instanceSlug string) (*http.Reque
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46265,6 +46628,10 @@ func NewSchedulePlanChangeRequestWithBody(server string, instanceSlug string, co
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46301,6 +46668,10 @@ func NewGetUpcomingInvoiceRequest(server string, instanceSlug string) (*http.Req
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46333,6 +46704,10 @@ func NewListEntitlementExceptionsRequest(server string, instanceSlug string, par
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46407,6 +46782,10 @@ func NewCreateEntitlementExceptionRequestWithBody(server string, instanceSlug st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46443,11 +46822,19 @@ func NewRevokeEntitlementExceptionRequest(server string, instanceSlug string, ex
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "exceptionId", exceptionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: exceptionId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46484,6 +46871,10 @@ func NewGetEntitlementsUsageMetricsRequest(server string, instanceSlug string) (
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -46518,11 +46909,19 @@ func NewListEntitlementResourcesRequest(server string, instanceSlug string, enti
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46598,6 +46997,10 @@ func NewDeleteEntitlementResourceRequest(server string, instanceSlug string, ent
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
@@ -46605,11 +47008,19 @@ func NewDeleteEntitlementResourceRequest(server string, instanceSlug string, ent
 		return nil, err
 	}
 
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
+	}
+
 	var pathParam2 string
 
 	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam2 == "." || pathParam2 == ".." {
+		return nil, fmt.Errorf("%w: resourceKey is %q", ErrDotSegment, pathParam2)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46646,6 +47057,10 @@ func NewGetEntitlementResourceUsageMetricsRequest(server string, instanceSlug st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
@@ -46653,11 +47068,19 @@ func NewGetEntitlementResourceUsageMetricsRequest(server string, instanceSlug st
 		return nil, err
 	}
 
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
+	}
+
 	var pathParam2 string
 
 	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam2 == "." || pathParam2 == ".." {
+		return nil, fmt.Errorf("%w: resourceKey is %q", ErrDotSegment, pathParam2)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46705,6 +47128,10 @@ func NewReportEntitlementResourceUsageMetricRequestWithBody(server string, insta
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
@@ -46712,11 +47139,19 @@ func NewReportEntitlementResourceUsageMetricRequestWithBody(server string, insta
 		return nil, err
 	}
 
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
+	}
+
 	var pathParam2 string
 
 	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam2 == "." || pathParam2 == ".." {
+		return nil, fmt.Errorf("%w: resourceKey is %q", ErrDotSegment, pathParam2)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46770,11 +47205,19 @@ func NewGetEntitlementUsageMetricsRequest(server string, instanceSlug string, en
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46822,11 +47265,19 @@ func NewReportEntitlementUsageMetricRequestWithBody(server string, instanceSlug 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -46880,11 +47331,19 @@ func NewListAiInferencesRequest(server string, instanceSlug string, entitlementS
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47067,6 +47526,10 @@ func NewRefundAiInferenceRequestWithBody(server string, instanceSlug string, ent
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
@@ -47074,11 +47537,19 @@ func NewRefundAiInferenceRequestWithBody(server string, instanceSlug string, ent
 		return nil, err
 	}
 
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
+	}
+
 	var pathParam2 string
 
 	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "transactionId", transactionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam2 == "." || pathParam2 == ".." {
+		return nil, fmt.Errorf("%w: transactionId is %q", ErrDotSegment, pathParam2)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47132,11 +47603,19 @@ func NewListUsageReportsRequest(server string, instanceSlug string, entitlementS
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47260,11 +47739,19 @@ func NewExportUsageReportsRequest(server string, instanceSlug string, entitlemen
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47364,11 +47851,19 @@ func NewListAiReservationsRequest(server string, instanceSlug string, entitlemen
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47405,11 +47900,19 @@ func NewDeleteInstanceIntegrationRequest(server string, instanceSlug string, int
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47446,11 +47949,19 @@ func NewGetInstanceIntegrationRequest(server string, instanceSlug string, integr
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47498,11 +48009,19 @@ func NewCreateInstanceIntegrationRequestWithBody(server string, instanceSlug str
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47552,11 +48071,19 @@ func NewUpdateInstanceIntegrationRequestWithBody(server string, instanceSlug str
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "integrationName", integrationName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: integrationName is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47593,6 +48120,10 @@ func NewListInstanceInvoicesRequest(server string, instanceSlug string, params *
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47812,6 +48343,10 @@ func NewListInstanceVouchersRequest(server string, instanceSlug string, params *
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -47884,6 +48419,10 @@ func NewRedeemVoucherRequestWithBody(server string, instanceSlug string, content
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -47931,11 +48470,19 @@ func NewRevokeInstanceVoucherRequestWithBody(server string, instanceSlug string,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: instanceSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "instanceVoucherId", instanceVoucherId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: instanceVoucherId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -47974,11 +48521,19 @@ func NewGetCustomerIntegrationByExternalIdRequest(server string, adapter string,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: adapter is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "externalId", externalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: externalId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48026,11 +48581,19 @@ func NewUpsertCustomerIntegrationByExternalIdRequestWithBody(server string, adap
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: adapter is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "externalId", externalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: externalId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48069,11 +48632,19 @@ func NewGetInstanceIntegrationByExternalIdRequest(server string, adapter string,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: adapter is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "externalId", externalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: externalId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48121,11 +48692,19 @@ func NewUpsertInstanceIntegrationByExternalIdRequestWithBody(server string, adap
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: adapter is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "externalId", externalId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: externalId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48632,6 +49211,10 @@ func NewGetInvoiceRequest(server string, invoiceId string) (*http.Request, error
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -48666,11 +49249,19 @@ func NewListInvoiceLineReportsRequest(server string, invoiceId string, lineId st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "lineId", lineId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: lineId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48769,6 +49360,10 @@ func NewMarkInvoicePaidRequestWithBody(server string, invoiceId string, contentT
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -48803,6 +49398,10 @@ func NewRecomposeInvoiceRequest(server string, invoiceId string) (*http.Request,
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invoiceId", invoiceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48850,6 +49449,10 @@ func NewReleaseInvoiceHoldRequestWithBody(server string, invoiceId string, conte
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -48886,6 +49489,10 @@ func NewRetryInvoicePushRequest(server string, invoiceId string) (*http.Request,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -48918,6 +49525,10 @@ func NewSyncInvoiceRequest(server string, invoiceId string) (*http.Request, erro
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invoiceId", invoiceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -48965,6 +49576,10 @@ func NewVoidInvoiceRequestWithBody(server string, invoiceId string, contentType 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49010,6 +49625,10 @@ func NewWriteOffInvoiceRequestWithBody(server string, invoiceId string, contentT
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "invoiceId", invoiceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: invoiceId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49114,6 +49733,10 @@ func NewGetLicenseFamilyRequest(server string, familySlug string, params *GetLic
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49196,6 +49819,10 @@ func NewUpdateLicenseFamilyRequestWithBody(server string, familySlug string, con
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "familySlug", familySlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: familySlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49340,6 +49967,10 @@ func NewDeleteLicenseRequest(server string, licenseSlug string) (*http.Request, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49372,6 +50003,10 @@ func NewGetLicenseRequest(server string, licenseSlug string) (*http.Request, err
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49419,6 +50054,10 @@ func NewUpdateLicenseRequestWithBody(server string, licenseSlug string, contentT
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49455,6 +50094,10 @@ func NewArchiveLicenseRequest(server string, licenseSlug string) (*http.Request,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49487,6 +50130,10 @@ func NewListConversionRulesRequest(server string, licenseSlug string, params *Li
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49585,6 +50232,10 @@ func NewCreateConversionRuleRequestWithBody(server string, licenseSlug string, c
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49621,11 +50272,19 @@ func NewArchiveConversionRuleRequest(server string, licenseSlug string, ruleId s
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "ruleId", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: ruleId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49662,11 +50321,19 @@ func NewGetConversionRuleRequest(server string, licenseSlug string, ruleId strin
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "ruleId", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: ruleId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49714,11 +50381,19 @@ func NewUpdateConversionRuleRequestWithBody(server string, licenseSlug string, r
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "ruleId", ruleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: ruleId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49755,6 +50430,10 @@ func NewGetLicenseEntitlementNotesRequest(server string, licenseSlug string) (*h
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49802,6 +50481,10 @@ func NewUpdateLicenseEntitlementNotesRequestWithBody(server string, licenseSlug 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49836,6 +50519,10 @@ func NewGetLicenseEntitlementsRequest(server string, licenseSlug string, params 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49922,6 +50609,10 @@ func NewAssociateEntitlementWithLicenseRequestWithBody(server string, licenseSlu
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -49958,11 +50649,19 @@ func NewDeleteLicenseEntitlementRequest(server string, licenseSlug string, entit
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -49999,11 +50698,19 @@ func NewGetLicenseEntitlementRequest(server string, licenseSlug string, entitlem
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50051,11 +50758,19 @@ func NewUpdateLicenseEntitlementRequestWithBody(server string, licenseSlug strin
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: entitlementSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50105,6 +50820,10 @@ func NewPreviewLicenseInvoiceRequestWithBody(server string, licenseSlug string, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50139,6 +50858,10 @@ func NewListLicensePricesRequest(server string, licenseSlug string, params *List
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50225,6 +50948,10 @@ func NewCreateLicensePriceRequestWithBody(server string, licenseSlug string, con
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50261,11 +50988,19 @@ func NewGetLicensePriceRequest(server string, licenseSlug string, priceId string
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "priceId", priceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: priceId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50313,11 +51048,19 @@ func NewUpdateLicensePriceRequestWithBody(server string, licenseSlug string, pri
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "priceId", priceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: priceId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50356,11 +51099,19 @@ func NewDeprecateLicensePriceRequest(server string, licenseSlug string, priceId 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "priceId", priceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: priceId is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50397,6 +51148,10 @@ func NewPublishLicenseRequest(server string, licenseSlug string) (*http.Request,
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50429,6 +51184,10 @@ func NewUnarchiveLicenseRequest(server string, licenseSlug string) (*http.Reques
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: licenseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50669,6 +51428,10 @@ func NewUpdateMetadataFieldRequestWithBody(server string, id string, contentType
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50703,6 +51466,10 @@ func NewArchiveMetadataFieldRequest(server string, id string) (*http.Request, er
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50750,6 +51517,10 @@ func NewDryRunMetadataFieldRequestWithBody(server string, id string, contentType
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50784,6 +51555,10 @@ func NewUnarchiveMetadataFieldRequest(server string, id string) (*http.Request, 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -50962,6 +51737,10 @@ func NewDeleteModelRequest(server string, modelSlug string) (*http.Request, erro
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: modelSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -50994,6 +51773,10 @@ func NewGetModelRequest(server string, modelSlug string) (*http.Request, error) 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "modelSlug", modelSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: modelSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51039,6 +51822,10 @@ func NewUpdateModelRequestWithBody(server string, modelSlug string, contentType 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "modelSlug", modelSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: modelSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51141,6 +51928,10 @@ func NewEvaluateFlagRequestWithBody(server string, key string, contentType strin
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "key", key, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: key is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51312,6 +52103,10 @@ func NewGetCheckoutSessionRequest(server string, sessionId string) (*http.Reques
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -51344,6 +52139,10 @@ func NewConfirmCheckoutSessionRequest(server string, sessionId string) (*http.Re
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51389,6 +52188,10 @@ func NewSetSessionAddonQuantityRequestWithBody(server string, addonSlug string, 
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "addonSlug", addonSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: addonSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51505,6 +52308,10 @@ func NewCompleteSessionPaymentMethodSessionRequest(server string, sessionId stri
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "sessionId", sessionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: sessionId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -51950,6 +52757,10 @@ func NewUpdatePublishableKeyRequestWithBody(server string, keyId string, content
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: keyId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -51984,6 +52795,10 @@ func NewRevokePublishableKeyRequest(server string, keyId string) (*http.Request,
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "keyId", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: keyId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -52126,6 +52941,10 @@ func NewDeleteReleaseRequest(server string, releaseSlug string) (*http.Request, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: releaseSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -52158,6 +52977,10 @@ func NewGetReleaseBySlugRequest(server string, releaseSlug string) (*http.Reques
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "releaseSlug", releaseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: releaseSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -52261,6 +53084,10 @@ func NewDeleteRoleRequest(server string, slug string) (*http.Request, error) {
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: slug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -52304,6 +53131,10 @@ func NewUpdateRoleRequestWithBody(server string, slug string, contentType string
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: slug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -52448,6 +53279,10 @@ func NewDeleteServiceAccountRequest(server string, serviceAccountSlug string) (*
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -52480,6 +53315,10 @@ func NewGetServiceAccountRequest(server string, serviceAccountSlug string) (*htt
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "serviceAccountSlug", serviceAccountSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -52527,6 +53366,10 @@ func NewUpdateServiceAccountRequestWithBody(server string, serviceAccountSlug st
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -52561,6 +53404,10 @@ func NewGetServiceAccountTokensRequest(server string, serviceAccountSlug string,
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "serviceAccountSlug", serviceAccountSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -52647,6 +53494,10 @@ func NewCreateServiceAccountTokenRequestWithBody(server string, serviceAccountSl
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -52683,11 +53534,19 @@ func NewDeleteServiceAccountTokenRequest(server string, serviceAccountSlug strin
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: serviceAccountSlug is %q", ErrDotSegment, pathParam0)
+	}
+
 	var pathParam1 string
 
 	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "tokenSlug", tokenSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "text"})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam1 == "." || pathParam1 == ".." {
+		return nil, fmt.Errorf("%w: tokenSlug is %q", ErrDotSegment, pathParam1)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -53102,6 +53961,10 @@ func NewGetUserRequest(server string, id openapi_types.UUID) (*http.Request, err
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53145,6 +54008,10 @@ func NewUpdateUserRequestWithBody(server string, id openapi_types.UUID, contentT
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -53194,6 +54061,10 @@ func NewSetUserAssignmentsRequestWithBody(server string, id openapi_types.UUID, 
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53241,6 +54112,10 @@ func NewPutUserAuthorizationRequestWithBody(server string, id openapi_types.UUID
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53286,6 +54161,10 @@ func NewSetUserEnabledRequestWithBody(server string, id openapi_types.UUID, cont
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: id is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -53743,6 +54622,10 @@ func NewDeleteVoucherRequest(server string, voucherId string) (*http.Request, er
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53775,6 +54658,10 @@ func NewGetVoucherRequest(server string, voucherId string) (*http.Request, error
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "voucherId", voucherId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)
@@ -53822,6 +54709,10 @@ func NewUpdateVoucherRequestWithBody(server string, voucherId string, contentTyp
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53858,6 +54749,10 @@ func NewArchiveVoucherRequest(server string, voucherId string) (*http.Request, e
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53892,6 +54787,10 @@ func NewPublishVoucherRequest(server string, voucherId string) (*http.Request, e
 		return nil, err
 	}
 
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
+	}
+
 	serverURL, err := url.Parse(server)
 	if err != nil {
 		return nil, err
@@ -53924,6 +54823,10 @@ func NewListVoucherRedemptionsRequest(server string, voucherId string, params *L
 	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "voucherId", voucherId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
 	if err != nil {
 		return nil, err
+	}
+
+	if pathParam0 == "." || pathParam0 == ".." {
+		return nil, fmt.Errorf("%w: voucherId is %q", ErrDotSegment, pathParam0)
 	}
 
 	serverURL, err := url.Parse(server)

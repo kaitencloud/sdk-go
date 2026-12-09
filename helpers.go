@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/kaitencloud/sdk-go/internal/gen"
 	"github.com/kaitencloud/sdk-go/internal/genplatform"
 )
 
@@ -38,16 +39,24 @@ var ErrInvalidTransactionID = errors.New("invalid usage report transaction ID")
 // .InvalidResourceKey matches it too.
 var ErrInvalidResourceKey = errors.New("invalid resource key")
 
+// ErrDotSegment is returned, before any request, when a slug, key or other path
+// parameter is "." or "..". The request URL is resolved against the base URL,
+// which removes such a segment -- ".." with the segment before it -- so the
+// request would reach another operation: removing the add-on ".." from an
+// instance would delete the instance. A resource key is refused with
+// ErrInvalidResourceKey instead.
+var ErrDotSegment = gen.ErrDotSegment
+
 // The sentinels below are matched by errors.Is against the *Error of any
 // operation whose problem code they name, so a caller can branch on them
 // without comparing codes; errors.As still reaches the *Error and its Code.
 var (
 	// ErrEntitlementIsCombined matches a refusal of a combined entitlement
-	// (EntitlementUsageSourceCombined) where only an entitlement with a counter
-	// of its own is accepted: a usage report, the usage history and its export,
-	// a License or add-on grant, a price, a voucher boost, an exception. Its
-	// code is <Operation>.EntitlementIsCombined. Grant, price and limit its
-	// sources instead.
+	// (UsageSourceCombined) where only an entitlement with a counter of its own
+	// is accepted: a usage report, the usage history and its export, a License
+	// or add-on grant, a price, a voucher boost, an exception. Its code is
+	// <Operation>.EntitlementIsCombined. Grant, price and limit its sources
+	// instead.
 	ErrEntitlementIsCombined = errors.New("entitlement is combined")
 
 	// ErrNotPerResource matches the refusal of a resource operation on an

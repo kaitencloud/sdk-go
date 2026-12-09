@@ -265,7 +265,7 @@ func TestEntitlementReadsCarryWhereItsUsageComesFrom(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Get() error = %v", err)
 	}
-	if entitlement.UsageSource == nil || *entitlement.UsageSource != EntitlementUsageSourceCombined {
+	if entitlement.UsageSource == nil || *entitlement.UsageSource != UsageSourceCombined {
 		t.Errorf("UsageSource = %v, want COMBINED_USAGE", entitlement.UsageSource)
 	}
 	if entitlement.LimitScope == nil || *entitlement.LimitScope != EntitlementLimitScopeInstance {

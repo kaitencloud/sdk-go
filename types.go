@@ -96,23 +96,23 @@ const (
 // EntitlementType describes the value type of an entitlement.
 type EntitlementType = gen.EntitlementType
 
-// EntitlementUsageSource is where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement
-// comes from. Absent on a BOOLEAN or CONFIG entitlement, and immutable once created.
+// UsageSource is where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes
+// from, Entitlement.UsageSource. Absent on a BOOLEAN or CONFIG entitlement, and
+// immutable once created.
 //
-// The Core spec names this enum after Entitlement.usageSource; the generated package
-// calls it EntitlementUsageSourceKind, because EntitlementUsage.source already took
-// the default name there.
-type EntitlementUsageSource = gen.EntitlementUsageSourceKind
+// It is not the type of EntitlementUsage.Source, which says what grants an instance
+// the entitlement: its License, an add-on or an exception.
+type UsageSource = gen.UsageSource
 
 // Where an entitlement's usage comes from.
 const (
-	// EntitlementUsageSourceCalculated, the default: the vendor's code reports the
-	// usage, and Kaiten folds each report with the aggregation method.
-	EntitlementUsageSourceCalculated EntitlementUsageSource = gen.EntitlementUsageSourceKindCALCULATEDUSAGE
-	// EntitlementUsageSourceCombined, NUMBER only: the usage is the weighted sum of the
-	// usage of other entitlements, its Sources, computed when it is read. It is for
-	// display: a usage report on it is refused, and nothing is enforced on the sum.
-	EntitlementUsageSourceCombined EntitlementUsageSource = gen.EntitlementUsageSourceKindCOMBINEDUSAGE
+	// UsageSourceCalculated, the default: the vendor's code reports the usage, and
+	// Kaiten folds each report with the aggregation method.
+	UsageSourceCalculated UsageSource = gen.UsageSourceCALCULATEDUSAGE
+	// UsageSourceCombined, NUMBER only: the usage is the weighted sum of the usage of
+	// other entitlements, its Sources, computed when it is read. It is for display: a
+	// usage report on it is refused, and nothing is enforced on the sum.
+	UsageSourceCombined UsageSource = gen.UsageSourceCOMBINEDUSAGE
 )
 
 // EntitlementSource is one source of a combined entitlement: the entitlement it sums,

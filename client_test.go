@@ -5,6 +5,7 @@ package sdk
 
 import (
 	"context"
+	"errors"
 	"maps"
 	"net/http"
 	"reflect"
@@ -629,4 +630,55 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 	}
 	maps.Copy(wrappers, billingProblemCoverage())
 	assertProblemCoverage(t, given, wrappers)
+}
+
+// TestDotSegmentRefusedBeforeAnyRequest pins the check oapi-codegen.client.tmpl adds
+// to every generated request builder, and the one listTransport.resolve makes for the
+// hand-built list requests: a path parameter of "." or ".." would be resolved away,
+// and the request sent to another operation -- detaching the add-on ".." would delete
+// the instance. A regeneration without the template fails here.
+func TestDotSegmentRefusedBeforeAnyRequest(t *testing.T) {
+	t.Parallel()
+
+	calls := map[string]func(*Client, string) error{
+		"generated, last parameter": func(c *Client, slug string) error {
+			return c.Billing.InstanceAddons.Detach(t.Context(), "acme-prod", slug)
+		},
+		"generated, first parameter": func(c *Client, slug string) error {
+			return c.Billing.InstanceAddons.Detach(t.Context(), slug, "extra-seats")
+		},
+		"generated, with a body": func(c *Client, slug string) error {
+			_, err := c.Instances.ReportEntitlementUsage(t.Context(), "acme-prod", slug, UsageReportInput{Value: 1})
+			return err
+		},
+		"hand-built list": func(c *Client, slug string) error {
+			_, err := c.Licenses.ListEntitlements(t.Context(), slug)
+			return err
+		},
+	}
+
+	for name, call := range calls {
+		for _, slug := range []string{".", ".."} {
+			client, sent := givenClient(t, respondNoContent())
+			if err := call(client, slug); !errors.Is(err, ErrDotSegment) || sent.count() != 0 {
+				t.Errorf("%s(%q): error = %v, requests = %d, want ErrDotSegment before any request", name, slug, err, sent.count())
+			}
+		}
+
+		client, sent := givenClient(t, respondNoContent())
+		_ = call(client, "..x")
+		if sent.count() != 1 {
+			t.Errorf("%s(%q): requests = %d, want the request sent: only a whole segment is refused", name, "..x", sent.count())
+		}
+	}
+
+	// The Platform client's one free-text path parameter, guarded by hand: ".." would
+	// delete the organization.
+	for _, slug := range []string{".", ".."} {
+		platform, sent := givenPlatformClient(t, respondNoContent())
+		err := platform.Tokens.Revoke(t.Context(), "0b0b5c3e-8f7a-4c1e-9d2a-6f1e2d3c4b5a", slug)
+		if !errors.Is(err, ErrDotSegment) || sent.count() != 0 {
+			t.Errorf("PlatformTokens.Revoke(%q): error = %v, requests = %d, want ErrDotSegment before any request", slug, err, sent.count())
+		}
+	}
 }
