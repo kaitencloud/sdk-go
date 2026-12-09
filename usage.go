@@ -57,6 +57,10 @@ type UsageReportResult struct {
 // entitlementSlug for the instance identified by instanceSlug, and returns the
 // resulting usage with what Kaiten said about the report.
 //
+// With input.ResourceKey set, the report counts on that resource's counter of an
+// entitlement whose limit applies per resource, with the same body, key,
+// retries and errors, and the result's usage is the resource's.
+//
 // input.TransactionID travels in the Idempotency-Key header. Kaiten applies a
 // keyed report at most once, so a keyed report whose outcome is unknown -- a
 // transport error, or a 500, 502, 503 or 504 -- is sent again, three attempts in
@@ -70,7 +74,10 @@ type UsageReportResult struct {
 // A conflict wraps ErrThresholdExceeded (the limit refused the report) or
 // ErrTransactionIDReused (the key was already used for a different report),
 // neither ever retried, as well as the *Error. A malformed TransactionID is
-// refused before any request, with ErrInvalidTransactionID.
+// refused before any request, with ErrInvalidTransactionID, and a malformed
+// ResourceKey with ErrInvalidResourceKey. errors.Is also tells the 422s of
+// this release apart: ErrEntitlementIsCombined, ErrResourceKeyRequired,
+// ErrResourceKeyNotAllowed and ErrResourceLimitReached.
 func (s *Instances) ReportEntitlementUsage(ctx context.Context, instanceSlug, entitlementSlug string, input UsageReportInput) (UsageReportResult, error) {
 	var result UsageReportResult
 
@@ -87,9 +94,14 @@ func (s *Instances) ReportEntitlementUsage(ctx context.Context, instanceSlug, en
 	if key != "" && !transactionIDPattern.MatchString(key) {
 		return result, fmt.Errorf("%w: %q is not 1 to 128 characters of letters, digits, '.', '_', ':' and '-'", ErrInvalidTransactionID, key)
 	}
-	params := &gen.ReportEntitlementUsageMetricParams{}
+	if input.ResourceKey != "" {
+		if err := checkResourceKey(input.ResourceKey); err != nil {
+			return result, err
+		}
+	}
+	var idempotencyKey *string
 	if key != "" {
-		params.IdempotencyKey = &key
+		idempotencyKey = &key
 	}
 
 	for attempt := 1; ; attempt++ {
@@ -105,7 +117,12 @@ func (s *Instances) ReportEntitlementUsage(ctx context.Context, instanceSlug, en
 			return result, fmt.Errorf("encode usage report request: %w", err)
 		}
 
-		resp, err := s.client.raw.ReportEntitlementUsageMetricWithBodyWithResponse(ctx, instanceSlug, entitlementSlug, params, contentTypeJSON, body)
+		var answer usageReportAnswer
+		if input.ResourceKey == "" {
+			answer, err = s.postUsageReport(ctx, instanceSlug, entitlementSlug, idempotencyKey, body)
+		} else {
+			answer, err = s.postResourceUsageReport(ctx, instanceSlug, entitlementSlug, input.ResourceKey, idempotencyKey, body)
+		}
 		if err != nil {
 			if retryable && ctx.Err() == nil {
 				if waitErr := waitBeforeRetry(ctx, attempt); waitErr == nil {
@@ -115,32 +132,88 @@ func (s *Instances) ReportEntitlementUsage(ctx context.Context, instanceSlug, en
 			return result, fmt.Errorf("report entitlement usage: %w", err)
 		}
 
-		apiResp := newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503)
-		if resp.JSON200 != nil {
+		if answer.accepted != nil {
 			// EntitlementUsage is a subset of the answer: decode the body again
 			// rather than copy field by field.
-			if err := json.Unmarshal(resp.Body, &result.Usage); err != nil {
+			if err := json.Unmarshal(answer.api.Body, &result.Usage); err != nil {
 				return result, fmt.Errorf("decode usage report response: %w", err)
 			}
-			if id := resp.JSON200.TransactionId; id != nil {
+			if id := answer.accepted.TransactionId; id != nil {
 				result.TransactionID = *id
 				s.client.keysHonoured.Store(true)
 			}
-			if headers := resp.Headers200; headers != nil {
-				result.Replayed = stringValue(headers.IdempotentReplayed) == "true"
-				result.MetadataDropped = stringValue(headers.KaitenMetadataDropped) != ""
-			}
+			result.Replayed = answer.replayed
+			result.MetadataDropped = answer.metadataDropped
 			return result, nil
 		}
 
-		if retryable && retryableStatus(apiResp.StatusCode) {
+		if retryable && retryableStatus(answer.api.StatusCode) {
 			if waitErr := waitBeforeRetry(ctx, attempt); waitErr == nil {
 				continue
 			}
 		}
 
-		return result, usageReportError(apiResp)
+		return result, usageReportError(answer.api)
 	}
+}
+
+// usageReportAnswer is what one attempt of a report was answered, read the same
+// way whichever of the two routes it was sent to.
+type usageReportAnswer struct {
+	api apiResponse
+	// accepted is the 200's answer, nil for any other status.
+	accepted        *gen.ReportedEntitlementUsage
+	replayed        bool
+	metadataDropped bool
+}
+
+// postUsageReport sends one attempt of a report on the entitlement's own counter.
+func (s *Instances) postUsageReport(ctx context.Context, instanceSlug, entitlementSlug string, key *string, body io.Reader) (usageReportAnswer, error) {
+	params := &gen.ReportEntitlementUsageMetricParams{IdempotencyKey: key}
+	resp, err := s.client.raw.ReportEntitlementUsageMetricWithBodyWithResponse(ctx, instanceSlug, entitlementSlug, params, contentTypeJSON, body)
+	if err != nil {
+		return usageReportAnswer{}, err
+	}
+
+	answer := usageReportAnswer{
+		api:      newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503),
+		accepted: resp.JSON200,
+	}
+	if headers := resp.Headers200; headers != nil {
+		answer.replayed = stringValue(headers.IdempotentReplayed) == "true"
+		answer.metadataDropped = stringValue(headers.KaitenMetadataDropped) != ""
+	}
+	return answer, nil
+}
+
+// postResourceUsageReport sends one attempt of a report on one resource's counter.
+func (s *Instances) postResourceUsageReport(ctx context.Context, instanceSlug, entitlementSlug, resourceKey string, key *string, body io.Reader) (usageReportAnswer, error) {
+	params := &gen.ReportEntitlementResourceUsageMetricParams{IdempotencyKey: key}
+	resp, err := s.client.raw.ReportEntitlementResourceUsageMetricWithBodyWithResponse(ctx, instanceSlug, entitlementSlug, resourceKey, params, contentTypeJSON, body)
+	if err != nil {
+		return usageReportAnswer{}, err
+	}
+
+	answer := usageReportAnswer{
+		api:      newAPIResponse(resp, resp.Body, resp.ApplicationproblemJSON400, resp.ApplicationproblemJSON401, resp.ApplicationproblemJSON403, resp.ApplicationproblemJSON404, resp.ApplicationproblemJSON409, resp.ApplicationproblemJSON422, resp.ApplicationproblemJSON500, resp.ApplicationproblemJSON503),
+		accepted: resp.JSON200,
+	}
+	if headers := resp.Headers200; headers != nil {
+		answer.replayed = stringValue(headers.IdempotentReplayed) == "true"
+		answer.metadataDropped = stringValue(headers.KaitenMetadataDropped) != ""
+	}
+	return answer, nil
+}
+
+// checkResourceKey refuses, before any request, a resource key Kaiten would
+// refuse. "." and ".." match the pattern but never reach the API as a key: the
+// request URL is resolved, and a dot segment would land the request on another
+// path -- a report for ".." on the entitlement's own counter.
+func checkResourceKey(resourceKey string) error {
+	if !transactionIDPattern.MatchString(resourceKey) || resourceKey == "." || resourceKey == ".." {
+		return fmt.Errorf("%w: %q is not 1 to 128 characters of letters, digits, '.', '_', ':' and '-', or is '.' or '..'", ErrInvalidResourceKey, resourceKey)
+	}
+	return nil
 }
 
 // usageReportPayload is the report body. The key is not in it: it travels in
@@ -204,6 +277,10 @@ type UsageReportsOptions struct {
 	From, To *time.Time
 	// TransactionID selects the report sent with this key.
 	TransactionID string
+	// ResourceKey selects the reports of one resource, on an entitlement that
+	// counts per resource. A key that names no resource of the pair matches
+	// nothing. Each UsageReport says which resource it counted on.
+	ResourceKey string
 	// Limit caps how many reports are fetched; nil fetches every report in the
 	// range.
 	Limit *int32
@@ -215,7 +292,8 @@ const maxUsageReportsPage = 500
 // ListUsageReports returns the usage history of the entitlement identified by
 // entitlementSlug for the instance identified by instanceSlug: every report in
 // the range, in the order they were accepted, up to options.Limit. It follows
-// the API's pages itself.
+// the API's pages itself. A combined entitlement has no history of its own and
+// is refused with ErrEntitlementIsCombined: read its sources'.
 func (s *Instances) ListUsageReports(ctx context.Context, instanceSlug, entitlementSlug string, options *UsageReportsOptions) ([]UsageReport, error) {
 	params := gen.ListUsageReportsParams{}
 	var ceiling int
@@ -223,6 +301,9 @@ func (s *Instances) ListUsageReports(ctx context.Context, instanceSlug, entitlem
 		params.From, params.To = options.From, options.To
 		if options.TransactionID != "" {
 			params.TransactionId = &options.TransactionID
+		}
+		if options.ResourceKey != "" {
+			params.ResourceKey = &options.ResourceKey
 		}
 		if options.Limit != nil {
 			ceiling = int(*options.Limit)
@@ -271,6 +352,9 @@ type UsageExportOptions struct {
 	From, To *time.Time
 	// Format defaults to UsageExportCSV.
 	Format UsageExportFormat
+	// ResourceKey exports the reports of one resource only, as in
+	// UsageReportsOptions.
+	ResourceKey string
 }
 
 // OrganizationUsageExportOptions narrows ExportOrganizationUsageReports.
@@ -302,6 +386,7 @@ type UsageExport struct {
 
 // ExportUsageReports streams the usage history of the entitlement identified by
 // entitlementSlug for the instance identified by instanceSlug, as CSV or NDJSON.
+// A combined entitlement is refused with ErrEntitlementIsCombined.
 func (s *Instances) ExportUsageReports(ctx context.Context, instanceSlug, entitlementSlug string, options *UsageExportOptions) (*UsageExport, error) {
 	params := gen.ExportUsageReportsParams{}
 	if options != nil {
@@ -309,6 +394,9 @@ func (s *Instances) ExportUsageReports(ctx context.Context, instanceSlug, entitl
 		if options.Format != "" {
 			format := string(options.Format)
 			params.Format = &format
+		}
+		if options.ResourceKey != "" {
+			params.ResourceKey = &options.ResourceKey
 		}
 	}
 

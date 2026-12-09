@@ -88,7 +88,10 @@ func (s *Licenses) Update(ctx context.Context, licenseSlug string, input License
 //
 // Only a draft can be published. Any other state is a 409,
 // PublishLicense.NotADraft: an archived version goes back on sale through
-// Unarchive. An unknown slug is a 404, PublishLicense.NotFound.
+// Unarchive. An unknown slug is a 404, PublishLicense.NotFound. A draft with a
+// grant still marked to decide in the console's License matrix is a 409,
+// PublishLicense.CellsToDecide, which errors.Is matches with ErrCellsToDecide:
+// granting the entitlement with AssociateEntitlement clears its mark.
 func (s *Licenses) Publish(ctx context.Context, licenseSlug string) (License, error) {
 	resp, err := s.client.raw.PublishLicenseWithResponse(ctx, licenseSlug)
 	if err != nil {

@@ -4,6 +4,7 @@
 package sdk
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 	"testing"
@@ -72,5 +73,38 @@ func TestBillingCheckoutSessionsListWalksEveryPage(t *testing.T) {
 	}
 	if len(items) != 2 || sent.count() != 2 {
 		t.Errorf("items = %d, requests = %d, want 2 and 2", len(items), sent.count())
+	}
+}
+
+// TestBillingPublicGetCheckoutSessionReadsWhetherThePaymentMethodIsSaved: a session
+// still OPEN whose payment method is saved is being completed by Kaiten, and a page
+// must not start another checkout over it.
+func TestBillingPublicGetCheckoutSessionReadsWhetherThePaymentMethodIsSaved(t *testing.T) {
+	t.Parallel()
+
+	client, _ := givenClient(t, respondJSON(http.StatusOK, `{"sessionId":"ses_1","status":"OPEN","licenseSlug":"pro","priceId":"p","paymentMethodSaved":true}`), WithBearerToken("ksc_token"))
+	session, err := client.Billing.Public.GetCheckoutSession(t.Context(), "ses_1")
+	if err != nil {
+		t.Fatalf("GetCheckoutSession() error = %v", err)
+	}
+	if !session.PaymentMethodSaved {
+		t.Error("PaymentMethodSaved = false, want true")
+	}
+}
+
+// TestPublicMeterLeavesOutAHiddenEntitlement: the public catalogue no longer names an
+// entitlement that is not user facing, and the slug reads as nil rather than "".
+func TestPublicMeterLeavesOutAHiddenEntitlement(t *testing.T) {
+	t.Parallel()
+
+	var hidden, shown PublicMeter
+	if err := json.Unmarshal([]byte(`{"saleUnitFactor":"1000","saleUnitSingular":"pack","saleUnitPlural":"packs"}`), &hidden); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(`{"entitlementSlug":"tokens","saleUnitFactor":"1","saleUnitSingular":null,"saleUnitPlural":null}`), &shown); err != nil {
+		t.Fatal(err)
+	}
+	if hidden.EntitlementSlug != nil || stringValue(shown.EntitlementSlug) != "tokens" {
+		t.Errorf("EntitlementSlug = %v and %v, want nil and tokens", hidden.EntitlementSlug, shown.EntitlementSlug)
 	}
 }

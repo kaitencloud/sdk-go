@@ -122,7 +122,7 @@ func TestClientExposesOnlyTheReviewedPublicSurface(t *testing.T) {
 		},
 		"Instances": {
 			service: client.Instances,
-			methods: []string{"List", "Get", "Create", "Update", "UpdateStatus", "UpdateLifecycleStage", "PatchMetadata", "Delete", "ListAuditTrails", "ListEntitlementUsageMetrics", "GetEntitlementUsageMetric", "ReportEntitlementUsage", "ReportEntitlementUsageMetric", "ReportUsage", "ListUsageReports", "ExportUsageReports", "ExportOrganizationUsageReports"},
+			methods: []string{"List", "Get", "Create", "Update", "UpdateStatus", "UpdateLifecycleStage", "PatchMetadata", "Delete", "ListAuditTrails", "ListEntitlementUsageMetrics", "GetEntitlementUsageMetric", "ReportEntitlementUsage", "ReportEntitlementUsageMetric", "ReportUsage", "ListUsageReports", "ExportUsageReports", "ExportOrganizationUsageReports", "GetEntitlementResourceUsage", "ListEntitlementResourcesPage", "ListEntitlementResources", "DeleteEntitlementResource"},
 		},
 		"LicenseFamilies": {
 			service: client.LicenseFamilies,
@@ -421,11 +421,40 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 				return err
 			},
 		},
-		"Instances.ReportEntitlementUsage": {
+		// ReportEntitlementUsage sends each attempt through one of these two, the
+		// entitlement's own counter or one resource's.
+		"Instances.postUsageReport": {
 			response: gen.ReportEntitlementUsageMetricResponse{},
 			call: func(ctx context.Context, c *Client) error {
 				_, err := c.Instances.ReportEntitlementUsage(ctx, "acme-prod", "seats", UsageReportInput{Value: 1})
 				return err
+			},
+		},
+		"Instances.postResourceUsageReport": {
+			response: gen.ReportEntitlementResourceUsageMetricResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Instances.ReportEntitlementUsage(ctx, "acme-prod", "seats-per-workspace", UsageReportInput{Value: 1, ResourceKey: "workspace:42"})
+				return err
+			},
+		},
+		"Instances.GetEntitlementResourceUsage": {
+			response: gen.GetEntitlementResourceUsageMetricsResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Instances.GetEntitlementResourceUsage(ctx, "acme-prod", "seats-per-workspace", "workspace:42")
+				return err
+			},
+		},
+		"Instances.ListEntitlementResourcesPage": {
+			response: gen.ListEntitlementResourcesResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Instances.ListEntitlementResourcesPage(ctx, "acme-prod", "seats-per-workspace", nil)
+				return err
+			},
+		},
+		"Instances.DeleteEntitlementResource": {
+			response: gen.DeleteEntitlementResourceResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				return c.Instances.DeleteEntitlementResource(ctx, "acme-prod", "seats-per-workspace", "workspace:42")
 			},
 		},
 		"Instances.ListUsageReports": {

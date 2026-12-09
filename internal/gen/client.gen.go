@@ -2062,6 +2062,24 @@ func (e EntitlementAggregationMethod) Valid() bool {
 	}
 }
 
+// Defines values for EntitlementLimitScope.
+const (
+	EntitlementLimitScopeINSTANCE EntitlementLimitScope = "INSTANCE"
+	EntitlementLimitScopeRESOURCE EntitlementLimitScope = "RESOURCE"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementLimitScope enum.
+func (e EntitlementLimitScope) Valid() bool {
+	switch e {
+	case EntitlementLimitScopeINSTANCE:
+		return true
+	case EntitlementLimitScopeRESOURCE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EntitlementResetAnchor.
 const (
 	EntitlementResetAnchorBILLINGPERIOD EntitlementResetAnchor = "BILLING_PERIOD"
@@ -2134,6 +2152,24 @@ func (e EntitlementType) Valid() bool {
 	}
 }
 
+// Defines values for EntitlementUsageSourceKind.
+const (
+	EntitlementUsageSourceKindCALCULATEDUSAGE EntitlementUsageSourceKind = "CALCULATED_USAGE"
+	EntitlementUsageSourceKindCOMBINEDUSAGE   EntitlementUsageSourceKind = "COMBINED_USAGE"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementUsageSourceKind enum.
+func (e EntitlementUsageSourceKind) Valid() bool {
+	switch e {
+	case EntitlementUsageSourceKindCALCULATEDUSAGE:
+		return true
+	case EntitlementUsageSourceKindCOMBINEDUSAGE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EntitlementDeliveredAggregationMethod.
 const (
 	EntitlementDeliveredAggregationMethodAVERAGE EntitlementDeliveredAggregationMethod = "AVERAGE"
@@ -2158,6 +2194,24 @@ func (e EntitlementDeliveredAggregationMethod) Valid() bool {
 	case EntitlementDeliveredAggregationMethodMIN:
 		return true
 	case EntitlementDeliveredAggregationMethodSUM:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EntitlementDeliveredLimitScope.
+const (
+	EntitlementDeliveredLimitScopeINSTANCE EntitlementDeliveredLimitScope = "INSTANCE"
+	EntitlementDeliveredLimitScopeRESOURCE EntitlementDeliveredLimitScope = "RESOURCE"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementDeliveredLimitScope enum.
+func (e EntitlementDeliveredLimitScope) Valid() bool {
+	switch e {
+	case EntitlementDeliveredLimitScopeINSTANCE:
+		return true
+	case EntitlementDeliveredLimitScopeRESOURCE:
 		return true
 	default:
 		return false
@@ -2230,6 +2284,24 @@ func (e EntitlementDeliveredType) Valid() bool {
 	case EntitlementDeliveredTypeNUMBER:
 		return true
 	case EntitlementDeliveredTypeNUMBERAICREDIT:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for EntitlementDeliveredUsageSource.
+const (
+	EntitlementDeliveredUsageSourceCALCULATEDUSAGE EntitlementDeliveredUsageSource = "CALCULATED_USAGE"
+	EntitlementDeliveredUsageSourceCOMBINEDUSAGE   EntitlementDeliveredUsageSource = "COMBINED_USAGE"
+)
+
+// Valid indicates whether the value is a known member of the EntitlementDeliveredUsageSource enum.
+func (e EntitlementDeliveredUsageSource) Valid() bool {
+	switch e {
+	case EntitlementDeliveredUsageSourceCALCULATEDUSAGE:
+		return true
+	case EntitlementDeliveredUsageSourceCOMBINEDUSAGE:
 		return true
 	default:
 		return false
@@ -2962,6 +3034,24 @@ func (e InstanceEntitlementCapExceededDeliveredVia) Valid() bool {
 	case InstanceEntitlementCapExceededDeliveredViaCheckoutSession:
 		return true
 	case InstanceEntitlementCapExceededDeliveredViaCustomerSession:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InstanceEntitlementResourceDeletedDeliveredVia.
+const (
+	InstanceEntitlementResourceDeletedDeliveredViaCheckoutSession InstanceEntitlementResourceDeletedDeliveredVia = "checkout_session"
+	InstanceEntitlementResourceDeletedDeliveredViaCustomerSession InstanceEntitlementResourceDeletedDeliveredVia = "customer_session"
+)
+
+// Valid indicates whether the value is a known member of the InstanceEntitlementResourceDeletedDeliveredVia enum.
+func (e InstanceEntitlementResourceDeletedDeliveredVia) Valid() bool {
+	switch e {
+	case InstanceEntitlementResourceDeletedDeliveredViaCheckoutSession:
+		return true
+	case InstanceEntitlementResourceDeletedDeliveredViaCustomerSession:
 		return true
 	default:
 		return false
@@ -11419,6 +11509,36 @@ func (e OnInstanceEntitlementMaximumExceededJSONBodyType) Valid() bool {
 	}
 }
 
+// Defines values for OnInstanceEntitlementResourceDeletedJSONBodyName.
+const (
+	INSTANCEENTITLEMENTRESOURCEDELETED OnInstanceEntitlementResourceDeletedJSONBodyName = "INSTANCE_ENTITLEMENT_RESOURCE_DELETED"
+)
+
+// Valid indicates whether the value is a known member of the OnInstanceEntitlementResourceDeletedJSONBodyName enum.
+func (e OnInstanceEntitlementResourceDeletedJSONBodyName) Valid() bool {
+	switch e {
+	case INSTANCEENTITLEMENTRESOURCEDELETED:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for OnInstanceEntitlementResourceDeletedJSONBodyType.
+const (
+	ComKaitenInstanceEntitlementV1ResourceDeleted OnInstanceEntitlementResourceDeletedJSONBodyType = "com.kaiten.instance.entitlement.v1.resource_deleted"
+)
+
+// Valid indicates whether the value is a known member of the OnInstanceEntitlementResourceDeletedJSONBodyType enum.
+func (e OnInstanceEntitlementResourceDeletedJSONBodyType) Valid() bool {
+	switch e {
+	case ComKaitenInstanceEntitlementV1ResourceDeleted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OnInstanceEntitlementUsagePeriodRolledOverJSONBodyName.
 const (
 	INSTANCEENTITLEMENTUSAGEPERIODROLLEDOVER OnInstanceEntitlementUsagePeriodRolledOverJSONBodyName = "INSTANCE_ENTITLEMENT_USAGE_PERIOD_ROLLED_OVER"
@@ -14661,12 +14781,15 @@ type CheckoutSession struct {
 	ExpiresAt    time.Time `json:"expiresAt"`
 
 	// InstanceSlug Set by the completion
-	InstanceSlug          *string          `json:"instanceSlug"`
-	LicenseSlug           string           `json:"licenseSlug"`
-	Payment               *CheckoutPayment `json:"payment"`
-	PriceId               string           `json:"priceId"`
-	RequiresPaymentMethod bool             `json:"requiresPaymentMethod"`
-	SessionId             string           `json:"sessionId"`
+	InstanceSlug *string          `json:"instanceSlug"`
+	LicenseSlug  string           `json:"licenseSlug"`
+	Payment      *CheckoutPayment `json:"payment"`
+
+	// PaymentMethodSaved True once the buyer's payment method is saved with the provider. A session that is OPEN with this true is being completed by Kaiten and must not be replaced by another checkout.
+	PaymentMethodSaved    bool   `json:"paymentMethodSaved"`
+	PriceId               string `json:"priceId"`
+	RequiresPaymentMethod bool   `json:"requiresPaymentMethod"`
+	SessionId             string `json:"sessionId"`
 
 	// Status A session still OPEN after expiresAt reads ABANDONED
 	Status             CheckoutSessionStatus `json:"status"`
@@ -14830,6 +14953,29 @@ type ClosedInvoiceKind string
 
 // ClosedInvoiceStatus defines model for ClosedInvoice.Status.
 type ClosedInvoiceStatus string
+
+// CombinedSourceUsage defines model for CombinedSourceUsage.
+type CombinedSourceUsage struct {
+	// EntitlementSlug Slug of the source entitlement
+	//
+	// Examples: firecrawl-credits
+	EntitlementSlug string `json:"entitlementSlug"`
+
+	// Limit The source's own effective limit, before its weight; -1 means unlimited
+	//
+	// Examples: 1000
+	Limit float64 `json:"limit"`
+
+	// Usage The source's own usage in the current window, before its weight
+	//
+	// Examples: 300
+	Usage float64 `json:"usage"`
+
+	// Weight The rate one unit of the source is worth in the combined entitlement
+	//
+	// Examples: 0.4
+	Weight string `json:"weight"`
+}
 
 // Command defines model for Command.
 type Command struct {
@@ -16127,7 +16273,7 @@ type DueToday struct {
 
 // Entitlement defines model for Entitlement.
 type Entitlement struct {
-	// AggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM.
+	// AggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM; a COMBINED_USAGE entitlement is always SUM.
 	//
 	// Examples: SUM
 	AggregationMethod *EntitlementAggregationMethod `json:"aggregationMethod,omitempty"`
@@ -16163,17 +16309,22 @@ type Entitlement struct {
 	// Examples: 123e4567-e89b-12d3-a456-426614174000
 	Id *string `json:"id,omitempty"`
 
+	// LimitScope What the limit applies to (NUMBER only; absent for BOOLEAN and CONFIG). INSTANCE (the default): one counter per instance, measured against the limit. RESOURCE: one counter per resource of the instance, each measured against the same limit -- usage is then reported, read and deleted per resource under /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources, and the entitlement's own usage reads as its highest counter. A NUMBER_AI_CREDIT pool and a COMBINED_USAGE entitlement are always INSTANCE, a RESOURCE entitlement cannot be a source of a combined one, and a metered or overage price cannot meter a RESOURCE entitlement. Immutable once created -- a full-replace PUT may omit it or echo back the stored value.
+	//
+	// Examples: RESOURCE
+	LimitScope *EntitlementLimitScope `json:"limitScope,omitempty"`
+
 	// Name Name of the entitlement
 	//
 	// Examples: Basic Plan
 	Name string `json:"name"`
 
-	// ResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set.
+	// ResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 	//
 	// Examples: CALENDAR
 	ResetAnchor *EntitlementResetAnchor `json:"resetAnchor,omitempty"`
 
-	// ResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value.
+	// ResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 	//
 	// Examples: MONTH
 	ResetPeriod *EntitlementResetPeriod `json:"resetPeriod,omitempty"`
@@ -16198,6 +16349,9 @@ type Entitlement struct {
 	// Examples: basic-plan
 	Slug *string `json:"slug,omitempty"`
 
+	// Sources The entitlements a COMBINED_USAGE entitlement sums, each with its weight: at least two, each named once; refused on a CALCULATED_USAGE entitlement. A source is a NUMBER or NUMBER_AI_CREDIT entitlement of the organization that is not itself combined and does not count per resource (limitScope INSTANCE: a combined entitlement sums counters that apply to the whole instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as the other sources, lifetime included; the combined entitlement takes that window, so leave out its resetPeriod and resetAnchor, or send the window the sources share: any other value is refused with a 422, the stored window included when the sources move to another. A PUT replaces the sources as a whole. Changing the sources or a weight re-values the present for every instance, the current window included.
+	Sources *[]EntitlementSource `json:"sources,omitempty"`
+
 	// Type Type of the entitlement
 	//
 	// Examples: NUMBER
@@ -16218,7 +16372,12 @@ type Entitlement struct {
 	// Examples: 2023-10-02T12:00:00Z
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 
-	// UserFacing Whether this entitlement is displayed in customer-facing components (e.g. plan and pricing pages). Defaults to false.
+	// UsageSource Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
+	//
+	// Examples: CALCULATED_USAGE
+	UsageSource *EntitlementUsageSourceKind `json:"usageSource,omitempty"`
+
+	// UserFacing Whether this entitlement is displayed in customer-facing components: the public catalogue (plan and pricing pages) and the customer portal, which lists only the user-facing entitlements of an instance. Defaults to false.
 	//
 	// Examples: true
 	UserFacing *bool `json:"userFacing,omitempty"`
@@ -16229,17 +16388,22 @@ type Entitlement struct {
 	WarningThresholdPercent *int32 `json:"warningThresholdPercent,omitempty"`
 }
 
-// EntitlementAggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM.
+// EntitlementAggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM; a COMBINED_USAGE entitlement is always SUM.
 //
 // Examples: SUM
 type EntitlementAggregationMethod string
 
-// EntitlementResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set.
+// EntitlementLimitScope What the limit applies to (NUMBER only; absent for BOOLEAN and CONFIG). INSTANCE (the default): one counter per instance, measured against the limit. RESOURCE: one counter per resource of the instance, each measured against the same limit -- usage is then reported, read and deleted per resource under /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources, and the entitlement's own usage reads as its highest counter. A NUMBER_AI_CREDIT pool and a COMBINED_USAGE entitlement are always INSTANCE, a RESOURCE entitlement cannot be a source of a combined one, and a metered or overage price cannot meter a RESOURCE entitlement. Immutable once created -- a full-replace PUT may omit it or echo back the stored value.
+//
+// Examples: RESOURCE
+type EntitlementLimitScope string
+
+// EntitlementResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 //
 // Examples: CALENDAR
 type EntitlementResetAnchor string
 
-// EntitlementResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value.
+// EntitlementResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 //
 // Examples: MONTH
 type EntitlementResetPeriod string
@@ -16249,9 +16413,14 @@ type EntitlementResetPeriod string
 // Examples: NUMBER
 type EntitlementType string
 
+// EntitlementUsageSourceKind Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
+//
+// Examples: CALCULATED_USAGE
+type EntitlementUsageSourceKind string
+
 // EntitlementDelivered defines model for EntitlementDelivered.
 type EntitlementDelivered struct {
-	// AggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM.
+	// AggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM; a COMBINED_USAGE entitlement is always SUM.
 	//
 	// Examples: SUM
 	AggregationMethod *EntitlementDeliveredAggregationMethod `json:"aggregationMethod,omitempty"`
@@ -16293,17 +16462,22 @@ type EntitlementDelivered struct {
 	// Examples: 123e4567-e89b-12d3-a456-426614174000
 	Id *string `json:"id,omitempty"`
 
+	// LimitScope What the limit applies to (NUMBER only; absent for BOOLEAN and CONFIG). INSTANCE (the default): one counter per instance, measured against the limit. RESOURCE: one counter per resource of the instance, each measured against the same limit -- usage is then reported, read and deleted per resource under /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources, and the entitlement's own usage reads as its highest counter. A NUMBER_AI_CREDIT pool and a COMBINED_USAGE entitlement are always INSTANCE, a RESOURCE entitlement cannot be a source of a combined one, and a metered or overage price cannot meter a RESOURCE entitlement. Immutable once created -- a full-replace PUT may omit it or echo back the stored value.
+	//
+	// Examples: RESOURCE
+	LimitScope *EntitlementDeliveredLimitScope `json:"limitScope,omitempty"`
+
 	// Name Name of the entitlement
 	//
 	// Examples: Basic Plan
 	Name string `json:"name"`
 
-	// ResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set.
+	// ResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 	//
 	// Examples: CALENDAR
 	ResetAnchor *EntitlementDeliveredResetAnchor `json:"resetAnchor,omitempty"`
 
-	// ResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value.
+	// ResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 	//
 	// Examples: MONTH
 	ResetPeriod *EntitlementDeliveredResetPeriod `json:"resetPeriod,omitempty"`
@@ -16328,6 +16502,9 @@ type EntitlementDelivered struct {
 	// Examples: basic-plan
 	Slug *string `json:"slug,omitempty"`
 
+	// Sources The entitlements a COMBINED_USAGE entitlement sums, each with its weight: at least two, each named once; refused on a CALCULATED_USAGE entitlement. A source is a NUMBER or NUMBER_AI_CREDIT entitlement of the organization that is not itself combined and does not count per resource (limitScope INSTANCE: a combined entitlement sums counters that apply to the whole instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as the other sources, lifetime included; the combined entitlement takes that window, so leave out its resetPeriod and resetAnchor, or send the window the sources share: any other value is refused with a 422, the stored window included when the sources move to another. A PUT replaces the sources as a whole. Changing the sources or a weight re-values the present for every instance, the current window included.
+	Sources *[]EntitlementSource `json:"sources,omitempty"`
+
 	// Type Type of the entitlement
 	//
 	// Examples: NUMBER
@@ -16348,7 +16525,12 @@ type EntitlementDelivered struct {
 	// Examples: 2023-10-02T12:00:00Z
 	UpdatedAt *time.Time `json:"updatedAt,omitempty"`
 
-	// UserFacing Whether this entitlement is displayed in customer-facing components (e.g. plan and pricing pages). Defaults to false.
+	// UsageSource Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
+	//
+	// Examples: CALCULATED_USAGE
+	UsageSource *EntitlementDeliveredUsageSource `json:"usageSource,omitempty"`
+
+	// UserFacing Whether this entitlement is displayed in customer-facing components: the public catalogue (plan and pricing pages) and the customer portal, which lists only the user-facing entitlements of an instance. Defaults to false.
 	//
 	// Examples: true
 	UserFacing *bool `json:"userFacing,omitempty"`
@@ -16362,17 +16544,22 @@ type EntitlementDelivered struct {
 	WarningThresholdPercent *int32 `json:"warningThresholdPercent,omitempty"`
 }
 
-// EntitlementDeliveredAggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM.
+// EntitlementDeliveredAggregationMethod Method used to fold each reported usage value into the stored total (NUMBER only). Defaults to SUM; a COMBINED_USAGE entitlement is always SUM.
 //
 // Examples: SUM
 type EntitlementDeliveredAggregationMethod string
 
-// EntitlementDeliveredResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set.
+// EntitlementDeliveredLimitScope What the limit applies to (NUMBER only; absent for BOOLEAN and CONFIG). INSTANCE (the default): one counter per instance, measured against the limit. RESOURCE: one counter per resource of the instance, each measured against the same limit -- usage is then reported, read and deleted per resource under /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources, and the entitlement's own usage reads as its highest counter. A NUMBER_AI_CREDIT pool and a COMBINED_USAGE entitlement are always INSTANCE, a RESOURCE entitlement cannot be a source of a combined one, and a metered or overage price cannot meter a RESOURCE entitlement. Immutable once created -- a full-replace PUT may omit it or echo back the stored value.
+//
+// Examples: RESOURCE
+type EntitlementDeliveredLimitScope string
+
+// EntitlementDeliveredResetAnchor Phase of the periodic usage window: CALENDAR (UTC calendar-aligned), LICENSE_START (phased off the instance's license start date) or BILLING_PERIOD (phased off the instance's live subscription's billing anchor, LICENSE_START without one; with resetPeriod MONTH or YEAR only). Required exactly when resetPeriod is set; defaults to CALENDAR when omitted. Immutable once set. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 //
 // Examples: CALENDAR
 type EntitlementDeliveredResetAnchor string
 
-// EntitlementDeliveredResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value.
+// EntitlementDeliveredResetPeriod Cadence at which usage automatically resets for this NUMBER entitlement. NULL means a lifetime counter (default). Immutable once set -- a full-replace PUT must echo back the stored value. A COMBINED_USAGE entitlement takes it from its sources instead: see sources.
 //
 // Examples: MONTH
 type EntitlementDeliveredResetPeriod string
@@ -16381,6 +16568,11 @@ type EntitlementDeliveredResetPeriod string
 //
 // Examples: NUMBER
 type EntitlementDeliveredType string
+
+// EntitlementDeliveredUsageSource Where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes from; absent for BOOLEAN and CONFIG. CALCULATED_USAGE (the default): your code reports it, and Kaiten folds each report with aggregationMethod. COMBINED_USAGE (NUMBER only): the weighted sum of the usage of other entitlements, its sources, computed when it is read, for display only: a usage report on it is refused and nothing is enforced on the sum. Immutable once created.
+//
+// Examples: CALCULATED_USAGE
+type EntitlementDeliveredUsageSource string
 
 // EntitlementDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 type EntitlementDeliveredVia string
@@ -16528,6 +16720,7 @@ type EntitlementGroupUsage struct {
 
 	// LicenseValue License limit value, discriminated by the 'type' field. Null when the license grants no value.
 	LicenseValue *EntitlementGroupUsage_LicenseValue `json:"licenseValue,omitempty"`
+	Resources    *UsageResources                     `json:"resources,omitempty"`
 
 	// UsageValue Current usage value, discriminated by the 'type' field. Null when nothing has been reported yet.
 	UsageValue *EntitlementGroupUsage_UsageValue `json:"usageValue,omitempty"`
@@ -16541,6 +16734,38 @@ type EntitlementGroupUsage_LicenseValue struct {
 // EntitlementGroupUsage_UsageValue Current usage value, discriminated by the 'type' field. Null when nothing has been reported yet.
 type EntitlementGroupUsage_UsageValue struct {
 	union json.RawMessage
+}
+
+// EntitlementResource defines model for EntitlementResource.
+type EntitlementResource struct {
+	// CurrentPeriodEnd End of the current usage window (exclusive). Absent for a lifetime entitlement (no configured reset period).
+	//
+	// Examples: 2026-04-01T00:00:00Z
+	CurrentPeriodEnd *time.Time `json:"currentPeriodEnd,omitempty"`
+
+	// CurrentPeriodStart Start of the current usage window (inclusive). Absent for a lifetime entitlement (no configured reset period).
+	//
+	// Examples: 2026-03-01T00:00:00Z
+	CurrentPeriodStart *time.Time `json:"currentPeriodStart,omitempty"`
+
+	// ResourceKey The vendor's own identifier for the object: 1 to 128 characters of [A-Za-z0-9._:-], matched exactly and case-sensitively.
+	//
+	// Examples: stigg
+	ResourceKey string                 `json:"resourceKey"`
+	Value       NumberEntitlementValue `json:"value"`
+}
+
+// EntitlementSource defines model for EntitlementSource.
+type EntitlementSource struct {
+	// EntitlementSlug Slug of the source entitlement
+	//
+	// Examples: firecrawl-credits
+	EntitlementSlug string `json:"entitlementSlug"`
+
+	// Weight Conversion rate: one unit of the source is worth this many units of the combined entitlement. An exact decimal string, strictly positive, up to 8 integer digits and 10 decimals; 1 when omitted from a request, always present in a response. Weights do not have to add up to 1.
+	//
+	// Examples: 0.4
+	Weight *string `json:"weight,omitempty"`
 }
 
 // EntitlementUsage defines model for EntitlementUsage.
@@ -16587,8 +16812,15 @@ type EntitlementUsage struct {
 	// Reserved Open, unexpired reserved credits; present only on AI credit pools
 	Reserved *string `json:"reserved,omitempty"`
 
+	// ResourceKey The resource this usage counts: set on a resource's own usage and on the events of its reports, absent on the usage of an entitlement.
+	ResourceKey *string         `json:"resourceKey,omitempty"`
+	Resources   *UsageResources `json:"resources,omitempty"`
+
 	// Source license: the licence grants it (add-ons, boosts and an exception may change it); addon: an add-on attached does; exception: only the instance's exception does
 	Source EntitlementUsageSource `json:"source"`
+
+	// Sources Present on a COMBINED_USAGE entitlement only: the sources the instance is granted, each with its own usage and limit before its weight. value is the sum of weight × usage over them, limit the sum of weight × limit (-1 as soon as one is unlimited), and event_count the sum of theirs.
+	Sources *[]CombinedSourceUsage `json:"sources,omitempty"`
 
 	// Value Resolved entitlement value, discriminated by the 'type' field
 	Value EntitlementUsage_Value `json:"value"`
@@ -16657,8 +16889,15 @@ type EntitlementUsageDelivered struct {
 	// Reserved Open, unexpired reserved credits; present only on AI credit pools
 	Reserved *string `json:"reserved,omitempty"`
 
+	// ResourceKey The resource this usage counts: set on a resource's own usage and on the events of its reports, absent on the usage of an entitlement.
+	ResourceKey *string         `json:"resourceKey,omitempty"`
+	Resources   *UsageResources `json:"resources,omitempty"`
+
 	// Source license: the licence grants it (add-ons, boosts and an exception may change it); addon: an add-on attached does; exception: only the instance's exception does
 	Source EntitlementUsageDeliveredSource `json:"source"`
+
+	// Sources Present on a COMBINED_USAGE entitlement only: the sources the instance is granted, each with its own usage and limit before its weight. value is the sum of weight × usage over them, limit the sum of weight × limit (-1 as soon as one is unlimited), and event_count the sum of theirs.
+	Sources *[]CombinedSourceUsage `json:"sources,omitempty"`
 
 	// Value Resolved entitlement value, discriminated by the 'type' field
 	Value EntitlementUsageDelivered_Value `json:"value"`
@@ -17659,6 +17898,9 @@ type InstanceEntitlementCapExceededDelivered struct {
 	// Overage Amount by which usage exceeds the cap
 	Overage float64 `json:"overage"`
 
+	// ResourceKey The resource the report was sent for. Absent for an entitlement that counts per instance.
+	ResourceKey *string `json:"resourceKey,omitempty"`
+
 	// Threshold The entitlement cap
 	Threshold float64 `json:"threshold"`
 
@@ -17671,6 +17913,39 @@ type InstanceEntitlementCapExceededDelivered struct {
 
 // InstanceEntitlementCapExceededDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 type InstanceEntitlementCapExceededDeliveredVia string
+
+// InstanceEntitlementResourceDeletedDelivered defines model for InstanceEntitlementResourceDeletedDelivered.
+type InstanceEntitlementResourceDeletedDelivered struct {
+	// CheckoutSessionId With via checkout_session: the session
+	CheckoutSessionId *openapi_types.UUID `json:"checkoutSessionId,omitempty"`
+
+	// CustomerSessionId With via customer_session: the session
+	CustomerSessionId *openapi_types.UUID `json:"customerSessionId,omitempty"`
+
+	// EntitlementId Unique identifier for the entitlement
+	EntitlementId string `json:"entitlement_id"`
+
+	// EntitlementSlug URL-friendly identifier of the entitlement
+	EntitlementSlug string `json:"entitlement_slug"`
+
+	// EventCount Number of reports folded into that counter
+	EventCount int32 `json:"event_count"`
+
+	// InstanceId Unique identifier for the instance the resource was counted on
+	InstanceId string `json:"instance_id"`
+
+	// ResourceKey The resource whose counter was forgotten
+	ResourceKey string `json:"resourceKey"`
+
+	// Value The counter as it was stored when the resource was deleted: for a periodic entitlement, the value of the usage window the resource last reported in
+	Value float64 `json:"value"`
+
+	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+	Via *InstanceEntitlementResourceDeletedDeliveredVia `json:"via,omitempty"`
+}
+
+// InstanceEntitlementResourceDeletedDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
+type InstanceEntitlementResourceDeletedDeliveredVia string
 
 // InstanceEntitlementUsagePeriodRolledOverDelivered defines model for InstanceEntitlementUsagePeriodRolledOverDelivered.
 type InstanceEntitlementUsagePeriodRolledOverDelivered struct {
@@ -17688,7 +17963,10 @@ type InstanceEntitlementUsagePeriodRolledOverDelivered struct {
 	IsSynthetic       bool                                                    `json:"is_synthetic"`
 	NewPeriodStart    time.Time                                               `json:"new_period_start"`
 	Reason            InstanceEntitlementUsagePeriodRolledOverDeliveredReason `json:"reason"`
-	Value             float64                                                 `json:"value"`
+
+	// ResourceKey The resource whose usage window this closed. Absent for an entitlement that counts per instance.
+	ResourceKey *string `json:"resourceKey,omitempty"`
+	Value       float64 `json:"value"`
 
 	// Via customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 	Via *InstanceEntitlementUsagePeriodRolledOverDeliveredVia `json:"via,omitempty"`
@@ -17716,6 +17994,9 @@ type InstanceEntitlementUsageReportAcceptedDelivered struct {
 
 	// EventCount Number of reports folded into the current usage window, including this one
 	EventCount int32 `json:"event_count"`
+
+	// ResourceKey The resource the report was sent for. Absent for an entitlement that counts per instance.
+	ResourceKey *string `json:"resourceKey,omitempty"`
 
 	// Status Whether the report was persisted
 	Status InstanceEntitlementUsageReportAcceptedDeliveredStatus `json:"status"`
@@ -17749,6 +18030,9 @@ type InstanceEntitlementUsageWarningThresholdReachedDelivered struct {
 
 	// EntitlementSlug URL-friendly identifier of the entitlement
 	EntitlementSlug string `json:"entitlement_slug"`
+
+	// ResourceKey The resource the report was sent for. Absent for an entitlement that counts per instance.
+	ResourceKey *string `json:"resourceKey,omitempty"`
 
 	// Threshold The entitlement cap
 	Threshold float64 `json:"threshold"`
@@ -17785,6 +18069,9 @@ type InstanceEntitlementValueGetDelivered struct {
 
 	// OrganizationId Unique identifier for the owning organization
 	OrganizationId string `json:"organization_id"`
+
+	// ResourceKey The resource whose usage was read. Absent when the entitlement's own usage was read.
+	ResourceKey *string `json:"resourceKey,omitempty"`
 
 	// Timestamp When the value was read
 	Timestamp time.Time `json:"timestamp"`
@@ -19007,6 +19294,60 @@ type LicenseEntitlementDelivered_Value struct {
 
 // LicenseEntitlementDeliveredVia customer_session: written through a kst_ customer session, under the vendor principal that minted it. checkout_session: written by an anonymous checkout, under system:kaiten. Absent otherwise
 type LicenseEntitlementDeliveredVia string
+
+// LicenseEntitlementNote defines model for LicenseEntitlementNote.
+type LicenseEntitlementNote struct {
+	// CreatedAt When a note was first written on this cell
+	//
+	// Examples: 2026-12-01T12:00:00Z
+	CreatedAt time.Time `json:"createdAt"`
+	CreatedBy User      `json:"createdBy"`
+
+	// EntitlementSlug Slug of the entitlement the note is about
+	//
+	// Examples: premium-support
+	EntitlementSlug string `json:"entitlementSlug"`
+
+	// Note The note's text, at most 500 characters; empty when the cell is only marked to decide
+	//
+	// Examples: Ask sales whether this tier keeps priority support
+	Note string `json:"note"`
+
+	// ToDecide Whether the cell is still to decide: whether the version grants the entitlement, and with which value, is open. Only on a DRAFT version, and never on a cell the version grants.
+	//
+	// Examples: false
+	ToDecide bool `json:"toDecide"`
+
+	// UpdatedAt When the note or its mark last changed
+	//
+	// Examples: 2026-12-02T12:00:00Z
+	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedBy User      `json:"updatedBy"`
+}
+
+// LicenseEntitlementNoteChanges defines model for LicenseEntitlementNoteChanges.
+type LicenseEntitlementNoteChanges struct {
+	// Entries The notes to replace, one entry per entitlement, at most 500; an entitlement not listed keeps its note. A client with more splits them into several writes.
+	Entries []LicenseEntitlementNoteEntry `json:"entries"`
+}
+
+// LicenseEntitlementNoteEntry defines model for LicenseEntitlementNoteEntry.
+type LicenseEntitlementNoteEntry struct {
+	// EntitlementSlug Slug of the entitlement whose note this replaces
+	//
+	// Examples: premium-support
+	EntitlementSlug string `json:"entitlementSlug"`
+
+	// Note The note's text, at most 500 characters as sent; empty for none. Stored without its leading and trailing white space, so white space only is none too. A NUL character is refused.
+	//
+	// Examples: Ask sales whether this tier keeps priority support
+	Note string `json:"note"`
+
+	// ToDecide Mark the cell to decide. Refused on a version that is not a DRAFT (UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a cell the version grants (UpdateLicenseEntitlementNotes.EntitlementGranted) and on a combined entitlement, which is never granted (UpdateLicenseEntitlementNotes.EntitlementIsCombined).
+	//
+	// Examples: false
+	ToDecide bool `json:"toDecide"`
+}
 
 // LicenseFamilyUpdate defines model for LicenseFamilyUpdate.
 type LicenseFamilyUpdate struct {
@@ -20251,6 +20592,16 @@ type PageEntitlementGroup struct {
 	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
+// PageEntitlementResource defines model for PageEntitlementResource.
+type PageEntitlementResource struct {
+	// HasMore Whether more rows exist beyond this page.
+	HasMore bool                  `json:"hasMore"`
+	Items   []EntitlementResource `json:"items"`
+
+	// NextCursor Opaque cursor for the next page. Absent when hasMore is false.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 // PageFeatureFlag defines model for PageFeatureFlag.
 type PageFeatureFlag struct {
 	// HasMore Whether more rows exist beyond this page.
@@ -20875,6 +21226,9 @@ type PortalEntitlement struct {
 	// Provenance What the licence, the add-ons and the boosts each contribute
 	Provenance *Provenance `json:"provenance"`
 
+	// Resources Only on an entitlement that counts per resource: currentValue is its highest counter, and this says how many resources hold a counter and how many have reached the limit. Null for every other entitlement.
+	Resources *UsageResources `json:"resources"`
+
 	// Slug Examples: seats
 	Slug string `json:"slug"`
 
@@ -21495,8 +21849,10 @@ type PublicCatalogCapabilities struct {
 
 // PublicMeter defines model for PublicMeter.
 type PublicMeter struct {
-	// EntitlementSlug Examples: tokens
-	EntitlementSlug string `json:"entitlementSlug"`
+	// EntitlementSlug The metered entitlement. Absent when it is not user facing: the sale unit and the price's label still say what is sold
+	//
+	// Examples: tokens
+	EntitlementSlug *string `json:"entitlementSlug,omitempty"`
 
 	// SaleUnitFactor Measured units in one sale unit
 	//
@@ -22462,8 +22818,15 @@ type ReportedEntitlementUsage struct {
 	// Reserved Open, unexpired reserved credits; present only on AI credit pools
 	Reserved *string `json:"reserved,omitempty"`
 
+	// ResourceKey The resource this usage counts: set on a resource's own usage and on the events of its reports, absent on the usage of an entitlement.
+	ResourceKey *string         `json:"resourceKey,omitempty"`
+	Resources   *UsageResources `json:"resources,omitempty"`
+
 	// Source license: the licence grants it (add-ons, boosts and an exception may change it); addon: an add-on attached does; exception: only the instance's exception does. Null on numeric journal replay; AI phase replay preserves its original snapshot.
 	Source *ReportedEntitlementUsageSource `json:"source"`
+
+	// Sources Present on a COMBINED_USAGE entitlement only: the sources the instance is granted, each with its own usage and limit before its weight. value is the sum of weight × usage over them, limit the sum of weight × limit (-1 as soon as one is unlimited), and event_count the sum of theirs.
+	Sources *[]CombinedSourceUsage `json:"sources,omitempty"`
 
 	// TransactionId The Idempotency-Key this report was accepted under, echoed on the first answer and on every replay; null when the request carried none (always null for AI usage, whose phase key is ai.transactionId). A client can tell from it that the server honours the key.
 	TransactionId *string `json:"transactionId"`
@@ -22871,7 +23234,7 @@ type SessionPortal struct {
 	Capabilities PortalCapabilities `json:"capabilities"`
 	Customer     PortalCustomer     `json:"customer"`
 
-	// Entitlements The instance's effective entitlements: its licence's, raised or added by add-ons and boosts
+	// Entitlements The instance's effective entitlements that are user-facing: its licence's, raised or added by add-ons and boosts, and the combined ones its sources make up as a total, without the sources. An entitlement that is not user-facing is not listed.
 	Entitlements []PortalEntitlement `json:"entitlements"`
 
 	// Instance The session's instance; null for a session bound to the customer only
@@ -23730,6 +24093,11 @@ type UsageReport struct {
 	// Examples: 600
 	ReportedValue string `json:"reportedValue"`
 
+	// ResourceKey The resource the report counted for, when the entitlement counts per resource (limitScope RESOURCE). Absent otherwise. A resource's reports keep the pair's reportSeq, so the reports of one resource are not contiguous in it.
+	//
+	// Examples: stigg
+	ResourceKey *string `json:"resourceKey,omitempty"`
+
 	// TransactionId The report's idempotency key; null when it was sent without one
 	//
 	// Examples: llm-call-9f2c:tokens
@@ -23764,6 +24132,19 @@ type UsageReportPage struct {
 	//
 	// Examples: 100
 	NextAfterSeq *int64 `json:"nextAfterSeq,omitempty"`
+}
+
+// UsageResources defines model for UsageResources.
+type UsageResources struct {
+	// AtLimit How many of them have reached the limit in their current usage window: a counter at or above the limit. 0 when the limit is unlimited (-1).
+	//
+	// Examples: 2
+	AtLimit int32 `json:"atLimit"`
+
+	// Count How many resources hold a counter for this entitlement on this instance, whatever their usage window. This is what the ceiling of resources (KAITEN_USAGE_MAX_RESOURCES) counts.
+	//
+	// Examples: 6
+	Count int32 `json:"count"`
 }
 
 // User defines model for User.
@@ -24354,6 +24735,21 @@ type ListEntitlementExceptionsParams struct {
 // ListEntitlementExceptionsParamsFilter defines parameters for ListEntitlementExceptions.
 type ListEntitlementExceptionsParamsFilter string
 
+// ListEntitlementResourcesParams defines parameters for ListEntitlementResources.
+type ListEntitlementResourcesParams struct {
+	// Cursor Opaque pagination cursor from a previous response's nextCursor
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// Limit Maximum number of resources to return (default 50, max 200)
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+}
+
+// ReportEntitlementResourceUsageMetricParams defines parameters for ReportEntitlementResourceUsageMetric.
+type ReportEntitlementResourceUsageMetricParams struct {
+	// IdempotencyKey Optional idempotency key: the id of the business event this report counts, 1 to 128 characters of [A-Za-z0-9._:-], matched exactly and case-sensitively. A report sent again with the same key and the same behavior and value within KAITEN_USAGE_IDEMPOTENCY_WINDOW (35 days by default) is applied once: the retry answers 200 with the original response and the Idempotent-Replayed header, and changes nothing. The same key with another behavior or value answers 409 ReportEntitlementUsageMetric.TransactionIdReused. A rejected report does not consume its key. Scoped to the instance, the entitlement and the resource: one business event may feed two resources under one key, as it may feed two entitlements. Stored and read back as transactionId.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // ReportEntitlementUsageMetricParams defines parameters for ReportEntitlementUsageMetric.
 type ReportEntitlementUsageMetricParams struct {
 	// IdempotencyKey Numeric reports only; AI usage rejects this header and uses value.transactionId for immutable reserve/commit replay. Optional idempotency key: the id of the business event this report counts, 1 to 128 characters of [A-Za-z0-9._:-], matched exactly and case-sensitively. A report sent again with the same key and the same behavior and value within KAITEN_USAGE_IDEMPOTENCY_WINDOW (35 days by default) is applied once: the retry answers 200 with the original response and the Idempotent-Replayed header, and changes nothing. The same key with another behavior or value answers 409 ReportEntitlementUsageMetric.TransactionIdReused. A rejected report does not consume its key. Scoped to the instance and entitlement: one business event may feed two meters under one key. Stored and read back as transactionId.
@@ -24415,6 +24811,9 @@ type ListUsageReportsParams struct {
 
 	// TransactionId Only the report sent with this idempotency key
 	TransactionId *string `form:"transactionId,omitempty" json:"transactionId,omitempty"`
+
+	// ResourceKey Only the reports of this resource, for an entitlement that counts per resource (limitScope RESOURCE): the vendor's own identifier for the object, 1 to 128 characters of [A-Za-z0-9._:-], matched exactly and case-sensitively. A key that names no resource of the pair matches nothing.
+	ResourceKey *string `form:"resourceKey,omitempty" json:"resourceKey,omitempty"`
 }
 
 // ExportUsageReportsParams defines parameters for ExportUsageReports.
@@ -24427,6 +24826,9 @@ type ExportUsageReportsParams struct {
 
 	// Format csv (the default): RFC 4180 with a header row. json: NDJSON, one report per line, in the shape listUsageReports returns. Anything else answers 422 ExportUsageReports.InvalidFormat.
 	Format *string `form:"format,omitempty" json:"format,omitempty"`
+
+	// ResourceKey Only the reports of this resource, for an entitlement that counts per resource (limitScope RESOURCE): the vendor's own identifier for the object, 1 to 128 characters of [A-Za-z0-9._:-], matched exactly and case-sensitively. A key that names no resource of the pair matches nothing.
+	ResourceKey *string `form:"resourceKey,omitempty" json:"resourceKey,omitempty"`
 }
 
 // ListInstanceInvoicesParams defines parameters for ListInstanceInvoices.
@@ -26195,6 +26597,28 @@ type OnInstanceEntitlementMaximumExceededJSONBodyName string
 // OnInstanceEntitlementMaximumExceededJSONBodyType defines parameters for OnInstanceEntitlementMaximumExceeded.
 type OnInstanceEntitlementMaximumExceededJSONBodyType string
 
+// OnInstanceEntitlementResourceDeletedJSONBody defines parameters for OnInstanceEntitlementResourceDeleted.
+type OnInstanceEntitlementResourceDeletedJSONBody struct {
+	Data    InstanceEntitlementResourceDeletedDelivered `json:"data"`
+	Headers *EventHeaders                               `json:"headers,omitempty"`
+
+	// Name Event name
+	//
+	// Examples: INSTANCE_ENTITLEMENT_RESOURCE_DELETED
+	Name OnInstanceEntitlementResourceDeletedJSONBodyName `json:"name"`
+
+	// Type Event type
+	//
+	// Examples: com.kaiten.instance.entitlement.v1.resource_deleted
+	Type OnInstanceEntitlementResourceDeletedJSONBodyType `json:"type"`
+}
+
+// OnInstanceEntitlementResourceDeletedJSONBodyName defines parameters for OnInstanceEntitlementResourceDeleted.
+type OnInstanceEntitlementResourceDeletedJSONBodyName string
+
+// OnInstanceEntitlementResourceDeletedJSONBodyType defines parameters for OnInstanceEntitlementResourceDeleted.
+type OnInstanceEntitlementResourceDeletedJSONBodyType string
+
 // OnInstanceEntitlementUsagePeriodRolledOverJSONBody defines parameters for OnInstanceEntitlementUsagePeriodRolledOver.
 type OnInstanceEntitlementUsagePeriodRolledOverJSONBody struct {
 	Data    InstanceEntitlementUsagePeriodRolledOverDelivered `json:"data"`
@@ -27792,6 +28216,9 @@ type SchedulePlanChangeJSONRequestBody = PlanChangeTarget
 // CreateEntitlementExceptionJSONRequestBody defines body for CreateEntitlementException for application/json ContentType.
 type CreateEntitlementExceptionJSONRequestBody = NewEntitlementException
 
+// ReportEntitlementResourceUsageMetricJSONRequestBody defines body for ReportEntitlementResourceUsageMetric for application/json ContentType.
+type ReportEntitlementResourceUsageMetricJSONRequestBody = ReportEntitlementUsageBody
+
 // ReportEntitlementUsageMetricJSONRequestBody defines body for ReportEntitlementUsageMetric for application/json ContentType.
 type ReportEntitlementUsageMetricJSONRequestBody = ReportEntitlementUsageBody
 
@@ -27842,6 +28269,9 @@ type CreateConversionRuleJSONRequestBody = CreateConversionRule
 
 // UpdateConversionRuleJSONRequestBody defines body for UpdateConversionRule for application/json ContentType.
 type UpdateConversionRuleJSONRequestBody = UpdateConversionRule
+
+// UpdateLicenseEntitlementNotesJSONRequestBody defines body for UpdateLicenseEntitlementNotes for application/json ContentType.
+type UpdateLicenseEntitlementNotesJSONRequestBody = LicenseEntitlementNoteChanges
 
 // AssociateEntitlementWithLicenseJSONRequestBody defines body for AssociateEntitlementWithLicense for application/json ContentType.
 type AssociateEntitlementWithLicenseJSONRequestBody = LicenseEntitlement
@@ -28133,6 +28563,9 @@ type OnInstanceEntitlementCapExceededJSONRequestBody OnInstanceEntitlementCapExc
 
 // OnInstanceEntitlementMaximumExceededJSONRequestBody defines body for OnInstanceEntitlementMaximumExceeded for application/json ContentType.
 type OnInstanceEntitlementMaximumExceededJSONRequestBody OnInstanceEntitlementMaximumExceededJSONBody
+
+// OnInstanceEntitlementResourceDeletedJSONRequestBody defines body for OnInstanceEntitlementResourceDeleted for application/json ContentType.
+type OnInstanceEntitlementResourceDeletedJSONRequestBody OnInstanceEntitlementResourceDeletedJSONBody
 
 // OnInstanceEntitlementUsagePeriodRolledOverJSONRequestBody defines body for OnInstanceEntitlementUsagePeriodRolledOver for application/json ContentType.
 type OnInstanceEntitlementUsagePeriodRolledOverJSONRequestBody OnInstanceEntitlementUsagePeriodRolledOverJSONBody
@@ -32784,7 +33217,7 @@ type ClientInterface interface {
 
 	// CreateEntitlementWithBody Create a new entitlement
 	//
-	// Create a new entitlement with the provided details.
+	// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -32793,7 +33226,7 @@ type ClientInterface interface {
 
 	// CreateEntitlement Create a new entitlement
 	//
-	// Create a new entitlement with the provided details.
+	// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -32802,7 +33235,7 @@ type ClientInterface interface {
 
 	// DeleteEntitlement Delete an entitlement
 	//
-	// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, or a voucher boost still grants is refused with a 409 that counts each: remove the grants first. A price and a voucher boost are never deleted, so the entitlement they hold stays.
+	// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, a voucher boost still grants, or a combined entitlement still sums as one of its sources is refused with a 409 that counts each and names the combined entitlements: remove the grants and the sources first. A combined entitlement is deleted like any other, with its sources' links. A price and a voucher boost are never deleted, so the entitlement they hold stays.
 	//
 	// Corresponds with DELETE /entitlements/{entitlementSlug} (the `DeleteEntitlement` operationId).
 	DeleteEntitlement(ctx context.Context, entitlementSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -32816,7 +33249,7 @@ type ClientInterface interface {
 
 	// UpdateEntitlementWithBody Update an entitlement
 	//
-	// Update an existing entitlement with the provided details.
+	// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -32825,7 +33258,7 @@ type ClientInterface interface {
 
 	// UpdateEntitlement Update an entitlement
 	//
-	// Update an existing entitlement with the provided details.
+	// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -33203,6 +33636,45 @@ type ClientInterface interface {
 	// Corresponds with GET /instances/{instanceSlug}/entitlements/usage (the `GetEntitlementsUsageMetrics` operationId).
 	GetEntitlementsUsageMetrics(ctx context.Context, instanceSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListEntitlementResources List the resources that hold a counter for an entitlement
+	//
+	// Returns a cursor-paginated page of the resources of an entitlement whose limitScope is RESOURCE that hold a counter on the instance, in resourceKey order (bytewise). Each carries its counter in the current usage window: zero when its last report was in a window that has since closed. The limit every one of them is measured against is the entitlement's own, read on getEntitlementUsageMetrics, with how many resources there are and how many have reached it. A resource a report has not created, or that was deleted, is not listed. The entitlement need not be granted to the instance any more: resources outlive a licence change. An entitlement whose limitScope is INSTANCE answers 422 ListEntitlementResources.NotPerResource.
+	//
+	// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources (the `ListEntitlementResources` operationId).
+	ListEntitlementResources(ctx context.Context, instanceSlug string, entitlementSlug string, params *ListEntitlementResourcesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteEntitlementResource Forget one resource of an entitlement
+	//
+	// Forgets the counter of one resource of an entitlement whose limitScope is RESOURCE, when the object it counted for is deleted in the vendor's product: the resource no longer counts toward the ceiling of resources, and the entitlement's usage is its highest counter among the resources that are left. The resource's past reports stay in the usage history, which gains no row; an INSTANCE_ENTITLEMENT_RESOURCE_DELETED event announces the deletion. It answers 204 whether or not the resource held a counter, and then publishes nothing: deleting twice is safe. Reporting for the resource again starts a new counter at zero. The entitlement need not be granted to the instance any more. An entitlement whose limitScope is INSTANCE answers 422 DeleteEntitlementResource.NotPerResource.
+	//
+	// Corresponds with DELETE /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey} (the `DeleteEntitlementResource` operationId).
+	DeleteEntitlementResource(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetEntitlementResourceUsageMetrics Get one resource's usage metrics for an instance
+	//
+	// Retrieve one resource's usage against the limit of an entitlement whose limitScope is RESOURCE: value is the resource's counter in the current usage window, limit the entitlement's, and resourceKey names the resource. A resource nothing was reported for reads 0, so that a check before creating one works. The entitlement must be granted to the instance, as for getEntitlementUsageMetrics, which reads the entitlement's own usage: its highest counter. An entitlement whose limitScope is INSTANCE answers 422 GetEntitlementResourceUsage.NotPerResource.
+	//
+	// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `GetEntitlementResourceUsageMetrics` operationId).
+	GetEntitlementResourceUsageMetrics(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportEntitlementResourceUsageMetricWithBody Report usage for one resource of an entitlement
+	//
+	// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+	ReportEntitlementResourceUsageMetricWithBody(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReportEntitlementResourceUsageMetric Report usage for one resource of an entitlement
+	//
+	// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+	ReportEntitlementResourceUsageMetric(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, body ReportEntitlementResourceUsageMetricJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetEntitlementUsageMetrics Get entitlement usage metrics for an instance
 	//
 	// Retrieve the usage metrics for a specific entitlement in a given instance.
@@ -33212,7 +33684,7 @@ type ClientInterface interface {
 
 	// ReportEntitlementUsageMetricWithBody Report entitlement usage metric for an instance
 	//
-	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -33221,7 +33693,7 @@ type ClientInterface interface {
 
 	// ReportEntitlementUsageMetric Report entitlement usage metric for an instance
 	//
-	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -33688,6 +34160,31 @@ type ClientInterface interface {
 	// Corresponds with PUT /licenses/{licenseSlug}/conversion-rules/{ruleId} (the `UpdateConversionRule` operationId).
 	UpdateConversionRule(ctx context.Context, licenseSlug string, ruleId string, body UpdateConversionRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetLicenseEntitlementNotes Get the entitlement notes of a license version
+	//
+	// The working notes on the cells of one license version, one per entitlement that has one, ordered by entitlement slug: a text, and whether the cell is still to decide. A note grants nothing and no instance reads it. Notes on AI credit entitlements are left out while AI is off for the organization, as their grants are.
+	//
+	// Corresponds with GET /licenses/{licenseSlug}/entitlement-notes (the `GetLicenseEntitlementNotes` operationId).
+	GetLicenseEntitlementNotes(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateLicenseEntitlementNotesWithBody Replace entitlement notes of a license version
+	//
+	// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+	UpdateLicenseEntitlementNotesWithBody(ctx context.Context, licenseSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateLicenseEntitlementNotes Replace entitlement notes of a license version
+	//
+	// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+	UpdateLicenseEntitlementNotes(ctx context.Context, licenseSlug string, body UpdateLicenseEntitlementNotesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetLicenseEntitlements Get all entitlements for a license
 	//
 	// Returns a cursor-paginated page of entitlements granted by a license, identified by its unique slug.
@@ -33697,7 +34194,7 @@ type ClientInterface interface {
 
 	// AssociateEntitlementWithLicenseWithBody Associate an entitlement with a license
 	//
-	// Associate an entitlement with a license by providing the license slug and entitlement details.
+	// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -33706,7 +34203,7 @@ type ClientInterface interface {
 
 	// AssociateEntitlementWithLicense Associate an entitlement with a license
 	//
-	// Associate an entitlement with a license by providing the license slug and entitlement details.
+	// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -33822,7 +34319,7 @@ type ClientInterface interface {
 
 	// PublishLicense Publish a license version
 	//
-	// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. Emits LICENSE_PUBLISHED.
+	// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. A draft with an entitlement still to decide is not published (409 PublishLicense.CellsToDecide, the entitlements listed in errors[] with their slug as value). Emits LICENSE_PUBLISHED.
 	//
 	// Corresponds with POST /licenses/{licenseSlug}/publish (the `PublishLicense` operationId).
 	PublishLicense(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -34149,7 +34646,7 @@ type ClientInterface interface {
 
 	// CreateSessionCheckoutWithBody Check out
 	//
-	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -34158,7 +34655,7 @@ type ClientInterface interface {
 
 	// CreateSessionCheckout Check out
 	//
-	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -34452,7 +34949,7 @@ type ClientInterface interface {
 
 	// ExportOrganizationUsageReports Export the organization's usage reports
 	//
-	// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. Use it to keep the usage history before deleting the organization.
+	// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. A combined entitlement has no history of its own, its usage being computed from its sources': naming one, by slug or by ID, answers 422 ExportUsageReports.EntitlementIsCombined. Use it to keep the usage history before deleting the organization.
 	//
 	// Corresponds with GET /usage/reports/export (the `ExportOrganizationUsageReports` operationId).
 	ExportOrganizationUsageReports(ctx context.Context, params *ExportOrganizationUsageReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -36595,7 +37092,7 @@ func (c *Client) ListEntitlements(ctx context.Context, params *ListEntitlementsP
 
 // CreateEntitlementWithBody Create a new entitlement
 //
-// Create a new entitlement with the provided details.
+// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 //
 // Takes any type of body and a specified content type.
 //
@@ -36614,7 +37111,7 @@ func (c *Client) CreateEntitlementWithBody(ctx context.Context, contentType stri
 
 // CreateEntitlement Create a new entitlement
 //
-// Create a new entitlement with the provided details.
+// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -36633,7 +37130,7 @@ func (c *Client) CreateEntitlement(ctx context.Context, body CreateEntitlementJS
 
 // DeleteEntitlement Delete an entitlement
 //
-// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, or a voucher boost still grants is refused with a 409 that counts each: remove the grants first. A price and a voucher boost are never deleted, so the entitlement they hold stays.
+// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, a voucher boost still grants, or a combined entitlement still sums as one of its sources is refused with a 409 that counts each and names the combined entitlements: remove the grants and the sources first. A combined entitlement is deleted like any other, with its sources' links. A price and a voucher boost are never deleted, so the entitlement they hold stays.
 //
 // Corresponds with DELETE /entitlements/{entitlementSlug} (the `DeleteEntitlement` operationId).
 func (c *Client) DeleteEntitlement(ctx context.Context, entitlementSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -36667,7 +37164,7 @@ func (c *Client) GetEntitlement(ctx context.Context, entitlementSlug string, req
 
 // UpdateEntitlementWithBody Update an entitlement
 //
-// Update an existing entitlement with the provided details.
+// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 //
 // Takes any type of body and a specified content type.
 //
@@ -36686,7 +37183,7 @@ func (c *Client) UpdateEntitlementWithBody(ctx context.Context, entitlementSlug 
 
 // UpdateEntitlement Update an entitlement
 //
-// Update an existing entitlement with the provided details.
+// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -37524,6 +38021,95 @@ func (c *Client) GetEntitlementsUsageMetrics(ctx context.Context, instanceSlug s
 	return c.Client.Do(req)
 }
 
+// ListEntitlementResources List the resources that hold a counter for an entitlement
+//
+// Returns a cursor-paginated page of the resources of an entitlement whose limitScope is RESOURCE that hold a counter on the instance, in resourceKey order (bytewise). Each carries its counter in the current usage window: zero when its last report was in a window that has since closed. The limit every one of them is measured against is the entitlement's own, read on getEntitlementUsageMetrics, with how many resources there are and how many have reached it. A resource a report has not created, or that was deleted, is not listed. The entitlement need not be granted to the instance any more: resources outlive a licence change. An entitlement whose limitScope is INSTANCE answers 422 ListEntitlementResources.NotPerResource.
+//
+// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources (the `ListEntitlementResources` operationId).
+func (c *Client) ListEntitlementResources(ctx context.Context, instanceSlug string, entitlementSlug string, params *ListEntitlementResourcesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListEntitlementResourcesRequest(c.Server, instanceSlug, entitlementSlug, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteEntitlementResource Forget one resource of an entitlement
+//
+// Forgets the counter of one resource of an entitlement whose limitScope is RESOURCE, when the object it counted for is deleted in the vendor's product: the resource no longer counts toward the ceiling of resources, and the entitlement's usage is its highest counter among the resources that are left. The resource's past reports stay in the usage history, which gains no row; an INSTANCE_ENTITLEMENT_RESOURCE_DELETED event announces the deletion. It answers 204 whether or not the resource held a counter, and then publishes nothing: deleting twice is safe. Reporting for the resource again starts a new counter at zero. The entitlement need not be granted to the instance any more. An entitlement whose limitScope is INSTANCE answers 422 DeleteEntitlementResource.NotPerResource.
+//
+// Corresponds with DELETE /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey} (the `DeleteEntitlementResource` operationId).
+func (c *Client) DeleteEntitlementResource(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteEntitlementResourceRequest(c.Server, instanceSlug, entitlementSlug, resourceKey)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetEntitlementResourceUsageMetrics Get one resource's usage metrics for an instance
+//
+// Retrieve one resource's usage against the limit of an entitlement whose limitScope is RESOURCE: value is the resource's counter in the current usage window, limit the entitlement's, and resourceKey names the resource. A resource nothing was reported for reads 0, so that a check before creating one works. The entitlement must be granted to the instance, as for getEntitlementUsageMetrics, which reads the entitlement's own usage: its highest counter. An entitlement whose limitScope is INSTANCE answers 422 GetEntitlementResourceUsage.NotPerResource.
+//
+// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `GetEntitlementResourceUsageMetrics` operationId).
+func (c *Client) GetEntitlementResourceUsageMetrics(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetEntitlementResourceUsageMetricsRequest(c.Server, instanceSlug, entitlementSlug, resourceKey)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReportEntitlementResourceUsageMetricWithBody Report usage for one resource of an entitlement
+//
+// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+func (c *Client) ReportEntitlementResourceUsageMetricWithBody(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportEntitlementResourceUsageMetricRequestWithBody(c.Server, instanceSlug, entitlementSlug, resourceKey, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReportEntitlementResourceUsageMetric Report usage for one resource of an entitlement
+//
+// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+func (c *Client) ReportEntitlementResourceUsageMetric(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, body ReportEntitlementResourceUsageMetricJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReportEntitlementResourceUsageMetricRequest(c.Server, instanceSlug, entitlementSlug, resourceKey, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetEntitlementUsageMetrics Get entitlement usage metrics for an instance
 //
 // Retrieve the usage metrics for a specific entitlement in a given instance.
@@ -37543,7 +38129,7 @@ func (c *Client) GetEntitlementUsageMetrics(ctx context.Context, instanceSlug st
 
 // ReportEntitlementUsageMetricWithBody Report entitlement usage metric for an instance
 //
-// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 //
 // Takes any type of body and a specified content type.
 //
@@ -37562,7 +38148,7 @@ func (c *Client) ReportEntitlementUsageMetricWithBody(ctx context.Context, insta
 
 // ReportEntitlementUsageMetric Report entitlement usage metric for an instance
 //
-// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38619,6 +39205,61 @@ func (c *Client) UpdateConversionRule(ctx context.Context, licenseSlug string, r
 	return c.Client.Do(req)
 }
 
+// GetLicenseEntitlementNotes Get the entitlement notes of a license version
+//
+// The working notes on the cells of one license version, one per entitlement that has one, ordered by entitlement slug: a text, and whether the cell is still to decide. A note grants nothing and no instance reads it. Notes on AI credit entitlements are left out while AI is off for the organization, as their grants are.
+//
+// Corresponds with GET /licenses/{licenseSlug}/entitlement-notes (the `GetLicenseEntitlementNotes` operationId).
+func (c *Client) GetLicenseEntitlementNotes(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetLicenseEntitlementNotesRequest(c.Server, licenseSlug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateLicenseEntitlementNotesWithBody Replace entitlement notes of a license version
+//
+// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+func (c *Client) UpdateLicenseEntitlementNotesWithBody(ctx context.Context, licenseSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateLicenseEntitlementNotesRequestWithBody(c.Server, licenseSlug, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateLicenseEntitlementNotes Replace entitlement notes of a license version
+//
+// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+func (c *Client) UpdateLicenseEntitlementNotes(ctx context.Context, licenseSlug string, body UpdateLicenseEntitlementNotesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateLicenseEntitlementNotesRequest(c.Server, licenseSlug, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetLicenseEntitlements Get all entitlements for a license
 //
 // Returns a cursor-paginated page of entitlements granted by a license, identified by its unique slug.
@@ -38638,7 +39279,7 @@ func (c *Client) GetLicenseEntitlements(ctx context.Context, licenseSlug string,
 
 // AssociateEntitlementWithLicenseWithBody Associate an entitlement with a license
 //
-// Associate an entitlement with a license by providing the license slug and entitlement details.
+// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 //
 // Takes any type of body and a specified content type.
 //
@@ -38657,7 +39298,7 @@ func (c *Client) AssociateEntitlementWithLicenseWithBody(ctx context.Context, li
 
 // AssociateEntitlementWithLicense Associate an entitlement with a license
 //
-// Associate an entitlement with a license by providing the license slug and entitlement details.
+// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -38913,7 +39554,7 @@ func (c *Client) DeprecateLicensePrice(ctx context.Context, licenseSlug string, 
 
 // PublishLicense Publish a license version
 //
-// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. Emits LICENSE_PUBLISHED.
+// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. A draft with an entitlement still to decide is not published (409 PublishLicense.CellsToDecide, the entitlements listed in errors[] with their slug as value). Emits LICENSE_PUBLISHED.
 //
 // Corresponds with POST /licenses/{licenseSlug}/publish (the `PublishLicense` operationId).
 func (c *Client) PublishLicense(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -39650,7 +40291,7 @@ func (c *Client) ReactivateSessionSubscription(ctx context.Context, reqEditors .
 
 // CreateSessionCheckoutWithBody Check out
 //
-// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 //
 // Takes any type of body and a specified content type.
 //
@@ -39669,7 +40310,7 @@ func (c *Client) CreateSessionCheckoutWithBody(ctx context.Context, contentType 
 
 // CreateSessionCheckout Check out
 //
-// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -40323,7 +40964,7 @@ func (c *Client) ListOrganizationAiInferences(ctx context.Context, params *ListO
 
 // ExportOrganizationUsageReports Export the organization's usage reports
 //
-// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. Use it to keep the usage history before deleting the organization.
+// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. A combined entitlement has no history of its own, its usage being computed from its sources': naming one, by slug or by ID, answers 422 ExportUsageReports.EntitlementIsCombined. Use it to keep the usage history before deleting the organization.
 //
 // Corresponds with GET /usage/reports/export (the `ExportOrganizationUsageReports` operationId).
 func (c *Client) ExportOrganizationUsageReports(ctx context.Context, params *ExportOrganizationUsageReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -45866,6 +46507,258 @@ func NewGetEntitlementsUsageMetricsRequest(server string, instanceSlug string) (
 	return req, nil
 }
 
+// NewListEntitlementResourcesRequest constructs an http.Request for the ListEntitlementResources method
+func NewListEntitlementResourcesRequest(server string, instanceSlug string, entitlementSlug string, params *ListEntitlementResourcesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/instances/%s/entitlements/%s/resources", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteEntitlementResourceRequest constructs an http.Request for the DeleteEntitlementResource method
+func NewDeleteEntitlementResourceRequest(server string, instanceSlug string, entitlementSlug string, resourceKey string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/instances/%s/entitlements/%s/resources/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetEntitlementResourceUsageMetricsRequest constructs an http.Request for the GetEntitlementResourceUsageMetrics method
+func NewGetEntitlementResourceUsageMetricsRequest(server string, instanceSlug string, entitlementSlug string, resourceKey string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/instances/%s/entitlements/%s/resources/%s/usage", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReportEntitlementResourceUsageMetricRequest calls the generic ReportEntitlementResourceUsageMetric builder with application/json body
+func NewReportEntitlementResourceUsageMetricRequest(server string, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, body ReportEntitlementResourceUsageMetricJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReportEntitlementResourceUsageMetricRequestWithBody(server, instanceSlug, entitlementSlug, resourceKey, params, "application/json", bodyReader)
+}
+
+// NewReportEntitlementResourceUsageMetricRequestWithBody constructs an http.Request for the ReportEntitlementResourceUsageMetric method, with any body, and a specified content type
+func NewReportEntitlementResourceUsageMetricRequestWithBody(server string, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "instanceSlug", instanceSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "entitlementSlug", entitlementSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "resourceKey", resourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/instances/%s/entitlements/%s/resources/%s/usage", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetEntitlementUsageMetricsRequest constructs an http.Request for the GetEntitlementUsageMetrics method
 func NewGetEntitlementUsageMetricsRequest(server string, instanceSlug string, entitlementSlug string) (*http.Request, error) {
 	var err error
@@ -46330,6 +47223,18 @@ func NewListUsageReportsRequest(server string, instanceSlug string, entitlementS
 
 		}
 
+		if params.ResourceKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "resourceKey", *params.ResourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -46413,6 +47318,18 @@ func NewExportUsageReportsRequest(server string, instanceSlug string, entitlemen
 		if params.Format != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ResourceKey != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "resourceKey", *params.ResourceKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -48810,6 +49727,87 @@ func NewUpdateConversionRuleRequestWithBody(server string, licenseSlug string, r
 	}
 
 	operationPath := fmt.Sprintf("/licenses/%s/conversion-rules/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetLicenseEntitlementNotesRequest constructs an http.Request for the GetLicenseEntitlementNotes method
+func NewGetLicenseEntitlementNotesRequest(server string, licenseSlug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/licenses/%s/entitlement-notes", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateLicenseEntitlementNotesRequest calls the generic UpdateLicenseEntitlementNotes builder with application/json body
+func NewUpdateLicenseEntitlementNotesRequest(server string, licenseSlug string, body UpdateLicenseEntitlementNotesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateLicenseEntitlementNotesRequestWithBody(server, licenseSlug, "application/json", bodyReader)
+}
+
+// NewUpdateLicenseEntitlementNotesRequestWithBody constructs an http.Request for the UpdateLicenseEntitlementNotes method, with any body, and a specified content type
+func NewUpdateLicenseEntitlementNotesRequestWithBody(server string, licenseSlug string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "licenseSlug", licenseSlug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/licenses/%s/entitlement-notes", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -53981,7 +54979,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEntitlementWithBodyWithResponse Create a new entitlement
 	//
-	// Create a new entitlement with the provided details.
+	// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53990,7 +54988,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateEntitlementWithResponse Create a new entitlement
 	//
-	// Create a new entitlement with the provided details.
+	// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -53999,7 +54997,7 @@ type ClientWithResponsesInterface interface {
 
 	// DeleteEntitlementWithResponse Delete an entitlement
 	//
-	// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, or a voucher boost still grants is refused with a 409 that counts each: remove the grants first. A price and a voucher boost are never deleted, so the entitlement they hold stays.
+	// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, a voucher boost still grants, or a combined entitlement still sums as one of its sources is refused with a 409 that counts each and names the combined entitlements: remove the grants and the sources first. A combined entitlement is deleted like any other, with its sources' links. A price and a voucher boost are never deleted, so the entitlement they hold stays.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -54017,7 +55015,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateEntitlementWithBodyWithResponse Update an entitlement
 	//
-	// Update an existing entitlement with the provided details.
+	// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54026,7 +55024,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateEntitlementWithResponse Update an entitlement
 	//
-	// Update an existing entitlement with the provided details.
+	// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54438,6 +55436,51 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /instances/{instanceSlug}/entitlements/usage (the `GetEntitlementsUsageMetrics` operationId).
 	GetEntitlementsUsageMetricsWithResponse(ctx context.Context, instanceSlug string, reqEditors ...RequestEditorFn) (*GetEntitlementsUsageMetricsResponse, error)
 
+	// ListEntitlementResourcesWithResponse List the resources that hold a counter for an entitlement
+	//
+	// Returns a cursor-paginated page of the resources of an entitlement whose limitScope is RESOURCE that hold a counter on the instance, in resourceKey order (bytewise). Each carries its counter in the current usage window: zero when its last report was in a window that has since closed. The limit every one of them is measured against is the entitlement's own, read on getEntitlementUsageMetrics, with how many resources there are and how many have reached it. A resource a report has not created, or that was deleted, is not listed. The entitlement need not be granted to the instance any more: resources outlive a licence change. An entitlement whose limitScope is INSTANCE answers 422 ListEntitlementResources.NotPerResource.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources (the `ListEntitlementResources` operationId).
+	ListEntitlementResourcesWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, params *ListEntitlementResourcesParams, reqEditors ...RequestEditorFn) (*ListEntitlementResourcesResponse, error)
+
+	// DeleteEntitlementResourceWithResponse Forget one resource of an entitlement
+	//
+	// Forgets the counter of one resource of an entitlement whose limitScope is RESOURCE, when the object it counted for is deleted in the vendor's product: the resource no longer counts toward the ceiling of resources, and the entitlement's usage is its highest counter among the resources that are left. The resource's past reports stay in the usage history, which gains no row; an INSTANCE_ENTITLEMENT_RESOURCE_DELETED event announces the deletion. It answers 204 whether or not the resource held a counter, and then publishes nothing: deleting twice is safe. Reporting for the resource again starts a new counter at zero. The entitlement need not be granted to the instance any more. An entitlement whose limitScope is INSTANCE answers 422 DeleteEntitlementResource.NotPerResource.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey} (the `DeleteEntitlementResource` operationId).
+	DeleteEntitlementResourceWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*DeleteEntitlementResourceResponse, error)
+
+	// GetEntitlementResourceUsageMetricsWithResponse Get one resource's usage metrics for an instance
+	//
+	// Retrieve one resource's usage against the limit of an entitlement whose limitScope is RESOURCE: value is the resource's counter in the current usage window, limit the entitlement's, and resourceKey names the resource. A resource nothing was reported for reads 0, so that a check before creating one works. The entitlement must be granted to the instance, as for getEntitlementUsageMetrics, which reads the entitlement's own usage: its highest counter. An entitlement whose limitScope is INSTANCE answers 422 GetEntitlementResourceUsage.NotPerResource.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `GetEntitlementResourceUsageMetrics` operationId).
+	GetEntitlementResourceUsageMetricsWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*GetEntitlementResourceUsageMetricsResponse, error)
+
+	// ReportEntitlementResourceUsageMetricWithBodyWithResponse Report usage for one resource of an entitlement
+	//
+	// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+	ReportEntitlementResourceUsageMetricWithBodyWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportEntitlementResourceUsageMetricResponse, error)
+
+	// ReportEntitlementResourceUsageMetricWithResponse Report usage for one resource of an entitlement
+	//
+	// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+	ReportEntitlementResourceUsageMetricWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, body ReportEntitlementResourceUsageMetricJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportEntitlementResourceUsageMetricResponse, error)
+
 	// GetEntitlementUsageMetricsWithResponse Get entitlement usage metrics for an instance
 	//
 	// Retrieve the usage metrics for a specific entitlement in a given instance.
@@ -54449,7 +55492,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReportEntitlementUsageMetricWithBodyWithResponse Report entitlement usage metric for an instance
 	//
-	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54458,7 +55501,7 @@ type ClientWithResponsesInterface interface {
 
 	// ReportEntitlementUsageMetricWithResponse Report entitlement usage metric for an instance
 	//
-	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+	// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54977,6 +56020,33 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /licenses/{licenseSlug}/conversion-rules/{ruleId} (the `UpdateConversionRule` operationId).
 	UpdateConversionRuleWithResponse(ctx context.Context, licenseSlug string, ruleId string, body UpdateConversionRuleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateConversionRuleResponse, error)
 
+	// GetLicenseEntitlementNotesWithResponse Get the entitlement notes of a license version
+	//
+	// The working notes on the cells of one license version, one per entitlement that has one, ordered by entitlement slug: a text, and whether the cell is still to decide. A note grants nothing and no instance reads it. Notes on AI credit entitlements are left out while AI is off for the organization, as their grants are.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /licenses/{licenseSlug}/entitlement-notes (the `GetLicenseEntitlementNotes` operationId).
+	GetLicenseEntitlementNotesWithResponse(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*GetLicenseEntitlementNotesResponse, error)
+
+	// UpdateLicenseEntitlementNotesWithBodyWithResponse Replace entitlement notes of a license version
+	//
+	// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+	UpdateLicenseEntitlementNotesWithBodyWithResponse(ctx context.Context, licenseSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLicenseEntitlementNotesResponse, error)
+
+	// UpdateLicenseEntitlementNotesWithResponse Replace entitlement notes of a license version
+	//
+	// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+	UpdateLicenseEntitlementNotesWithResponse(ctx context.Context, licenseSlug string, body UpdateLicenseEntitlementNotesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLicenseEntitlementNotesResponse, error)
+
 	// GetLicenseEntitlementsWithResponse Get all entitlements for a license
 	//
 	// Returns a cursor-paginated page of entitlements granted by a license, identified by its unique slug.
@@ -54988,7 +56058,7 @@ type ClientWithResponsesInterface interface {
 
 	// AssociateEntitlementWithLicenseWithBodyWithResponse Associate an entitlement with a license
 	//
-	// Associate an entitlement with a license by providing the license slug and entitlement details.
+	// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -54997,7 +56067,7 @@ type ClientWithResponsesInterface interface {
 
 	// AssociateEntitlementWithLicenseWithResponse Associate an entitlement with a license
 	//
-	// Associate an entitlement with a license by providing the license slug and entitlement details.
+	// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55123,7 +56193,7 @@ type ClientWithResponsesInterface interface {
 
 	// PublishLicenseWithResponse Publish a license version
 	//
-	// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. Emits LICENSE_PUBLISHED.
+	// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. A draft with an entitlement still to decide is not published (409 PublishLicense.CellsToDecide, the entitlements listed in errors[] with their slug as value). Emits LICENSE_PUBLISHED.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -55480,7 +56550,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSessionCheckoutWithBodyWithResponse Check out
 	//
-	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55489,7 +56559,7 @@ type ClientWithResponsesInterface interface {
 
 	// CreateSessionCheckoutWithResponse Check out
 	//
-	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+	// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -55813,7 +56883,7 @@ type ClientWithResponsesInterface interface {
 
 	// ExportOrganizationUsageReportsWithResponse Export the organization's usage reports
 	//
-	// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. Use it to keep the usage history before deleting the organization.
+	// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. A combined entitlement has no history of its own, its usage being computed from its sources': naming one, by slug or by ID, answers 422 ExportUsageReports.EntitlementIsCombined. Use it to keep the usage history before deleting the organization.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -66427,6 +67497,360 @@ func (r GetEntitlementsUsageMetricsResponse) ContentType() string {
 	return ""
 }
 
+type ListEntitlementResourcesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PageEntitlementResource
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListEntitlementResourcesResponse) GetJSON200() *PageEntitlementResource {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ListEntitlementResourcesResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r ListEntitlementResourcesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListEntitlementResourcesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListEntitlementResourcesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListEntitlementResourcesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteEntitlementResourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r DeleteEntitlementResourceResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteEntitlementResourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteEntitlementResourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteEntitlementResourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteEntitlementResourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetEntitlementResourceUsageMetricsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *EntitlementUsage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetJSON200() *EntitlementUsage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetEntitlementResourceUsageMetricsResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetEntitlementResourceUsageMetricsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetEntitlementResourceUsageMetricsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetEntitlementResourceUsageMetricsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetEntitlementResourceUsageMetricsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// ReportEntitlementResourceUsageMetricResponse200Headers the declared response headers of an HTTP 200 response for ReportEntitlementResourceUsageMetric
+type ReportEntitlementResourceUsageMetricResponse200Headers struct {
+	IdempotentReplayed    *string
+	KaitenMetadataDropped *string
+}
+
+// ReportEntitlementResourceUsageMetricResponse503Headers the declared response headers of an HTTP 503 response for ReportEntitlementResourceUsageMetric
+type ReportEntitlementResourceUsageMetricResponse503Headers struct {
+	RetryAfter *int
+}
+
+type ReportEntitlementResourceUsageMetricResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReportedEntitlementUsage
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+	// ApplicationproblemJSON503 the response for an HTTP 503 `application/problem+json` response
+	ApplicationproblemJSON503 *Problem
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *ReportEntitlementResourceUsageMetricResponse200Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *ReportEntitlementResourceUsageMetricResponse503Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetJSON200() *ReportedEntitlementUsage {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetApplicationproblemJSON503 returns the response for an HTTP 503 `application/problem+json` response
+func (r ReportEntitlementResourceUsageMetricResponse) GetApplicationproblemJSON503() *Problem {
+	return r.ApplicationproblemJSON503
+}
+
+// GetBody returns the raw response body bytes
+func (r ReportEntitlementResourceUsageMetricResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReportEntitlementResourceUsageMetricResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReportEntitlementResourceUsageMetricResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReportEntitlementResourceUsageMetricResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetEntitlementUsageMetricsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -70452,6 +71876,186 @@ func (r UpdateConversionRuleResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateConversionRuleResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetLicenseEntitlementNotesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]LicenseEntitlementNote
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetLicenseEntitlementNotesResponse) GetJSON200() *[]LicenseEntitlementNote {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r GetLicenseEntitlementNotesResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r GetLicenseEntitlementNotesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetLicenseEntitlementNotesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetLicenseEntitlementNotesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetLicenseEntitlementNotesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateLicenseEntitlementNotesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]LicenseEntitlementNote
+	// ApplicationproblemJSON400 the response for an HTTP 400 `application/problem+json` response
+	ApplicationproblemJSON400 *Problem
+	// ApplicationproblemJSON401 the response for an HTTP 401 `application/problem+json` response
+	ApplicationproblemJSON401 *Problem
+	// ApplicationproblemJSON403 the response for an HTTP 403 `application/problem+json` response
+	ApplicationproblemJSON403 *Problem
+	// ApplicationproblemJSON404 the response for an HTTP 404 `application/problem+json` response
+	ApplicationproblemJSON404 *Problem
+	// ApplicationproblemJSON409 the response for an HTTP 409 `application/problem+json` response
+	ApplicationproblemJSON409 *Problem
+	// ApplicationproblemJSON413 the response for an HTTP 413 `application/problem+json` response
+	ApplicationproblemJSON413 *Problem
+	// ApplicationproblemJSON422 the response for an HTTP 422 `application/problem+json` response
+	ApplicationproblemJSON422 *Problem
+	// ApplicationproblemJSON500 the response for an HTTP 500 `application/problem+json` response
+	ApplicationproblemJSON500 *Problem
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetJSON200() *[]LicenseEntitlementNote {
+	return r.JSON200
+}
+
+// GetApplicationproblemJSON400 returns the response for an HTTP 400 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON400() *Problem {
+	return r.ApplicationproblemJSON400
+}
+
+// GetApplicationproblemJSON401 returns the response for an HTTP 401 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON401() *Problem {
+	return r.ApplicationproblemJSON401
+}
+
+// GetApplicationproblemJSON403 returns the response for an HTTP 403 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON403() *Problem {
+	return r.ApplicationproblemJSON403
+}
+
+// GetApplicationproblemJSON404 returns the response for an HTTP 404 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON404() *Problem {
+	return r.ApplicationproblemJSON404
+}
+
+// GetApplicationproblemJSON409 returns the response for an HTTP 409 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON409() *Problem {
+	return r.ApplicationproblemJSON409
+}
+
+// GetApplicationproblemJSON413 returns the response for an HTTP 413 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON413() *Problem {
+	return r.ApplicationproblemJSON413
+}
+
+// GetApplicationproblemJSON422 returns the response for an HTTP 422 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON422() *Problem {
+	return r.ApplicationproblemJSON422
+}
+
+// GetApplicationproblemJSON500 returns the response for an HTTP 500 `application/problem+json` response
+func (r UpdateLicenseEntitlementNotesResponse) GetApplicationproblemJSON500() *Problem {
+	return r.ApplicationproblemJSON500
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateLicenseEntitlementNotesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateLicenseEntitlementNotesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateLicenseEntitlementNotesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateLicenseEntitlementNotesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -79905,7 +81509,7 @@ func (c *ClientWithResponses) ListEntitlementsWithResponse(ctx context.Context, 
 
 // CreateEntitlementWithBodyWithResponse Create a new entitlement
 //
-// Create a new entitlement with the provided details.
+// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79920,7 +81524,7 @@ func (c *ClientWithResponses) CreateEntitlementWithBodyWithResponse(ctx context.
 
 // CreateEntitlementWithResponse Create a new entitlement
 //
-// Create a new entitlement with the provided details.
+// Create a new entitlement with the provided details. A NUMBER entitlement can be combined (usageSource COMBINED_USAGE): the weighted sum of the usage of at least two other entitlements, its sources, computed when it is read and for display only. Its sources must be NUMBER or NUMBER_AI_CREDIT entitlements that are not combined themselves and do not count per resource (limitScope INSTANCE, as one counter per resource cannot be summed into one for the instance), aggregated by SUM or COUNT, on the same resetPeriod and resetAnchor as each other (lifetime included), which the combined entitlement takes: leave out its own resetPeriod and resetAnchor, or send that window. A combined entitlement counts per instance itself: leave out limitScope or send INSTANCE, and RESOURCE is refused with a 422. A 422 names what a source or its weight breaks.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79935,7 +81539,7 @@ func (c *ClientWithResponses) CreateEntitlementWithResponse(ctx context.Context,
 
 // DeleteEntitlementWithResponse Delete an entitlement
 //
-// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, or a voucher boost still grants is refused with a 409 that counts each: remove the grants first. A price and a voucher boost are never deleted, so the entitlement they hold stays.
+// Delete an entitlement by its slug. Its usage is deleted with it. An entitlement that a license or an add-on still grants, a license or an add-on price still meters, a voucher boost still grants, or a combined entitlement still sums as one of its sources is refused with a 409 that counts each and names the combined entitlements: remove the grants and the sources first. A combined entitlement is deleted like any other, with its sources' links. A price and a voucher boost are never deleted, so the entitlement they hold stays.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -79965,7 +81569,7 @@ func (c *ClientWithResponses) GetEntitlementWithResponse(ctx context.Context, en
 
 // UpdateEntitlementWithBodyWithResponse Update an entitlement
 //
-// Update an existing entitlement with the provided details.
+// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -79980,7 +81584,7 @@ func (c *ClientWithResponses) UpdateEntitlementWithBodyWithResponse(ctx context.
 
 // UpdateEntitlementWithResponse Update an entitlement
 //
-// Update an existing entitlement with the provided details.
+// Update an existing entitlement with the provided details. A combined entitlement (usageSource COMBINED_USAGE) replaces its sources and weights as a whole, and a PUT without them is refused: the sources and weights can be edited, usageSource cannot. A source is checked as on creation, and one that counts per resource (limitScope RESOURCE) is refused with a 422: a combined entitlement sums counters that apply to the whole instance. It counts per instance itself, and limitScope cannot be edited either. Changing them re-values the present: the usage and the limit every instance reads change at once, the current window included. A combined entitlement takes its resetPeriod and resetAnchor from its sources: unlike any other entitlement, a PUT of one leaves them out, or sends exactly the window its sources share. A PUT that moves the sources to another window moves its window with them, and is refused with a 422 if it still sends the old pair. Adopting a reset period on an entitlement that is a source is refused: remove it from the combined entitlement first. While AI is off, a credit pool the combined entitlement already sums can still be named again at the weight it has; adding one, or changing its weight, answers AIUsage.Disabled.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -80668,6 +82272,81 @@ func (c *ClientWithResponses) GetEntitlementsUsageMetricsWithResponse(ctx contex
 	return ParseGetEntitlementsUsageMetricsResponse(rsp)
 }
 
+// ListEntitlementResourcesWithResponse List the resources that hold a counter for an entitlement
+//
+// Returns a cursor-paginated page of the resources of an entitlement whose limitScope is RESOURCE that hold a counter on the instance, in resourceKey order (bytewise). Each carries its counter in the current usage window: zero when its last report was in a window that has since closed. The limit every one of them is measured against is the entitlement's own, read on getEntitlementUsageMetrics, with how many resources there are and how many have reached it. A resource a report has not created, or that was deleted, is not listed. The entitlement need not be granted to the instance any more: resources outlive a licence change. An entitlement whose limitScope is INSTANCE answers 422 ListEntitlementResources.NotPerResource.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources (the `ListEntitlementResources` operationId).
+func (c *ClientWithResponses) ListEntitlementResourcesWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, params *ListEntitlementResourcesParams, reqEditors ...RequestEditorFn) (*ListEntitlementResourcesResponse, error) {
+	rsp, err := c.ListEntitlementResources(ctx, instanceSlug, entitlementSlug, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListEntitlementResourcesResponse(rsp)
+}
+
+// DeleteEntitlementResourceWithResponse Forget one resource of an entitlement
+//
+// Forgets the counter of one resource of an entitlement whose limitScope is RESOURCE, when the object it counted for is deleted in the vendor's product: the resource no longer counts toward the ceiling of resources, and the entitlement's usage is its highest counter among the resources that are left. The resource's past reports stay in the usage history, which gains no row; an INSTANCE_ENTITLEMENT_RESOURCE_DELETED event announces the deletion. It answers 204 whether or not the resource held a counter, and then publishes nothing: deleting twice is safe. Reporting for the resource again starts a new counter at zero. The entitlement need not be granted to the instance any more. An entitlement whose limitScope is INSTANCE answers 422 DeleteEntitlementResource.NotPerResource.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey} (the `DeleteEntitlementResource` operationId).
+func (c *ClientWithResponses) DeleteEntitlementResourceWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*DeleteEntitlementResourceResponse, error) {
+	rsp, err := c.DeleteEntitlementResource(ctx, instanceSlug, entitlementSlug, resourceKey, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteEntitlementResourceResponse(rsp)
+}
+
+// GetEntitlementResourceUsageMetricsWithResponse Get one resource's usage metrics for an instance
+//
+// Retrieve one resource's usage against the limit of an entitlement whose limitScope is RESOURCE: value is the resource's counter in the current usage window, limit the entitlement's, and resourceKey names the resource. A resource nothing was reported for reads 0, so that a check before creating one works. The entitlement must be granted to the instance, as for getEntitlementUsageMetrics, which reads the entitlement's own usage: its highest counter. An entitlement whose limitScope is INSTANCE answers 422 GetEntitlementResourceUsage.NotPerResource.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `GetEntitlementResourceUsageMetrics` operationId).
+func (c *ClientWithResponses) GetEntitlementResourceUsageMetricsWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, reqEditors ...RequestEditorFn) (*GetEntitlementResourceUsageMetricsResponse, error) {
+	rsp, err := c.GetEntitlementResourceUsageMetrics(ctx, instanceSlug, entitlementSlug, resourceKey, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetEntitlementResourceUsageMetricsResponse(rsp)
+}
+
+// ReportEntitlementResourceUsageMetricWithBodyWithResponse Report usage for one resource of an entitlement
+//
+// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+func (c *ClientWithResponses) ReportEntitlementResourceUsageMetricWithBodyWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReportEntitlementResourceUsageMetricResponse, error) {
+	rsp, err := c.ReportEntitlementResourceUsageMetricWithBody(ctx, instanceSlug, entitlementSlug, resourceKey, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReportEntitlementResourceUsageMetricResponse(rsp)
+}
+
+// ReportEntitlementResourceUsageMetricWithResponse Report usage for one resource of an entitlement
+//
+// Report a usage metric for one resource of an entitlement whose limitScope is RESOURCE: one counter per resource of the instance, each measured against the entitlement's limit. Same body, headers and answers as reportEntitlementUsageMetric, with the counter, the limit gate and the usage window those of the resource: the answer's value is the resource's counter and its resourceKey names it. A resource needs no declaring; its first accepted report creates its counter, and a refused one creates nothing. A report that would open a resource past the ceiling of resources an entitlement may count on an instance (KAITEN_USAGE_MAX_RESOURCES, 10000 by default) answers 422 ReportEntitlementUsageMetric.ResourceLimitReached. An entitlement whose limitScope is INSTANCE answers 422 ReportEntitlementUsageMetric.ResourceKeyNotAllowed, except a combined entitlement (usageSource COMBINED_USAGE): it counts per instance too, but has no counter to report on, and answers 422 ReportEntitlementUsageMetric.EntitlementIsCombined, here as on the entitlement's own route. Only numeric values are accepted here: an AI credit pool counts per instance. Add and remove with append and 1 and -1; set writes the absolute count, which corrects a drift. Each resource closes its own usage windows, on its own next report: the USAGE_PERIOD_ROLLED_OVER events of an entitlement therefore grow with the number of resources times the number of windows, above all for HOUR and DAY periods.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /instances/{instanceSlug}/entitlements/{entitlementSlug}/resources/{resourceKey}/usage (the `ReportEntitlementResourceUsageMetric` operationId).
+func (c *ClientWithResponses) ReportEntitlementResourceUsageMetricWithResponse(ctx context.Context, instanceSlug string, entitlementSlug string, resourceKey string, params *ReportEntitlementResourceUsageMetricParams, body ReportEntitlementResourceUsageMetricJSONRequestBody, reqEditors ...RequestEditorFn) (*ReportEntitlementResourceUsageMetricResponse, error) {
+	rsp, err := c.ReportEntitlementResourceUsageMetric(ctx, instanceSlug, entitlementSlug, resourceKey, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReportEntitlementResourceUsageMetricResponse(rsp)
+}
+
 // GetEntitlementUsageMetricsWithResponse Get entitlement usage metrics for an instance
 //
 // Retrieve the usage metrics for a specific entitlement in a given instance.
@@ -80685,7 +82364,7 @@ func (c *ClientWithResponses) GetEntitlementUsageMetricsWithResponse(ctx context
 
 // ReportEntitlementUsageMetricWithBodyWithResponse Report entitlement usage metric for an instance
 //
-// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -80700,7 +82379,7 @@ func (c *ClientWithResponses) ReportEntitlementUsageMetricWithBodyWithResponse(c
 
 // ReportEntitlementUsageMetricWithResponse Report entitlement usage metric for an instance
 //
-// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported.
+// Report a usage metric for a specific entitlement in a given instance, with optional metadata. The server dates every report on receipt; the request carries no timestamp. Numeric reports use Idempotency-Key for safe retries; without one, numeric reports sent twice count twice. AI usage uses value.transactionId for immutable reserve/commit phase replay and refuses Idempotency-Key with 422 ReportEntitlementUsageMetric.AiIdempotencyKeyUnsupported. An entitlement whose limitScope is RESOURCE counts per resource and is reported on reportEntitlementResourceUsageMetric: this route answers it 422 ReportEntitlementUsageMetric.ResourceKeyRequired.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -81573,6 +83252,51 @@ func (c *ClientWithResponses) UpdateConversionRuleWithResponse(ctx context.Conte
 	return ParseUpdateConversionRuleResponse(rsp)
 }
 
+// GetLicenseEntitlementNotesWithResponse Get the entitlement notes of a license version
+//
+// The working notes on the cells of one license version, one per entitlement that has one, ordered by entitlement slug: a text, and whether the cell is still to decide. A note grants nothing and no instance reads it. Notes on AI credit entitlements are left out while AI is off for the organization, as their grants are.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /licenses/{licenseSlug}/entitlement-notes (the `GetLicenseEntitlementNotes` operationId).
+func (c *ClientWithResponses) GetLicenseEntitlementNotesWithResponse(ctx context.Context, licenseSlug string, reqEditors ...RequestEditorFn) (*GetLicenseEntitlementNotesResponse, error) {
+	rsp, err := c.GetLicenseEntitlementNotes(ctx, licenseSlug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetLicenseEntitlementNotesResponse(rsp)
+}
+
+// UpdateLicenseEntitlementNotesWithBodyWithResponse Replace entitlement notes of a license version
+//
+// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+func (c *ClientWithResponses) UpdateLicenseEntitlementNotesWithBodyWithResponse(ctx context.Context, licenseSlug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateLicenseEntitlementNotesResponse, error) {
+	rsp, err := c.UpdateLicenseEntitlementNotesWithBody(ctx, licenseSlug, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateLicenseEntitlementNotesResponse(rsp)
+}
+
+// UpdateLicenseEntitlementNotesWithResponse Replace entitlement notes of a license version
+//
+// Replaces, in one transaction, the note of each entitlement listed: its text and whether the cell is to decide. An entry with an empty note that is not to decide removes the cell's note; an entitlement not listed keeps its own. Answers with every note of the version afterwards. A note's text may be written on a version in any state. To decide is refused on a version that is not a DRAFT (422 UpdateLicenseEntitlementNotes.ToDecideOnDraftOnly), on a combined entitlement (422 UpdateLicenseEntitlementNotes.EntitlementIsCombined) and on a cell the version grants (409 UpdateLicenseEntitlementNotes.EntitlementGranted), the refused entitlements listed in errors[]. Granting an entitlement clears its mark, and a version with a cell to decide is not published (409 PublishLicense.CellsToDecide). Each note is stored without its leading and trailing white space, so a note of white space only that is not to decide removes the cell's note; a note holding a NUL character is refused (422 UpdateLicenseEntitlementNotes.NulCharacterInNote), and so are entitlements the organization does not have (404 UpdateLicenseEntitlementNotes.EntitlementNotFound), each refused entry listed in errors[]. Writes no event and calls no webhook, and the write is not in the audit trail either.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /licenses/{licenseSlug}/entitlement-notes (the `UpdateLicenseEntitlementNotes` operationId).
+func (c *ClientWithResponses) UpdateLicenseEntitlementNotesWithResponse(ctx context.Context, licenseSlug string, body UpdateLicenseEntitlementNotesJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateLicenseEntitlementNotesResponse, error) {
+	rsp, err := c.UpdateLicenseEntitlementNotes(ctx, licenseSlug, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateLicenseEntitlementNotesResponse(rsp)
+}
+
 // GetLicenseEntitlementsWithResponse Get all entitlements for a license
 //
 // Returns a cursor-paginated page of entitlements granted by a license, identified by its unique slug.
@@ -81590,7 +83314,7 @@ func (c *ClientWithResponses) GetLicenseEntitlementsWithResponse(ctx context.Con
 
 // AssociateEntitlementWithLicenseWithBodyWithResponse Associate an entitlement with a license
 //
-// Associate an entitlement with a license by providing the license slug and entitlement details.
+// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -81605,7 +83329,7 @@ func (c *ClientWithResponses) AssociateEntitlementWithLicenseWithBodyWithRespons
 
 // AssociateEntitlementWithLicenseWithResponse Associate an entitlement with a license
 //
-// Associate an entitlement with a license by providing the license slug and entitlement details.
+// Associate an entitlement with a license by providing the license slug and entitlement details. The grant decides its cell: a mark to decide on it (see update-license-entitlement-notes) is cleared, and the note's text kept.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -81815,7 +83539,7 @@ func (c *ClientWithResponses) DeprecateLicensePriceWithResponse(ctx context.Cont
 
 // PublishLicenseWithResponse Publish a license version
 //
-// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. Emits LICENSE_PUBLISHED.
+// Puts a DRAFT license version on sale: it becomes PUBLISHED, so it can be made its family's default, and its family resolves to it when the family has no default and this is its highest published version. Only a draft can be published (409 PublishLicense.NotADraft); an archived version goes back on sale with unarchive-license. A draft with an entitlement still to decide is not published (409 PublishLicense.CellsToDecide, the entitlements listed in errors[] with their slug as value). Emits LICENSE_PUBLISHED.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -82418,7 +84142,7 @@ func (c *ClientWithResponses) ReactivateSessionSubscriptionWithResponse(ctx cont
 
 // CreateSessionCheckoutWithBodyWithResponse Check out
 //
-// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -82433,7 +84157,7 @@ func (c *ClientWithResponses) CreateSessionCheckoutWithBodyWithResponse(ctx cont
 
 // CreateSessionCheckoutWithResponse Check out
 //
-// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId); 503 .ProviderUnavailable (Retry-After).
+// Subscribes the session's instance to a price of the public catalogue, with add-ons and a voucher, in one call. With dryRun, answers 200 status=preview and what would be billed today, changing nothing. When a payment method has to be saved first, answers 200 status=requires_payment_method with a setup page: send the customer there, then call again with its setupSessionId. Otherwise answers 201 status=subscribed: the invoice of the first period has been pushed and charged, and payment.status says how that went -- poll GET /public/session/invoices on processing or requires_action. Needs a session bound to an instance. An instance whose live subscription is free (a FREE licence family, no add-on price above 0) is checked out too: that subscription is canceled at once, with no invoice, in the same transaction. 409 .AlreadySubscribed (any other live subscription), .SetupSessionIncomplete (no payment method was saved on the setup page); 422 .InstanceRequired, .NotSelfServe, .PriceNotPublic, .PriceNotFlatFee, .BillingEmailRequired, .InvalidReturnUrl, .ProviderCannotCapturePayment, .VoucherInvalid, .AddonInvalid, .AddonNotPublic, .QuantityExceedsMax, .CurrencyMismatch, .QuotaExceeded (the instance uses more than the plan allows: errors[0].value.entitlementSlugs, location body.licensePriceId; the list names only the entitlements shown to the customer, and may be empty); 503 .ProviderUnavailable (Retry-After).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -82973,7 +84697,7 @@ func (c *ClientWithResponses) ListOrganizationAiInferencesWithResponse(ctx conte
 
 // ExportOrganizationUsageReportsWithResponse Export the organization's usage reports
 //
-// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. Use it to keep the usage history before deleting the organization.
+// Streams every usage report of the organization in the range, across instances and entitlements, as CSV or NDJSON, ordered by reportedAt. Filters narrow it to one instance or one entitlement, including deleted ones by ID. A combined entitlement has no history of its own, its usage being computed from its sources': naming one, by slug or by ID, answers 422 ExportUsageReports.EntitlementIsCombined. Use it to keep the usage history before deleting the organization.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -92563,6 +94287,318 @@ func ParseGetEntitlementsUsageMetricsResponse(rsp *http.Response) (*GetEntitleme
 	return response, nil
 }
 
+// ParseListEntitlementResourcesResponse parses an HTTP response from a ListEntitlementResourcesWithResponse call
+func ParseListEntitlementResourcesResponse(rsp *http.Response) (*ListEntitlementResourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListEntitlementResourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PageEntitlementResource
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteEntitlementResourceResponse parses an HTTP response from a DeleteEntitlementResourceWithResponse call
+func ParseDeleteEntitlementResourceResponse(rsp *http.Response) (*DeleteEntitlementResourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteEntitlementResourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetEntitlementResourceUsageMetricsResponse parses an HTTP response from a GetEntitlementResourceUsageMetricsWithResponse call
+func ParseGetEntitlementResourceUsageMetricsResponse(rsp *http.Response) (*GetEntitlementResourceUsageMetricsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetEntitlementResourceUsageMetricsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest EntitlementUsage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReportEntitlementResourceUsageMetricResponse parses an HTTP response from a ReportEntitlementResourceUsageMetricWithResponse call
+func ParseReportEntitlementResourceUsageMetricResponse(rsp *http.Response) (*ReportEntitlementResourceUsageMetricResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReportEntitlementResourceUsageMetricResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReportedEntitlementUsage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers ReportEntitlementResourceUsageMetricResponse200Headers
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("Kaiten-Metadata-Dropped"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Kaiten-Metadata-Dropped", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.KaitenMetadataDropped = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 503:
+		var headers ReportEntitlementResourceUsageMetricResponse503Headers
+		if values := rsp.Header.Values("Retry-After"); len(values) > 0 {
+			var value int
+			if err := runtime.BindStyledParameterWithOptions("simple", "Retry-After", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.RetryAfter = &value
+		}
+		response.Headers503 = &headers
+	}
+
+	return response, nil
+}
+
 // ParseGetEntitlementUsageMetricsResponse parses an HTTP response from a GetEntitlementUsageMetricsWithResponse call
 func ParseGetEntitlementUsageMetricsResponse(rsp *http.Response) (*GetEntitlementUsageMetricsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -96076,6 +98112,156 @@ func ParseUpdateConversionRuleResponse(rsp *http.Response) (*UpdateConversionRul
 			return nil, err
 		}
 		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetLicenseEntitlementNotesResponse parses an HTTP response from a GetLicenseEntitlementNotesWithResponse call
+func ParseGetLicenseEntitlementNotesResponse(rsp *http.Response) (*GetLicenseEntitlementNotesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetLicenseEntitlementNotesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []LicenseEntitlementNote
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateLicenseEntitlementNotesResponse parses an HTTP response from a UpdateLicenseEntitlementNotesWithResponse call
+func ParseUpdateLicenseEntitlementNotesResponse(rsp *http.Response) (*UpdateLicenseEntitlementNotesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateLicenseEntitlementNotesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []LicenseEntitlementNote
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 413:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationproblemJSON413 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -103428,6 +105614,11 @@ type WebhookInitiatorInterface interface {
 
 	OnInstanceEntitlementMaximumExceeded(ctx context.Context, targetURL string, body OnInstanceEntitlementMaximumExceededJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// OnInstanceEntitlementResourceDeletedWithBody fires the com.kaiten.instance.entitlement.v1.resource_deleted webhook with any body
+	OnInstanceEntitlementResourceDeletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	OnInstanceEntitlementResourceDeleted(ctx context.Context, targetURL string, body OnInstanceEntitlementResourceDeletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// OnInstanceEntitlementUsagePeriodRolledOverWithBody fires the com.kaiten.instance.entitlement.v1.usage_period_rolled_over webhook with any body
 	OnInstanceEntitlementUsagePeriodRolledOverWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -105146,6 +107337,30 @@ func (p *WebhookInitiator) OnInstanceEntitlementMaximumExceededWithBody(ctx cont
 
 func (p *WebhookInitiator) OnInstanceEntitlementMaximumExceeded(ctx context.Context, targetURL string, body OnInstanceEntitlementMaximumExceededJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewOnInstanceEntitlementMaximumExceededWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnInstanceEntitlementResourceDeletedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnInstanceEntitlementResourceDeletedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) OnInstanceEntitlementResourceDeleted(ctx context.Context, targetURL string, body OnInstanceEntitlementResourceDeletedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOnInstanceEntitlementResourceDeletedWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -108544,6 +110759,37 @@ func NewOnInstanceEntitlementMaximumExceededWebhookRequest(targetURL string, bod
 
 // NewOnInstanceEntitlementMaximumExceededWebhookRequestWithBody builds a POST request for the com.kaiten.instance.entitlement.v1.maximum_exceeded webhook with any body
 func NewOnInstanceEntitlementMaximumExceededWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOnInstanceEntitlementResourceDeletedWebhookRequest builds a application/json POST request for the com.kaiten.instance.entitlement.v1.resource_deleted webhook
+func NewOnInstanceEntitlementResourceDeletedWebhookRequest(targetURL string, body OnInstanceEntitlementResourceDeletedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOnInstanceEntitlementResourceDeletedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewOnInstanceEntitlementResourceDeletedWebhookRequestWithBody builds a POST request for the com.kaiten.instance.entitlement.v1.resource_deleted webhook with any body
+func NewOnInstanceEntitlementResourceDeletedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

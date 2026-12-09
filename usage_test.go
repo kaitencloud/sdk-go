@@ -443,3 +443,145 @@ func TestExportOrganizationUsageReportsSendsItsFilters(t *testing.T) {
 		t.Error("a malformed InstanceID was sent")
 	}
 }
+
+// resourceUsage is a resource's usage as a report on it answers.
+const resourceUsage = `{"entitlementId":"e","entitlementSlug":"seats-per-workspace","licenseId":"l","value":{"type":"number","value":3,"event_count":3},"limit":{"type":"number","value":10},"resourceKey":"workspace:42","transactionId":"evt-1"}`
+
+func TestReportEntitlementUsageWithAResourceKeyReportsOnTheResource(t *testing.T) {
+	t.Parallel()
+
+	client, sent := givenClient(t, respondJSON(http.StatusOK, resourceUsage))
+	result, err := client.Instances.ReportEntitlementUsage(t.Context(), "acme-prod", "seats-per-workspace", UsageReportInput{Value: 1, TransactionID: "evt-1", ResourceKey: "workspace:42"})
+	if err != nil {
+		t.Fatalf("ReportEntitlementUsage() error = %v", err)
+	}
+
+	req := sent.only(t)
+	if req.method != http.MethodPost || req.path != "/api/instances/acme-prod/entitlements/seats-per-workspace/resources/workspace:42/usage" {
+		t.Errorf("request = %s %s", req.method, req.path)
+	}
+	if got := req.header.Get("Idempotency-Key"); got != "evt-1" {
+		t.Errorf("Idempotency-Key = %q, want evt-1", got)
+	}
+	// The same closed body as on the entitlement's own route: the key is in the path.
+	if want := `{"behavior":"append","value":{"type":"number","value":1}}`; string(req.body) != want {
+		t.Errorf("request body = %s, want %s", req.body, want)
+	}
+	if stringValue(result.Usage.ResourceKey) != "workspace:42" || result.TransactionID != "evt-1" {
+		t.Errorf("result = %+v, want the resource's usage under its key", result)
+	}
+}
+
+// A keyed report on a resource is retried like any other, under the same key, once
+// the server has shown it honours keys.
+func TestReportEntitlementUsageRetriesAResourceReportUnderItsKey(t *testing.T) {
+	t.Parallel()
+
+	client, sent := confirmedClient(t, respondInTurn(
+		respondJSON(http.StatusServiceUnavailable, problem(http.StatusServiceUnavailable, "Unavailable")),
+		respondJSON(http.StatusOK, resourceUsage),
+	))
+	if _, err := client.Instances.ReportEntitlementUsage(t.Context(), "acme-prod", "seats-per-workspace", UsageReportInput{Value: 1, TransactionID: "evt-1", ResourceKey: "workspace:42"}); err != nil {
+		t.Fatalf("ReportEntitlementUsage() error = %v", err)
+	}
+	if sent.count() != 2 {
+		t.Fatalf("requests = %d, want 2", sent.count())
+	}
+	for i := range 2 {
+		req := sent.at(t, i)
+		if !strings.HasSuffix(req.path, "/resources/workspace:42/usage") || req.header.Get("Idempotency-Key") != "evt-1" {
+			t.Errorf("attempt %d = %s, key %q", i+1, req.path, req.header.Get("Idempotency-Key"))
+		}
+	}
+}
+
+func TestReportEntitlementUsageRefusesAMalformedResourceKeyBeforeSending(t *testing.T) {
+	t.Parallel()
+
+	// "." and ".." match the characters but would be resolved out of the URL, and
+	// the report would land on another path.
+	for _, key := range []string{".", "..", "has space", "a/b", strings.Repeat("k", 129), "émoji"} {
+		client, sent := givenClient(t, respondJSON(http.StatusOK, resourceUsage))
+		_, err := client.Instances.ReportEntitlementUsage(t.Context(), "acme-prod", "seats-per-workspace", UsageReportInput{Value: 1, ResourceKey: key})
+		if !errors.Is(err, ErrInvalidResourceKey) {
+			t.Errorf("%q: error = %v, want ErrInvalidResourceKey", key, err)
+		}
+		if sent.count() != 0 {
+			t.Errorf("%q: requests = %d, want none", key, sent.count())
+		}
+	}
+}
+
+// TestReportEntitlementUsageNamesTheRefusalsOfThisRelease checks that each 422 a
+// report can now meet is matched by its sentinel, and still carries the *Error.
+func TestReportEntitlementUsageNamesTheRefusalsOfThisRelease(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		code     string
+		resource string
+		want     error
+	}{
+		{"ReportEntitlementUsageMetric.EntitlementIsCombined", "", ErrEntitlementIsCombined},
+		{"ReportEntitlementUsageMetric.ResourceKeyRequired", "", ErrResourceKeyRequired},
+		{"ReportEntitlementUsageMetric.ResourceKeyNotAllowed", "workspace:42", ErrResourceKeyNotAllowed},
+		{"ReportEntitlementUsageMetric.ResourceLimitReached", "workspace:42", ErrResourceLimitReached},
+		{"ReportEntitlementUsageMetric.InvalidResourceKey", "workspace:42", ErrInvalidResourceKey},
+	}
+	for _, test := range tests {
+		client, _ := givenClient(t, respondJSON(http.StatusUnprocessableEntity, problem(http.StatusUnprocessableEntity, test.code)))
+		_, err := client.Instances.ReportEntitlementUsage(t.Context(), "acme-prod", "seats", UsageReportInput{Value: 1, ResourceKey: test.resource})
+		if !errors.Is(err, test.want) {
+			t.Errorf("%s: error = %v, want %v", test.code, err, test.want)
+		}
+		var apiErr *Error
+		if !errors.As(err, &apiErr) || apiErr.Code != test.code {
+			t.Errorf("%s: error = %v, want the *Error", test.code, err)
+		}
+	}
+}
+
+func TestUsageHistorySelectsOneResource(t *testing.T) {
+	t.Parallel()
+
+	client, sent := givenClient(t, respondJSON(http.StatusOK, `{"items":[{"reportSeq":1,"resourceKey":"workspace:42"}]}`))
+	reports, err := client.Instances.ListUsageReports(t.Context(), "acme-prod", "seats-per-workspace", &UsageReportsOptions{ResourceKey: "workspace:42"})
+	if err != nil {
+		t.Fatalf("ListUsageReports() error = %v", err)
+	}
+	if got := sent.only(t).query.Get("resourceKey"); got != "workspace:42" {
+		t.Errorf("resourceKey = %q, want workspace:42", got)
+	}
+	if len(reports) != 1 || stringValue(reports[0].ResourceKey) != "workspace:42" {
+		t.Errorf("reports = %+v, want the resource's report", reports)
+	}
+
+	exporter, sent := givenClient(t, respondWithHeaders(http.StatusOK, "", map[string]string{"Content-Type": "text/csv"}))
+	export, err := exporter.Instances.ExportUsageReports(t.Context(), "acme-prod", "seats-per-workspace", &UsageExportOptions{ResourceKey: "workspace:42"})
+	if err != nil {
+		t.Fatalf("ExportUsageReports() error = %v", err)
+	}
+	_ = export.Body.Close()
+	if got := sent.only(t).query.Get("resourceKey"); got != "workspace:42" {
+		t.Errorf("export resourceKey = %q, want workspace:42", got)
+	}
+
+	// Without one, no filter is sent: every report of the pair.
+	plain, sent := givenClient(t, respondJSON(http.StatusOK, `{"items":[]}`))
+	if _, err := plain.Instances.ListUsageReports(t.Context(), "acme-prod", "seats", nil); err != nil {
+		t.Fatalf("ListUsageReports() error = %v", err)
+	}
+	if sent.only(t).query.Has("resourceKey") {
+		t.Errorf("query = %v, want no resourceKey", sent.only(t).query)
+	}
+}
+
+func TestUsageHistoryOfACombinedEntitlementIsNamed(t *testing.T) {
+	t.Parallel()
+
+	code := "ListUsageReports.EntitlementIsCombined"
+	client, _ := givenClient(t, respondJSON(http.StatusUnprocessableEntity, problem(http.StatusUnprocessableEntity, code)))
+	if _, err := client.Instances.ListUsageReports(t.Context(), "acme-prod", "research-credits", nil); !errors.Is(err, ErrEntitlementIsCombined) {
+		t.Errorf("error = %v, want ErrEntitlementIsCombined", err)
+	}
+}

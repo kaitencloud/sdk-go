@@ -571,3 +571,21 @@ func TestGrantWritesRenderTheOveragePercentOnlyWhenSet(t *testing.T) {
 		})
 	}
 }
+
+// TestPublishNamesAVersionWithCellsToDecide: a draft with a grant still marked to decide
+// is refused with a 409, matched by ErrCellsToDecide and still carrying the *Error.
+func TestPublishNamesAVersionWithCellsToDecide(t *testing.T) {
+	t.Parallel()
+
+	code := "PublishLicense.CellsToDecide"
+	client, _ := givenClient(t, respondJSON(http.StatusConflict, fmt.Sprintf(`{"title":"Conflict","status":409,"code":%q}`, code)))
+	_, err := client.Licenses.Publish(t.Context(), "premium-v2")
+
+	var apiErr *Error
+	if !errors.Is(err, ErrCellsToDecide) || !errors.As(err, &apiErr) || apiErr.StatusCode != http.StatusConflict {
+		t.Errorf("error = %v, want ErrCellsToDecide on the 409", err)
+	}
+	if errors.Is(err, ErrNotPerResource) {
+		t.Error("a sentinel matched another sentinel's code")
+	}
+}

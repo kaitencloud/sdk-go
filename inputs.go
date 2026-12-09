@@ -200,6 +200,30 @@ type EntitlementInput struct {
 	// <Operation>.InvalidEnforcementPolicyConfiguration. Update resets it like any
 	// optional field, so nil there turns the warning off.
 	WarningThresholdPercent *int32
+
+	// UsageSource says where the usage of a NUMBER or NUMBER_AI_CREDIT entitlement comes
+	// from: nil is EntitlementUsageSourceCalculated. EntitlementUsageSourceCombined, on a
+	// NUMBER entitlement aggregated by SUM, makes it the weighted sum of its Sources. It
+	// is immutable: Update may leave it nil or send it back unchanged, and a different
+	// value is a 400, UpdateEntitlement.ImmutableUsageSource.
+	UsageSource *EntitlementUsageSource
+
+	// Sources are what a combined entitlement sums: at least two NUMBER or
+	// NUMBER_AI_CREDIT entitlements that are not combined themselves, count per
+	// instance, are aggregated by SUM or COUNT and share one reset window, which the
+	// combined entitlement takes -- leave its ResetPeriod and ResetAnchor nil, or send
+	// that window. Nil sends no sources. They are refused on any other entitlement, with
+	// <Operation>.SourcesNotAllowed. Update replaces the sources and weights as a whole,
+	// and an update of a combined entitlement without them is refused, so carry them
+	// back; changing them re-values the usage every instance reads, the current window
+	// included. A combined entitlement takes no WarningThresholdPercent above 0.
+	Sources []EntitlementSource
+
+	// LimitScope says what the limit of a NUMBER entitlement applies to: nil is
+	// EntitlementLimitScopeInstance. EntitlementLimitScopeResource keeps one counter per
+	// resource of an instance; it is refused on a combined entitlement and on an AI
+	// credit pool. Immutable like UsageSource: UpdateEntitlement.ImmutableLimitScope.
+	LimitScope *EntitlementLimitScope
 }
 
 // InstanceInput is the input for creating or updating an instance.
@@ -460,7 +484,24 @@ type UsageReportInput struct {
 	// Sent as the Idempotency-Key header. A keyed report is retried on transient
 	// failures once the server has shown it honours keys; one without is never
 	// retried. 1 to 128 characters of letters, digits, '.', '_', ':' and '-'.
+	// On an entitlement that counts per resource, a key is scoped to the resource:
+	// one business event may feed two resources under one key.
 	TransactionID string
+	// ResourceKey reports on one resource's counter, for an entitlement whose
+	// limit applies per resource (EntitlementLimitScopeResource): the vendor's
+	// own identifier for the object, such as a workspace or a project. Each
+	// resource has its own counter and window, measured against the
+	// entitlement's limit, and UsageReportResult.Usage is that resource's,
+	// with its ResourceKey. A resource needs no declaring: its first accepted
+	// report creates its counter. Empty reports on the entitlement's own
+	// counter, which an entitlement that counts per resource refuses.
+	//
+	// It travels in the request's path. 1 to 128 characters of letters,
+	// digits, '.', '_', ':' and '-', matched exactly and case-sensitively, and
+	// neither "." nor "..": anything else is refused before any request, with
+	// ErrInvalidResourceKey. It must contain no personal data: anyone who can
+	// read the instance can read it.
+	ResourceKey string
 }
 
 // LicenseEntitlementOption sets an optional field of the grant that
@@ -639,6 +680,9 @@ type entitlementPayload struct {
 	ResetPeriod             *EntitlementResetPeriod       `json:"resetPeriod,omitempty"`
 	ResetAnchor             *EntitlementResetAnchor       `json:"resetAnchor,omitempty"`
 	WarningThresholdPercent *int32                        `json:"warningThresholdPercent,omitempty"`
+	UsageSource             *EntitlementUsageSource       `json:"usageSource,omitempty"`
+	Sources                 *[]EntitlementSource          `json:"sources,omitempty"`
+	LimitScope              *EntitlementLimitScope        `json:"limitScope,omitempty"`
 }
 
 func (in EntitlementInput) createPayload() entitlementPayload {
@@ -660,12 +704,18 @@ func (in EntitlementInput) createPayload() entitlementPayload {
 		ResetPeriod:             in.ResetPeriod,
 		ResetAnchor:             in.ResetAnchor,
 		WarningThresholdPercent: in.WarningThresholdPercent,
+		UsageSource:             in.UsageSource,
+		Sources:                 cloneSources(in.Sources),
+		LimitScope:              in.LimitScope,
 	}
 }
 
 // entitlementUpdatePayload renders the usage window whenever it is set, not only the
 // first time: once an entitlement has a period, the API refuses an update that does not
 // carry it back, so dropping it here would fail every update of a periodic entitlement.
+// The same holds for a combined entitlement's sources, and usageSource and limitScope
+// render when set so that an Entitlement read back and sent again round-trips: the API
+// accepts them unchanged and refuses only a change.
 type entitlementUpdatePayload struct {
 	Name                    string                        `json:"name"`
 	Description             *string                       `json:"description"`
@@ -684,6 +734,9 @@ type entitlementUpdatePayload struct {
 	ResetPeriod             *EntitlementResetPeriod       `json:"resetPeriod,omitempty"`
 	ResetAnchor             *EntitlementResetAnchor       `json:"resetAnchor,omitempty"`
 	WarningThresholdPercent *int32                        `json:"warningThresholdPercent,omitempty"`
+	UsageSource             *EntitlementUsageSource       `json:"usageSource,omitempty"`
+	Sources                 *[]EntitlementSource          `json:"sources,omitempty"`
+	LimitScope              *EntitlementLimitScope        `json:"limitScope,omitempty"`
 }
 
 func (in EntitlementInput) updatePayload() entitlementUpdatePayload {
@@ -705,7 +758,21 @@ func (in EntitlementInput) updatePayload() entitlementUpdatePayload {
 		ResetPeriod:             in.ResetPeriod,
 		ResetAnchor:             in.ResetAnchor,
 		WarningThresholdPercent: in.WarningThresholdPercent,
+		UsageSource:             in.UsageSource,
+		Sources:                 cloneSources(in.Sources),
+		LimitScope:              in.LimitScope,
 	}
+}
+
+// cloneSources copies a combined entitlement's sources for a payload: nil renders no
+// key, and an empty slice renders [] for the API to refuse rather than nothing.
+func cloneSources(sources []EntitlementSource) *[]EntitlementSource {
+	if sources == nil {
+		return nil
+	}
+	cloned := make([]EntitlementSource, len(sources))
+	copy(cloned, sources)
+	return &cloned
 }
 
 type instancePayload struct {

@@ -168,3 +168,49 @@ type stubStatusResponse struct {
 
 func (s stubStatusResponse) StatusCode() int { return s.code }
 func (s stubStatusResponse) Status() string  { return s.status }
+
+// uncomparableError is an error whose dynamic type cannot be compared with ==, which
+// errors.Is still hands to Is.
+type uncomparableError struct{ reasons []string }
+
+func (e uncomparableError) Error() string { return "uncomparable" }
+
+// TestErrorMatchesTheSentinelOfItsCode pins (*Error).Is: a suffix sentinel matches the
+// same refusal on any operation, a whole-code sentinel only its own operation, nothing
+// matches an *Error without a code, and an uncomparable target is answered, not a panic.
+func TestErrorMatchesTheSentinelOfItsCode(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		code string
+		want error
+		is   bool
+	}{
+		{"AssociateEntitlementToLicense.EntitlementIsCombined", ErrEntitlementIsCombined, true},
+		{"CreateVoucher.EntitlementIsCombined", ErrEntitlementIsCombined, true},
+		{"ListEntitlementResources.NotPerResource", ErrNotPerResource, true},
+		{"DeleteEntitlementResource.InvalidResourceKey", ErrInvalidResourceKey, true},
+		{"ReportEntitlementUsageMetric.ResourceLimitReached", ErrResourceLimitReached, true},
+		{"OtherOperation.ResourceLimitReached", ErrResourceLimitReached, false},
+		{"PublishLicense.CellsToDecide", ErrCellsToDecide, true},
+		{"PublishLicense.NotADraft", ErrCellsToDecide, false},
+		{"EntitlementIsCombined", ErrEntitlementIsCombined, false},
+		{"", ErrEntitlementIsCombined, false},
+		{"ReportEntitlementUsageMetric.ThresholdExceeded", ErrThresholdExceeded, false},
+	}
+	for _, test := range tests {
+		err := error(&Error{StatusCode: http.StatusUnprocessableEntity, Code: test.code})
+		if got := errors.Is(err, test.want); got != test.is {
+			t.Errorf("errors.Is(%q, %v) = %v, want %v", test.code, test.want, got, test.is)
+		}
+	}
+
+	err := error(&Error{Code: "ListUsageReports.EntitlementIsCombined"})
+	if errors.Is(err, uncomparableError{reasons: []string{"x"}}) {
+		t.Error("an *Error matched an unrelated target")
+	}
+	var nilErr *Error
+	if nilErr.Is(ErrEntitlementIsCombined) {
+		t.Error("a nil *Error matched a sentinel")
+	}
+}

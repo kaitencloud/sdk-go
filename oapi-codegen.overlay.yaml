@@ -8,3 +8,9 @@ actions:
   - target: $.components.schemas.InvoiceHandoff.properties.status
     update:
       x-go-type-name: InvoiceHandoffState
+  # Entitlement.usageSource and EntitlementUsage.source both default to
+  # EntitlementUsageSource. The usage's source (license, addon, exception) keeps
+  # the name it had before usageSource existed.
+  - target: $.components.schemas.Entitlement.properties.usageSource
+    update:
+      x-go-type-name: EntitlementUsageSourceKind

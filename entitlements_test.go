@@ -216,3 +216,71 @@ func TestEntitlementUpdateCarriesThePeriodBack(t *testing.T) {
 		t.Errorf("request body = %s, want %s", got, expected)
 	}
 }
+
+// TestCombinedEntitlementWritesSendTheSourcesAsGiven pins a combined entitlement's
+// sources on the wire, on Create and on Update alike: the API replaces them as a whole
+// on an update and refuses one without them. A weight is an exact decimal string and
+// travels as one; a source with no weight renders none, which the API reads as 1. An
+// empty, non-nil Sources renders [] for the API to refuse rather than vanishing.
+func TestCombinedEntitlementWritesSendTheSourcesAsGiven(t *testing.T) {
+	t.Parallel()
+
+	want := `{"name":"Research credits","description":null,"type":"NUMBER","aggregationMethod":"SUM","slug":"Research credits",` +
+		`"usageSource":"COMBINED_USAGE","sources":[{"entitlementSlug":"scrape-credits","weight":"0.4"},{"entitlementSlug":"crawl-credits"}]}`
+
+	client, sent := givenClient(t, respondToWrite)
+	input := combinedEntitlementInput("Research credits")
+
+	if _, err := client.Entitlements.Create(t.Context(), input); err != nil {
+		t.Fatalf("Create() error = %v", err)
+	}
+	if err := client.Entitlements.Update(t.Context(), "research-credits", input); err != nil {
+		t.Fatalf("Update() error = %v", err)
+	}
+	for i, method := range []string{http.MethodPost, http.MethodPut} {
+		if got := sent.at(t, i); got.method != method || string(got.body) != want {
+			t.Errorf("%s body = %s, want %s", got.method, got.body, want)
+		}
+	}
+
+	sent.reset()
+	input.Sources = []EntitlementSource{}
+	if err := client.Entitlements.Update(t.Context(), "research-credits", input); err != nil {
+		t.Fatalf("Update() error = %v", err)
+	}
+	if body := sent.only(t).decodeBody(t); body["sources"] == nil {
+		t.Errorf("sources = %v, want an empty list", body["sources"])
+	}
+}
+
+// TestEntitlementReadsCarryWhereItsUsageComesFrom decodes what 26.12.0 added to an
+// entitlement, and what an older Kaiten leaves out.
+func TestEntitlementReadsCarryWhereItsUsageComesFrom(t *testing.T) {
+	t.Parallel()
+
+	client, _ := givenClient(t, respondJSON(http.StatusOK, `{"id":"e1","name":"Research credits","slug":"research-credits","type":"NUMBER",`+
+		`"usageSource":"COMBINED_USAGE","limitScope":"INSTANCE","sources":[{"entitlementSlug":"scrape-credits","weight":"0.4"},{"entitlementSlug":"crawl-credits","weight":"1"}]}`))
+
+	entitlement, err := client.Entitlements.Get(t.Context(), "research-credits")
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if entitlement.UsageSource == nil || *entitlement.UsageSource != EntitlementUsageSourceCombined {
+		t.Errorf("UsageSource = %v, want COMBINED_USAGE", entitlement.UsageSource)
+	}
+	if entitlement.LimitScope == nil || *entitlement.LimitScope != EntitlementLimitScopeInstance {
+		t.Errorf("LimitScope = %v, want INSTANCE", entitlement.LimitScope)
+	}
+	if entitlement.Sources == nil || len(*entitlement.Sources) != 2 || stringValue((*entitlement.Sources)[0].Weight) != "0.4" {
+		t.Errorf("Sources = %v, want two, the first at 0.4", entitlement.Sources)
+	}
+
+	older, _ := givenClient(t, respondJSON(http.StatusOK, `{"id":"e1","name":"Seats","slug":"seats","type":"NUMBER"}`))
+	entitlement, err = older.Entitlements.Get(t.Context(), "seats")
+	if err != nil {
+		t.Fatalf("Get() error = %v", err)
+	}
+	if entitlement.UsageSource != nil || entitlement.LimitScope != nil || entitlement.Sources != nil {
+		t.Errorf("entitlement = %+v, want no usage source, scope or sources", entitlement)
+	}
+}

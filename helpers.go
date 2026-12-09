@@ -32,6 +32,68 @@ var ErrTransactionIDReused = errors.New("usage report transaction ID already use
 // '_', ':' and '-'.
 var ErrInvalidTransactionID = errors.New("invalid usage report transaction ID")
 
+// ErrInvalidResourceKey is returned, before any request, for a resource key
+// Kaiten would refuse: it must be 1 to 128 characters of letters, digits, '.',
+// '_', ':' and '-', and neither "." nor "..". An *Error whose code ends in
+// .InvalidResourceKey matches it too.
+var ErrInvalidResourceKey = errors.New("invalid resource key")
+
+// The sentinels below are matched by errors.Is against the *Error of any
+// operation whose problem code they name, so a caller can branch on them
+// without comparing codes; errors.As still reaches the *Error and its Code.
+var (
+	// ErrEntitlementIsCombined matches a refusal of a combined entitlement
+	// (EntitlementUsageSourceCombined) where only an entitlement with a counter
+	// of its own is accepted: a usage report, the usage history and its export,
+	// a License or add-on grant, a price, a voucher boost, an exception. Its
+	// code is <Operation>.EntitlementIsCombined. Grant, price and limit its
+	// sources instead.
+	ErrEntitlementIsCombined = errors.New("entitlement is combined")
+
+	// ErrNotPerResource matches the refusal of a resource operation on an
+	// entitlement whose limit applies per instance: <Operation>.NotPerResource.
+	ErrNotPerResource = errors.New("entitlement does not count per resource")
+
+	// ErrResourceKeyRequired matches a report without a ResourceKey on an
+	// entitlement that counts per resource:
+	// ReportEntitlementUsageMetric.ResourceKeyRequired.
+	ErrResourceKeyRequired = errors.New("entitlement counts per resource: a resource key is required")
+
+	// ErrResourceKeyNotAllowed matches a report with a ResourceKey on an
+	// entitlement that counts per instance:
+	// ReportEntitlementUsageMetric.ResourceKeyNotAllowed.
+	ErrResourceKeyNotAllowed = errors.New("entitlement counts per instance: a resource key is not allowed")
+
+	// ErrResourceLimitReached matches a report that would open a resource past
+	// the number of resources an entitlement may count on an instance (10,000
+	// unless the Kaiten operator set another):
+	// ReportEntitlementUsageMetric.ResourceLimitReached. Delete the resources
+	// that no longer exist with Instances.DeleteEntitlementResource.
+	ErrResourceLimitReached = errors.New("resource limit reached")
+
+	// ErrCellsToDecide matches the refusal to publish a License version that
+	// still has a grant marked to decide: PublishLicense.CellsToDecide, a 409.
+	ErrCellsToDecide = errors.New("license version has cells to decide")
+)
+
+// problemSentinels pairs each sentinel (*Error).Is answers for with the code it
+// stands for. A code that starts with a '.' is a suffix, the same refusal on
+// several operations; any other is the whole code. A slice rather than a map:
+// errors.Is hands Is any target, and a map lookup panics on one whose dynamic
+// type is not comparable.
+var problemSentinels = []struct {
+	sentinel error
+	code     string
+}{
+	{ErrInvalidResourceKey, ".InvalidResourceKey"},
+	{ErrEntitlementIsCombined, ".EntitlementIsCombined"},
+	{ErrNotPerResource, ".NotPerResource"},
+	{ErrResourceKeyRequired, "ReportEntitlementUsageMetric.ResourceKeyRequired"},
+	{ErrResourceKeyNotAllowed, "ReportEntitlementUsageMetric.ResourceKeyNotAllowed"},
+	{ErrResourceLimitReached, "ReportEntitlementUsageMetric.ResourceLimitReached"},
+	{ErrCellsToDecide, "PublishLicense.CellsToDecide"},
+}
+
 // contentTypeJSON is the only media type this SDK sends or accepts. Every generated
 // write wrapper takes it as a plain string argument, so naming it once keeps a typo
 // from reaching one call site and turning into a 415 nothing else would catch.
@@ -106,6 +168,27 @@ func (e *Error) Error() string {
 	}
 
 	return "kaiten API error" + suffix
+}
+
+// Is reports whether the error's problem code is one target stands for, so that
+// errors.Is(err, ErrEntitlementIsCombined) and the other sentinels of this
+// package that name a code hold for the *Error of any operation that answers it.
+func (e *Error) Is(target error) bool {
+	if e == nil || e.Code == "" {
+		return false
+	}
+	for _, entry := range problemSentinels {
+		// The sentinels are *errors.errorString, so this comparison never
+		// panics: a target of another dynamic type is simply unequal.
+		if entry.sentinel != target {
+			continue
+		}
+		if strings.HasPrefix(entry.code, ".") {
+			return strings.HasSuffix(e.Code, entry.code)
+		}
+		return e.Code == entry.code
+	}
+	return false
 }
 
 type statusResponse interface {

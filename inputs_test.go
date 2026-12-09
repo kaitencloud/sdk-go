@@ -149,6 +149,32 @@ func TestRequestBodiesMatchTheirSpecBodies(t *testing.T) {
 			expected: []string{"aggregationMethod", "description", "name", "resetAnchor", "resetPeriod", "saleUnitFactor", "saleUnitPlural", "saleUnitSingular", "slug", "type", "unitPlural", "unitSingular", "warningThresholdPercent"},
 		},
 		{
+			name: "create combined entitlement",
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Entitlements.Create(ctx, combinedEntitlementInput(name))
+				return err
+			},
+			expected: []string{"aggregationMethod", "description", "name", "slug", "sources", "type", "usageSource"},
+		},
+		{
+			name: "update combined entitlement",
+			call: func(ctx context.Context, c *Client) error {
+				return c.Entitlements.Update(ctx, name, combinedEntitlementInput(name))
+			},
+			// The sources render on update too: the API refuses an update of a
+			// combined entitlement that does not carry them back.
+			expected: []string{"aggregationMethod", "description", "name", "slug", "sources", "type", "usageSource"},
+		},
+		{
+			name: "create per-resource entitlement",
+			call: func(ctx context.Context, c *Client) error {
+				scope := EntitlementLimitScopeResource
+				_, err := c.Entitlements.Create(ctx, EntitlementInput{Name: name, LimitScope: &scope})
+				return err
+			},
+			expected: []string{"description", "limitScope", "name"},
+		},
+		{
 			name: "associate license entitlement",
 			call: func(ctx context.Context, c *Client) error {
 				return c.Licenses.AssociateEntitlement(ctx, name, name, grantValue)
@@ -490,7 +516,41 @@ func completeEntitlementInput(name string) EntitlementInput {
 	input.UserFacing = &userFacing
 	input.DisplayOrder = &displayOrder
 
+	// Not a valid combination for the API -- a combined entitlement counts per
+	// instance -- but every key has to reach the wire.
+	combined, perResource := EntitlementUsageSourceCombined, EntitlementLimitScopeResource
+	input.UsageSource = &combined
+	input.Sources = combinedSources()
+	input.LimitScope = &perResource
+
 	return input
+}
+
+// combinedSources are the two sources of a combined entitlement, one weighted and one
+// at the default weight.
+func combinedSources() []EntitlementSource {
+	weight := "0.4"
+	return []EntitlementSource{
+		{EntitlementSlug: "scrape-credits", Weight: &weight},
+		{EntitlementSlug: "crawl-credits"},
+	}
+}
+
+// combinedEntitlementInput is a NUMBER entitlement whose usage is the weighted sum of
+// two others.
+func combinedEntitlementInput(name string) EntitlementInput {
+	number := EntitlementType("NUMBER")
+	sum := EntitlementAggregationMethod("SUM")
+	combined := EntitlementUsageSourceCombined
+
+	return EntitlementInput{
+		Name:              name,
+		Slug:              &name,
+		Type:              &number,
+		AggregationMethod: &sum,
+		UsageSource:       &combined,
+		Sources:           combinedSources(),
+	}
 }
 
 // jsonKeys returns the JSON names of a generated struct's fields, sorted.
