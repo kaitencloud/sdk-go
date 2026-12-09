@@ -72,7 +72,9 @@ var (
 	ErrResourceLimitReached = errors.New("resource limit reached")
 
 	// ErrCellsToDecide matches the refusal to publish a License version that
-	// still has a grant marked to decide: PublishLicense.CellsToDecide, a 409.
+	// still has a cell marked to decide: PublishLicense.CellsToDecide, a 409.
+	// Licenses.GetEntitlementNotes lists the cells, those with ToDecide; grant
+	// each to clear its mark, or leave the version a draft.
 	ErrCellsToDecide = errors.New("license version has cells to decide")
 )
 

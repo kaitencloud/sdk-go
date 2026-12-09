@@ -261,6 +261,13 @@ type LicenseEntitlementEntitlementType = gen.LicenseEntitlementEntitlementType
 // LicenseEntitlementValue is the value granted by a license entitlement.
 type LicenseEntitlementValue = gen.LicenseEntitlement_Value
 
+// LicenseEntitlementNote is a working note on one cell of a License version, as
+// Licenses.GetEntitlementNotes reads it: the entitlement it is about, its text (at most
+// 500 characters, empty when the cell is only marked), whether the cell is still to
+// decide, and who wrote and last changed it, and when. ToDecide is only set on a DRAFT,
+// never beside a grant, and a version with one cannot be published.
+type LicenseEntitlementNote = gen.LicenseEntitlementNote
+
 // LicenseType describes the type of a license.
 type LicenseType = gen.LicenseType
 

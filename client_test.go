@@ -130,7 +130,7 @@ func TestClientExposesOnlyTheReviewedPublicSurface(t *testing.T) {
 		},
 		"Licenses": {
 			service: client.Licenses,
-			methods: []string{"List", "Get", "Create", "Update", "Publish", "Archive", "Unarchive", "Delete", "ListEntitlements", "AssociateEntitlement", "GetEntitlement", "UpdateEntitlement", "DeleteEntitlement"},
+			methods: []string{"List", "Get", "Create", "Update", "Publish", "Archive", "Unarchive", "Delete", "ListEntitlements", "AssociateEntitlement", "GetEntitlement", "UpdateEntitlement", "DeleteEntitlement", "GetEntitlementNotes"},
 		},
 		"MetadataFields": {
 			service: client.MetadataFields,
@@ -507,6 +507,13 @@ func TestClientWrappersReportEveryDeclaredProblem(t *testing.T) {
 		"Licenses.Delete": {
 			response: gen.DeleteLicenseResponse{},
 			call:     func(ctx context.Context, c *Client) error { return c.Licenses.Delete(ctx, "premium-v1") },
+		},
+		"Licenses.GetEntitlementNotes": {
+			response: gen.GetLicenseEntitlementNotesResponse{},
+			call: func(ctx context.Context, c *Client) error {
+				_, err := c.Licenses.GetEntitlementNotes(ctx, "premium-v2")
+				return err
+			},
 		},
 		"Licenses.AssociateEntitlement": {
 			response: gen.AssociateEntitlementWithLicenseResponse{},

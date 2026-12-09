@@ -218,6 +218,25 @@ spelled `SelfServeCtaUrl`. A term left nil takes the server's default on create 
 CUSTOM, no trial, no payment method, no URL -- and keeps its value on update, where
 `TrialPeriodDays` 0 removes the trial and an empty `SelfServeCtaURL` the URL.
 
+A draft can carry working notes on its cells, written in the console's License matrix
+(Kaiten 26.12.0 or later), and a cell marked to decide keeps the draft from being
+published: `Licenses.Publish` answers a 409 that `errors.Is(err, sdk.ErrCellsToDecide)`
+matches. `Licenses.GetEntitlementNotes` says which cells are still open; granting the
+entitlement clears its mark. The notes themselves are written in the console only.
+
+```go
+notes, err := client.Licenses.GetEntitlementNotes(ctx, "premium-v3")
+if err != nil {
+	return err
+}
+for _, note := range notes {
+	if note.ToDecide {
+		fmt.Printf("%s is still to decide: %s\n", note.EntitlementSlug, note.Note)
+		// Grant it with Licenses.AssociateEntitlement, or leave the version a draft.
+	}
+}
+```
+
 An entitlement says how usage is measured, and a grant how much of it a license allows
 and how strictly. A periodic entitlement counts per window, and a grant may tolerate
 usage past its value:
